@@ -1,0 +1,9 @@
+config: [('SubQueryConversion', 'true'), ('UseIntegrityConstraints', 'true')]
+plan before: PLAN HASH (T1 NATURAL, T2 NATURAL)
+X01 prepared statement, constraint is there: 2
+X02 procedure, constraint is there: 2
+X03 the kept prepared statement after the drop: 2
+X04 procedure of the first attachment after the drop: 2
+plan after: PLAN HASH (T1 NATURAL, T2 NATURAL)
+X05 the statement prepared again: 0
+X06 a new statement text: 0
