@@ -1,0 +1,102 @@
+
+Q                               PU00            
+C                               2000
+S                               2001000
+SK                              52323
+SJ                              3424
+SX                              3000
+SN                                                                   53786.00
+SS                              3638
+SC                              1883
+
+
+
+Q                               PU01            
+C                               2000
+S                               2001000
+SK                              52323
+SJ                              5074
+SX                              3000
+SN                                                                   53786.00
+SS                              3638
+SC                              1883
+
+
+
+Q                               PU02            
+C                               2000
+S                               2001000
+SK                              52323
+SJ                              6393
+SX                              3000
+SN                                                                   53786.00
+SS                              3638
+SC                              1883
+
+
+
+Q                               PU03            
+C                               2000
+S                               2001000
+SK                              52323
+SJ                              7031
+SX                              3000
+SN                                                                   53786.00
+SS                              3638
+SC                              1883
+
+
+Statement failed, SQLSTATE = HY015
+Dynamic SQL Error
+-SQL error code = -504
+-Invalid cursor reference
+-Relation P is not found in cursor C
+After line 25 in file pu_q.sql
+
+Q                               PU04            
+C                               2000
+S                               2001000
+SK                              52323
+SJ                              3424
+SX                              3000
+SN                                                                   53786.00
+SS                              3638
+SC                              1883
+
+
+
+Q                               PU05            
+C                               2000
+S                               2001000
+SK                              52323
+SJ                              6375
+SX                              3000
+SN                                                                   53786.00
+SS                              3638
+SC                              1883
+
+
+
+Q                               PU06            
+C                               1101
+S                               1100584
+SK                              26591
+SJ                              1898
+SX                              1596
+SN                                                                   29810.00
+SS                              2004
+SC                              1037
+
+
+
+Q                               PU07            
+C                               2000
+S                               2001000
+SK                              52323
+SJ                              3424
+SX                              3000
+SN                                                                   53786.00
+SS                              3638
+SC                              1883
+
+

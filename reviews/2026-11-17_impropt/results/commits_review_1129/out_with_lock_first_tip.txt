@@ -1,0 +1,157 @@
+
+Q                               WM00            
+C                               2000
+S                               2001000
+SK                              52323
+SJ                              3424
+SX                              3000
+SN                                                                   53786.00
+SS                              3638
+SC                              1883
+
+
+
+Q                               WM01
+C                               300
+
+
+
+Q                               WM02            
+C                               2000
+S                               2001000
+SK                              52323
+SJ                              3422
+SX                              2999
+SN                                                                   53773.50
+SS                              3636
+SC                              1882
+
+
+
+Q                               WM03            
+C                               2000
+S                               2001000
+SK                              52323
+SJ                              3422
+SX                              2999
+SN                                                                   53773.50
+SS                              3636
+SC                              1882
+
+
+
+Q                               WM04
+C                               300
+
+
+
+Q                               WM05            
+C                               2000
+S                               2001000
+SK                              52323
+SJ                              3421
+SX                              2999
+SN                                                                   53772.50
+SS                              3634
+SC                              1881
+
+
+
+Q                               WM06            
+C                               2000
+S                               2001000
+SK                              52323
+SJ                              3421
+SX                              2999
+SN                                                                   53772.50
+SS                              3634
+SC                              1881
+
+
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-WITH LOCK can be used only with a single physical table
+After line 27 in file wl2_q.sql
+
+Q                               WM08            
+C                               2000
+S                               2001000
+SK                              52323
+SJ                              3421
+SX                              2999
+SN                                                                   53772.50
+SS                              3634
+SC                              1881
+
+
+
+Q                               WM09            
+C                               2000
+S                               2001000
+SK                              52323
+SJ                              3421
+SX                              2999
+SN                                                                   53772.50
+SS                              3634
+SC                              1881
+
+
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-WITH LOCK can be used only with a single physical table
+After line 37 in file wl2_q.sql
+
+Q                               WM11            
+C                               2000
+S                               2001000
+SK                              52323
+SJ                              3421
+SX                              2999
+SN                                                                   53772.50
+SS                              3634
+SC                              1881
+
+
+
+Q                               WM12            
+C                               2000
+S                               2001000
+SK                              52323
+SJ                              3421
+SX                              2999
+SN                                                                   53772.50
+SS                              3634
+SC                              1881
+
+
+
+Q                               WM13
+C                               249
+
+
+
+Q                               WM14            
+C                               2000
+S                               2001000
+SK                              52323
+SJ                              3421
+SX                              2999
+SN                                                                   53772.50
+SS                              3634
+SC                              1881
+
+
+
+Q                               WM15            
+C                               2000
+S                               2001000
+SK                              52323
+SJ                              3421
+SX                              2999
+SN                                                                   53772.50
+SS                              3634
+SC                              1881
+
+

@@ -1,0 +1,50 @@
+
+Q                               DD01            
+C                               2
+
+
+
+Q                               DD02            
+C                               2
+
+
+
+Q                               DD03            
+C                               0
+
+
+
+Q                               DD04            
+C                               0
+
+
+Statement failed, SQLSTATE = 22006
+unsuccessful metadata update
+-Cannot make field Z of table T3 NOT NULL because there are NULLs present
+After line 30 in file ni_ddl.sql
+Statement failed, SQLSTATE = 42S22
+Dynamic SQL Error
+-SQL error code = -206
+-Column unknown
+-Z
+-At line 1, column 36
+At line 33 in file ni_ddl.sql
+Statement failed, SQLSTATE = 42S22
+Dynamic SQL Error
+-SQL error code = -206
+-Column unknown
+-B.Z
+-At line 1, column 64
+At line 34 in file ni_ddl.sql
+Statement failed, SQLSTATE = 21S01
+Dynamic SQL Error
+-SQL error code = -804
+-Count of read-write columns does not equal count of values
+After line 34 in file ni_ddl.sql
+Statement failed, SQLSTATE = 42S22
+Dynamic SQL Error
+-SQL error code = -206
+-Column unknown
+-B.Z
+-At line 1, column 64
+At line 37 in file ni_ddl.sql
