@@ -1,0 +1,138 @@
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=92.08)
+            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=3683.19)
+                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=147327.46)
+                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=147327.46)
+                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1473274.62)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=14732746.23)
+                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=587825.74)
+                                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=587825.74)
+                                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1959419.12)
+                                            -> Table "INV" Full Scan (rows=3918838.24)
+                                            -> Record Buffer (record length: 25) (rows=5.00)
+                                                -> Table "WH" Full Scan (rows=5.00)
+                                        -> Record Buffer (record length: 113) (rows=967.26)
+                                            -> Filter (rows=967.26)
+                                                -> Table "IT" Full Scan (rows=3224.21)
+                                    -> Record Buffer (record length: 33) (rows=73151.65)
+                                        -> Table "DD" as "D2" Full Scan (rows=73151.65)
+                                -> Record Buffer (record length: 49) (rows=75189.36)
+                                    -> Filter (rows=75189.36)
+                                        -> Table "CS" Full Scan (rows=300757.43)
+                            -> Record Buffer (record length: 89) (rows=720.71)
+                                -> Filter (rows=720.71)
+                                    -> Table "HD" Full Scan (rows=7207.06)
+                        -> Record Buffer (record length: 41) (rows=7315.16)
+                            -> Filter (rows=7315.16)
+                                -> Table "DD" as "D1" Full Scan (rows=73151.65)
+                    -> Record Buffer (record length: 33) (rows=73151.65)
+                        -> Table "DD" as "D3" Full Scan (rows=73151.65)
+                -> Record Buffer (record length: 33) (rows=4986.95)
+                    -> Filter (rows=4986.95)
+                        -> Table "CD" Full Scan (rows=199477.88)
+
+Q                               M0
+C                               0
+
+
+Current memory = 19384144
+Delta memory = 206576
+Max memory = 35457472
+Elapsed time = 9.515 sec
+Buffers = 2048
+Reads = 38682
+Writes = 2
+Fetches = 4801825
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=1.00)
+            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1.90)
+                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1.90)
+                    -> Nested Loop Join (inner) (rows=366116.81)
+                        -> Table "DD" as "D2" Full Scan (rows=73151.65)
+                        -> Filter (rows=5.00)
+                            -> Table "INV" Access By ID (rows=5.00)
+                                -> Bitmap
+                                    -> Index "INV_PK" Range Scan (partial match: 2/3)
+                    -> Record Buffer (record length: 33) (rows=1.25)
+                        -> Filter (rows=1.25)
+                            -> Table "CS" Access By ID (rows=1.25)
+                                -> Bitmap
+                                    -> Index "CS_PK" Range Scan (lower bound: 2/2, upper bound: 2/2)
+                -> Record Buffer (record length: 33) (rows=73151.65)
+                    -> Table "DD" as "D1" Full Scan (rows=73151.65)
+
+Q                               M1
+C                               85
+
+
+Current memory = 19413920
+Delta memory = 29776
+Max memory = 35457472
+Elapsed time = 0.121 sec
+Buffers = 2048
+Reads = 1191
+Writes = 0
+Fetches = 444810
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Nested Loop Join (inner) (rows=6.26)
+            -> Filter (rows=1.25)
+                -> Table "CS" Access By ID (rows=1.25)
+                    -> Bitmap
+                        -> Index "CS_PK" Range Scan (lower bound: 2/2, upper bound: 2/2)
+            -> Filter (rows=1.00)
+                -> Table "DD" as "D2" Access By ID (rows=1.00)
+                    -> Bitmap
+                        -> Index "RDB$PRIMARY1" Unique Scan
+            -> Count (rows=1.00)
+                -> Filter (rows=5.00)
+                    -> Table "INV" Access By ID (rows=5.00)
+                        -> Bitmap
+                            -> Index "INV_PK" Range Scan (partial match: 2/3)
+
+Q                               M2
+C                               85
+
+
+Current memory = 19453664
+Delta memory = 39744
+Max memory = 35457472
+Elapsed time = 0.000 sec
+Buffers = 2048
+Reads = 5
+Writes = 0
+Fetches = 291
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=982183.08)
+            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=9821830.82)
+                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=98218308.17)
+                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=3918838.24)
+                        -> Table "INV" Full Scan (rows=3918838.24)
+                        -> Record Buffer (record length: 33) (rows=73151.65)
+                            -> Table "DD" as "D2" Full Scan (rows=73151.65)
+                    -> Record Buffer (record length: 33) (rows=75189.36)
+                        -> Filter (rows=75189.36)
+                            -> Table "CS" Full Scan (rows=300757.43)
+                -> Record Buffer (record length: 33) (rows=7315.16)
+                    -> Filter (rows=7315.16)
+                        -> Table "DD" as "D1" Full Scan (rows=73151.65)
+
+Q                               M3
+C                               6315
+
+
+Current memory = 19480544
+Delta memory = 26880
+Max memory = 35457472
+Elapsed time = 2.495 sec
+Buffers = 2048
+Reads = 36331
+Writes = 0
+Fetches = 4508898

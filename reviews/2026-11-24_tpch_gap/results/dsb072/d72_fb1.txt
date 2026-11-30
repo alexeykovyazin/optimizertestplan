@@ -1,0 +1,318 @@
+
+TAB                             CATALOG_RETURNS
+IDX                             CATALOG_RETURNS_PK
+FLD                             CR_ITEM_SK
+POS                             0
+SEL                             4.644660293706693e-06
+
+TAB                             CATALOG_RETURNS
+IDX                             CATALOG_RETURNS_PK
+FLD                             CR_ORDER_NUMBER
+POS                             1
+SEL                             4.644660293706693e-06
+
+TAB                             CATALOG_SALES
+IDX                             CATALOG_SALES_PK
+FLD                             CS_ITEM_SK
+POS                             0
+SEL                             6.950164106456214e-07
+
+TAB                             CATALOG_SALES
+IDX                             CATALOG_SALES_PK
+FLD                             CS_ORDER_NUMBER
+POS                             1
+SEL                             6.950164106456214e-07
+
+TAB                             CUSTOMER_DEMOGRAPHICS
+IDX                             CUSTOMER_DEMOGRAPHICS_PK
+FLD                             CD_DEMO_SK
+POS                             0
+SEL                             5.206164246374101e-07
+
+TAB                             DATE_DIM
+IDX                             DATE_DIM_PK
+FLD                             D_DATE_SK
+POS                             0
+SEL                             1.368944140267558e-05
+
+TAB                             HOUSEHOLD_DEMOGRAPHICS
+IDX                             HOUSEHOLD_DEMOGRAPHICS_PK
+FLD                             HD_DEMO_SK
+POS                             0
+SEL                             0.0001388888922519982
+
+TAB                             INVENTORY
+IDX                             INVENTORY_PK
+FLD                             INV_DATE_SK
+POS                             0
+SEL                             8.514261651271227e-08
+
+TAB                             INVENTORY
+IDX                             INVENTORY_PK
+FLD                             INV_ITEM_SK
+POS                             1
+SEL                             8.514261651271227e-08
+
+TAB                             INVENTORY
+IDX                             INVENTORY_PK
+FLD                             INV_WAREHOUSE_SK
+POS                             2
+SEL                             8.514261651271227e-08
+
+TAB                             ITEM
+IDX                             ITEM_PK
+FLD                             I_ITEM_SK
+POS                             0
+SEL                             5.555555617320351e-05
+
+TAB                             PROMOTION
+IDX                             PROMOTION_PK
+FLD                             P_PROMO_SK
+POS                             0
+SEL                             0.003333333414047956
+
+TAB                             WAREHOUSE
+IDX                             WAREHOUSE_PK
+FLD                             W_WAREHOUSE_SK
+POS                             0
+SEL                             0.2000000029802322
+
+
+
+Q                               A1 catalog_sales, the cost filter                                                                                                   
+C                               272623
+
+
+
+Q                               A2 + d1 (year 1998)                                                         
+C                               36305
+
+
+
+Q                               A3 + household_demographics                                                                                 
+C                               3407
+
+
+
+Q                               A4 + customer_demographics                                                                              
+C                               724
+
+
+
+Q                               A5 + item                           
+C                               160
+
+
+
+Q                               A6 + d3 (the ship date)                                                                     
+C                               157
+
+
+
+Q                               B1 inventory                                    
+C                               11745000
+DATES                           261
+WH                              5
+
+
+
+Q                               B2 inventory of the items of the three categories                                                                                                                                                   
+C                               4448995
+
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> First N Records (rows=1.00)
+            -> Top N Sort (top: 100, record length: 960, key length: 916) (rows=1.00)
+                -> Hash Aggregate (keys: 3, key length: 891, group length: 208) (rows=1.00)
+                    -> Nested Loop Join (outer) (rows=1.00)
+                        -> Nested Loop Join (outer) (rows=1.00)
+                            -> Filter (rows=1.00)
+                                -> Nested Loop Join (inner) (rows=7313.18)
+                                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=55988.02)
+                                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=55988.02)
+                                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=11205120.43)
+                                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=67230720.93)
+                                                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=4430475.07)
+                                                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=4430475.05)
+                                                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=11745000.00)
+                                                                -> Table "INVENTORY" as "T INVENTORY" Full Scan (rows=11745000.00)
+                                                                -> Record Buffer (record length: 113) (rows=5.00)
+                                                                    -> Table "WAREHOUSE" as "T WAREHOUSE" Full Scan (rows=5.00)
+                                                            -> Record Buffer (record length: 1033) (rows=6790.00)
+                                                                -> Filter (rows=6790.00)
+                                                                    -> Table "ITEM" as "T ITEM" Full Scan (rows=18000.00)
+                                                        -> Record Buffer (record length: 33) (rows=73049.00)
+                                                            -> Table "DATE_DIM" as "T D2" Full Scan (rows=73049.00)
+                                                    -> Record Buffer (record length: 57) (rows=275130.81)
+                                                        -> Filter (rows=275130.81)
+                                                            -> Table "CATALOG_SALES" as "T CATALOG_SALES" Full Scan (rows=1438815.00)
+                                                -> Record Buffer (record length: 89) (rows=1200.00)
+                                                    -> Filter (rows=1200.00)
+                                                        -> Table "HOUSEHOLD_DEMOGRAPHICS" as "T HOUSEHOLD_DEMOGRAPHICS" Full Scan (rows=7200.00)
+                                            -> Record Buffer (record length: 41) (rows=365.00)
+                                                -> Filter (rows=365.00)
+                                                    -> Table "DATE_DIM" as "T D1" Full Scan (rows=73049.00)
+                                        -> Record Buffer (record length: 33) (rows=73049.00)
+                                            -> Table "DATE_DIM" as "T D3" Full Scan (rows=73049.00)
+                                    -> Filter (rows=0.13)
+                                        -> Table "CUSTOMER_DEMOGRAPHICS" as "T CUSTOMER_DEMOGRAPHICS" Access By ID (rows=1.00)
+                                            -> Bitmap
+                                                -> Index "CUSTOMER_DEMOGRAPHICS_PK" Unique Scan
+                            -> Filter (rows=1.00)
+                                -> Table "PROMOTION" as "T PROMOTION" Access By ID (rows=1.00)
+                                    -> Bitmap
+                                        -> Index "PROMOTION_PK" Unique Scan
+                        -> Filter (rows=1.00)
+                            -> Table "CATALOG_RETURNS" as "T CATALOG_RETURNS" Access By ID (rows=1.00)
+                                -> Bitmap
+                                    -> Index "CATALOG_RETURNS_PK" Unique Scan
+
+Q                               V0 as written                                       
+C                               34
+S                                                                          37
+
+
+Current memory = 2202263504
+Delta memory = 650432
+Max memory = 2240579248
+Elapsed time = 28.725 sec
+Buffers = 131072
+Reads = 71
+Writes = 0
+Fetches = 17502904
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> First N Records (rows=100.00)
+            -> Top N Sort (top: 100, record length: 960, key length: 916) (rows=100.00)
+                -> Aggregate (rows=19941304.02)
+                    -> Sort (record length: 1504, key length: 904) (rows=19941304.02)
+                        -> Nested Loop Join (outer) (rows=19941304.02)
+                            -> Nested Loop Join (outer) (rows=19941303.91)
+                                -> Filter (rows=19941303.42)
+                                    -> Filter (rows=349993604799.38)
+                                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=349993604799.38)
+                                            -> Nested Loop Join (inner) (rows=3274658475.50)
+                                                -> Table "DATE_DIM" as "T D2" Full Scan (rows=73049.00)
+                                                -> Filter (rows=44828.24)
+                                                    -> Table "INVENTORY" as "T INVENTORY" Access By ID (rows=44828.24)
+                                                        -> Bitmap
+                                                            -> Index "INVENTORY_PK" Range Scan (partial match: 1/3)
+                                                -> Filter (rows=1.00)
+                                                    -> Table "WAREHOUSE" as "T WAREHOUSE" Access By ID (rows=1.00)
+                                                        -> Bitmap
+                                                            -> Index "WAREHOUSE_PK" Unique Scan
+                                            -> Record Buffer (record length: 229) (rows=15740.71)
+                                                -> Filter (rows=15740.71)
+                                                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=15740.71)
+                                                        -> Filter (rows=13117.26)
+                                                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=13117.26)
+                                                                -> Nested Loop Join (inner) (rows=35937.69)
+                                                                    -> Filter (rows=275130.81)
+                                                                        -> Table "CATALOG_SALES" as "T CATALOG_SALES" Full Scan (rows=1438815.00)
+                                                                    -> Filter (rows=1.00)
+                                                                        -> Table "DATE_DIM" as "T D3" Access By ID (rows=1.00)
+                                                                            -> Bitmap
+                                                                                -> Index "DATE_DIM_PK" Unique Scan
+                                                                    -> Filter (rows=0.13)
+                                                                        -> Table "CUSTOMER_DEMOGRAPHICS" as "T CUSTOMER_DEMOGRAPHICS" Access By ID (rows=1.00)
+                                                                            -> Bitmap
+                                                                                -> Index "CUSTOMER_DEMOGRAPHICS_PK" Unique Scan
+                                                                -> Record Buffer (record length: 41) (rows=365.00)
+                                                                    -> Filter (rows=365.00)
+                                                                        -> Table "DATE_DIM" as "T D1" Full Scan (rows=73049.00)
+                                                        -> Record Buffer (record length: 89) (rows=1200.00)
+                                                            -> Filter (rows=1200.00)
+                                                                -> Table "HOUSEHOLD_DEMOGRAPHICS" as "T HOUSEHOLD_DEMOGRAPHICS" Full Scan (rows=7200.00)
+                                            -> Record Buffer (record length: 1033) (rows=6790.00)
+                                                -> Filter (rows=6790.00)
+                                                    -> Table "ITEM" as "T ITEM" Full Scan (rows=18000.00)
+                                -> Filter (rows=1.00)
+                                    -> Table "PROMOTION" as "T PROMOTION" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index "PROMOTION_PK" Unique Scan
+                            -> Filter (rows=1.00)
+                                -> Table "CATALOG_RETURNS" as "T CATALOG_RETURNS" Access By ID (rows=1.00)
+                                    -> Bitmap
+                                        -> Index "CATALOG_RETURNS_PK" Unique Scan
+
+Q                               V1 explicit plan                                                
+C                               34
+S                                                                          37
+
+
+Current memory = 2202370608
+Delta memory = 107104
+Max memory = 2240579248
+Elapsed time = 13.137 sec
+Buffers = 131072
+Reads = 14191
+Writes = 0
+Fetches = 51314732
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> First N Records (rows=32.91)
+            -> Top N Sort (top: 100, record length: 960, key length: 916) (rows=32.91)
+                -> Hash Aggregate (keys: 3, key length: 891, group length: 208) (rows=32.91)
+                    -> Nested Loop Join (outer) (rows=32.91)
+                        -> Nested Loop Join (outer) (rows=32.91)
+                            -> Filter (rows=32.91)
+                                -> Filter (rows=65.82)
+                                    -> Hash Join (inner) (keys: 2, total key length: 8) (rows=65.82)
+                                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=11745000.06)
+                                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=11745000.00)
+                                                -> Table "INVENTORY" as "T INVENTORY" Full Scan (rows=11745000.00)
+                                                -> Record Buffer (record length: 113) (rows=5.00)
+                                                    -> Table "WAREHOUSE" as "T WAREHOUSE" Full Scan (rows=5.00)
+                                            -> Record Buffer (record length: 33) (rows=73049.00)
+                                                -> Table "DATE_DIM" as "T D2" Full Scan (rows=73049.00)
+                                        -> Record Buffer (record length: 1254) (rows=5.60)
+                                            -> First N Records (rows=5.60)
+                                                -> Nested Loop Join (inner) (rows=5.60)
+                                                    -> Filter (rows=6790.00)
+                                                        -> Table "ITEM" as "T S ITEM" Full Scan (rows=18000.00)
+                                                    -> Filter (rows=15.17)
+                                                        -> Table "CATALOG_SALES" as "T S CATALOG_SALES" Access By ID (rows=79.36)
+                                                            -> Bitmap
+                                                                -> Index "CATALOG_SALES_PK" Range Scan (partial match: 1/2)
+                                                    -> Filter (rows=0.17)
+                                                        -> Table "HOUSEHOLD_DEMOGRAPHICS" as "T S HOUSEHOLD_DEMOGRAPHICS" Access By ID (rows=1.00)
+                                                            -> Bitmap
+                                                                -> Index "HOUSEHOLD_DEMOGRAPHICS_PK" Unique Scan
+                                                    -> Filter (rows=0.004997)
+                                                        -> Table "DATE_DIM" as "T S D1" Access By ID (rows=1.00)
+                                                            -> Bitmap
+                                                                -> Index "DATE_DIM_PK" Unique Scan
+                                                    -> Filter (rows=0.50)
+                                                        -> Table "DATE_DIM" as "T S D3" Access By ID (rows=1.00)
+                                                            -> Bitmap
+                                                                -> Index "DATE_DIM_PK" Unique Scan
+                                                    -> Filter (rows=0.13)
+                                                        -> Table "CUSTOMER_DEMOGRAPHICS" as "T S CUSTOMER_DEMOGRAPHICS" Access By ID (rows=1.00)
+                                                            -> Bitmap
+                                                                -> Index "CUSTOMER_DEMOGRAPHICS_PK" Unique Scan
+                            -> Filter (rows=1.00)
+                                -> Table "PROMOTION" as "T PROMOTION" Access By ID (rows=1.00)
+                                    -> Bitmap
+                                        -> Index "PROMOTION_PK" Unique Scan
+                        -> Filter (rows=1.00)
+                            -> Table "CATALOG_RETURNS" as "T CATALOG_RETURNS" Access By ID (rows=1.00)
+                                -> Bitmap
+                                    -> Index "CATALOG_RETURNS_PK" Unique Scan
+
+Q                               V2 sales first, written as a derived table                                                                                                                              
+C                               34
+S                                                                          37
+
+
+Current memory = 2202462608
+Delta memory = 92000
+Max memory = 2240579248
+Elapsed time = 5.818 sec
+Buffers = 131072
+Reads = 439
+Writes = 0
+Fetches = 13106846

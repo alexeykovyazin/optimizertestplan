@@ -1,0 +1,14 @@
+qid,suite,kind,status,exec_ms,rows,check,checksum,prepare_ms,plan_hash,plan,dplan,error
+tpch_13,tpch,prepare,ok,,,n/a,,24.3,md5:eedeace9a67530d19feb9db3087f4152,"PLAN SORT (SORT (HASH (C_ORDERS CUSTOMER NATURAL, C_ORDERS ORDERS NATURAL)))","Select Expression
+    -> Sort (record length: 44, key length: 24) (rows=150.00)
+        -> Aggregate (rows=150.00)
+            -> Sort (record length: 44, key length: 12) (rows=150000.00)
+                -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=150000.00)
+                    -> Hash Join (outer) (keys: 1, total key length: 4) (rows=1492505.00)
+                        -> Table ""CUSTOMER"" as ""C_ORDERS CUSTOMER"" Full Scan (rows=150000.00)
+                        -> Record Buffer (record length: 353) (rows=1492505.00)
+                            -> Filter (rows=1492505.00)
+                                -> Table ""ORDERS"" as ""C_ORDERS ORDERS"" Full Scan (rows=1500000.00)",
+tpch_13,tpch,measured,ok,3262.3,42,MISMATCH,sha1:8d15777c86d69434c7c443f7064552ac87702d2a,,md5:eedeace9a67530d19feb9db3087f4152,,,
+tpch_13,tpch,measured,ok,3310.2,42,MISMATCH,sha1:8d15777c86d69434c7c443f7064552ac87702d2a,,md5:eedeace9a67530d19feb9db3087f4152,,,
+tpch_13,tpch,measured,ok,3336.2,42,MISMATCH,sha1:8d15777c86d69434c7c443f7064552ac87702d2a,,md5:eedeace9a67530d19feb9db3087f4152,,,

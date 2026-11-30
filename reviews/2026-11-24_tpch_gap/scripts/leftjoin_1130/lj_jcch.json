@@ -1,0 +1,16 @@
+{
+"jcch_norm_13": {
+"suite": "jcch-norm",
+"checksum": null,
+"rows": null,
+"median_ms": 0,
+"timed_out": false
+},
+"jcch_skew_13": {
+"suite": "jcch-skew",
+"checksum": null,
+"rows": null,
+"median_ms": 0,
+"timed_out": false
+}
+}

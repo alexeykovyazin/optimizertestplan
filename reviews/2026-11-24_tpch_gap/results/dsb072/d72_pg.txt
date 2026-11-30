@@ -1,0 +1,96 @@
+                                                                                                   QUERY PLAN                                                                                                   
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=65096.73..65096.73 rows=1 width=149) (actual time=1036.032..1036.040 rows=34 loops=1)
+   Buffers: shared hit=28607 read=34517
+   ->  Sort  (cost=65096.73..65096.73 rows=1 width=149) (actual time=1036.031..1036.037 rows=34 loops=1)
+         Sort Key: (count(*)) DESC, item.i_item_desc, warehouse.w_warehouse_name, d1.d_week_seq
+         Sort Method: quicksort  Memory: 32kB
+         Buffers: shared hit=28607 read=34517
+         ->  GroupAggregate  (cost=65096.69..65096.72 rows=1 width=149) (actual time=1035.387..1035.408 rows=34 loops=1)
+               Group Key: item.i_item_desc, warehouse.w_warehouse_name, d1.d_week_seq
+               Buffers: shared hit=28598 read=34517
+               ->  Sort  (cost=65096.69..65096.69 rows=1 width=129) (actual time=1035.376..1035.382 rows=37 loops=1)
+                     Sort Key: item.i_item_desc, warehouse.w_warehouse_name, d1.d_week_seq
+                     Sort Method: quicksort  Memory: 30kB
+                     Buffers: shared hit=28598 read=34517
+                     ->  Nested Loop Left Join  (cost=3227.35..65096.68 rows=1 width=129) (actual time=17.914..1035.078 rows=37 loops=1)
+                           Join Filter: (catalog_sales.cs_promo_sk = promotion.p_promo_sk)
+                           Rows Removed by Join Filter: 6027
+                           Buffers: shared hit=28598 read=34517
+                           ->  Nested Loop  (cost=3227.35..65081.93 rows=1 width=129) (actual time=17.879..1034.364 rows=37 loops=1)
+                                 Join Filter: (d3.d_date > (d1.d_date + '3 days'::interval))
+                                 Rows Removed by Join Filter: 1
+                                 Buffers: shared hit=28395 read=34517
+                                 ->  Nested Loop  (cost=3227.05..65081.58 rows=1 width=137) (actual time=17.856..1034.230 rows=38 loops=1)
+                                       Join Filter: (inventory.inv_warehouse_sk = warehouse.w_warehouse_sk)
+                                       Rows Removed by Join Filter: 79
+                                       Buffers: shared hit=28281 read=34517
+                                       ->  Nested Loop  (cost=3227.05..65080.46 rows=1 width=123) (actual time=17.840..1033.997 rows=38 loops=1)
+                                             Buffers: shared hit=28243 read=34517
+                                             ->  Hash Join  (cost=3226.62..64786.81 rows=49 width=135) (actual time=16.394..1030.755 rows=1120 loops=1)
+                                                   Hash Cond: (d1.d_week_seq = d2.d_week_seq)
+                                                   Buffers: shared hit=24083 read=34517
+                                                   ->  Nested Loop  (cost=159.02..61718.64 rows=7 width=131) (actual time=3.241..1017.418 rows=160 loops=1)
+                                                         Buffers: shared hit=22659 read=34517
+                                                         ->  Nested Loop  (cost=158.59..61646.51 rows=85 width=135) (actual time=1.193..1013.345 rows=856 loops=1)
+                                                               Buffers: shared hit=19235 read=34517
+                                                               ->  Nested Loop  (cost=158.30..61572.32 rows=226 width=28) (actual time=0.993..1004.609 rows=3407 loops=1)
+                                                                     Buffers: shared hit=9014 read=34517
+                                                                     ->  Hash Join  (cost=158.00..59715.64 rows=45419 width=24) (actual time=0.943..991.094 rows=25826 loops=1)
+                                                                           Hash Cond: (catalog_sales.cs_bill_hdemo_sk = household_demographics.hd_demo_sk)
+                                                                           Buffers: shared hit=2792 read=34517
+                                                                           ->  Seq Scan on catalog_sales  (cost=0.00..58838.22 rows=273902 width=32) (actual time=0.296..967.372 rows=272623 loops=1)
+                                                                                 Filter: ((cs_wholesale_cost >= '40'::numeric) AND (cs_wholesale_cost <= '60'::numeric))
+                                                                                 Rows Removed by Filter: 1166192
+                                                                                 Buffers: shared hit=2739 read=34517
+                                                                           ->  Hash  (cost=143.00..143.00 rows=1200 width=4) (actual time=0.634..0.634 rows=1200 loops=1)
+                                                                                 Buckets: 2048  Batches: 1  Memory Usage: 59kB
+                                                                                 Buffers: shared hit=53
+                                                                                 ->  Seq Scan on household_demographics  (cost=0.00..143.00 rows=1200 width=4) (actual time=0.032..0.550 rows=1200 loops=1)
+                                                                                       Filter: (hd_buy_potential = '501-1000'::bpchar)
+                                                                                       Rows Removed by Filter: 6000
+                                                                                       Buffers: shared hit=53
+                                                                     ->  Memoize  (cost=0.30..0.35 rows=1 width=12) (actual time=0.000..0.000 rows=0 loops=25826)
+                                                                           Cache Key: catalog_sales.cs_sold_date_sk
+                                                                           Cache Mode: logical
+                                                                           Hits: 23751  Misses: 2075  Evictions: 0  Overflows: 0  Memory Usage: 153kB
+                                                                           Buffers: shared hit=6222
+                                                                           ->  Index Scan using date_dim_pkey on date_dim d1  (cost=0.29..0.34 rows=1 width=12) (actual time=0.003..0.003 rows=0 loops=2075)
+                                                                                 Index Cond: (d_date_sk = catalog_sales.cs_sold_date_sk)
+                                                                                 Filter: (d_year = 1998)
+                                                                                 Rows Removed by Filter: 1
+                                                                                 Buffers: shared hit=6222
+                                                               ->  Index Scan using item_pkey on item  (cost=0.29..0.33 rows=1 width=107) (actual time=0.002..0.002 rows=0 loops=3407)
+                                                                     Index Cond: (i_item_sk = catalog_sales.cs_item_sk)
+                                                                     Filter: (i_category = ANY ('{Books,Home,Shoes}'::bpchar[]))
+                                                                     Rows Removed by Filter: 1
+                                                                     Buffers: shared hit=10221
+                                                         ->  Index Scan using customer_demographics_pkey on customer_demographics  (cost=0.43..0.85 rows=1 width=4) (actual time=0.005..0.005 rows=0 loops=856)
+                                                               Index Cond: (cd_demo_sk = catalog_sales.cs_bill_cdemo_sk)
+                                                               Filter: ((cd_dep_count >= 0) AND (cd_dep_count <= 2) AND (cd_marital_status = 'M'::bpchar))
+                                                               Rows Removed by Filter: 1
+                                                               Buffers: shared hit=3424
+                                                   ->  Hash  (cost=2154.49..2154.49 rows=73049 width=8) (actual time=12.910..12.911 rows=73049 loops=1)
+                                                         Buckets: 131072  Batches: 1  Memory Usage: 3878kB
+                                                         Buffers: shared hit=1424
+                                                         ->  Seq Scan on date_dim d2  (cost=0.00..2154.49 rows=73049 width=8) (actual time=0.012..7.023 rows=73049 loops=1)
+                                                               Buffers: shared hit=1424
+                                             ->  Index Scan using inventory_pkey on inventory  (cost=0.43..5.98 rows=1 width=16) (actual time=0.003..0.003 rows=0 loops=1120)
+                                                   Index Cond: ((inv_date_sk = d2.d_date_sk) AND (inv_item_sk = catalog_sales.cs_item_sk))
+                                                   Filter: (inv_quantity_on_hand < catalog_sales.cs_quantity)
+                                                   Rows Removed by Filter: 1
+                                                   Buffers: shared hit=4160
+                                       ->  Seq Scan on warehouse  (cost=0.00..1.05 rows=5 width=22) (actual time=0.001..0.001 rows=3 loops=38)
+                                             Buffers: shared hit=38
+                                 ->  Index Scan using date_dim_pkey on date_dim d3  (cost=0.29..0.33 rows=1 width=8) (actual time=0.002..0.002 rows=1 loops=38)
+                                       Index Cond: (d_date_sk = catalog_sales.cs_ship_date_sk)
+                                       Buffers: shared hit=114
+                           ->  Seq Scan on promotion  (cost=0.00..11.00 rows=300 width=4) (actual time=0.001..0.010 rows=164 loops=37)
+                                 Buffers: shared hit=203
+ Planning:
+   Buffers: shared hit=568
+ Planning Time: 24.871 ms
+ Execution Time: 1037.331 ms
+(91 rows)
+
+Time: 1075,928 ms (00:01,076)

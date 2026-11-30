@@ -1,0 +1,58 @@
+qid,suite,kind,status,exec_ms,rows,check,checksum,prepare_ms,plan_hash,plan,dplan,error
+tpch_01,tpch,prepare,ok,,,n/a,,27.6,md5:f426c2f91ec6127bbfb91a57413a59e9,PLAN SORT (LINEITEM NATURAL),"Select Expression
+    -> Sort (record length: 140, key length: 16) (rows=6.00)
+        -> Hash Aggregate (keys: 2, key length: 14, group length: 720) (rows=6.00)
+            -> Filter (rows=5917417.03)
+                -> Table ""LINEITEM"" Full Scan (rows=6001215.00)",
+tpch_01,tpch,measured,ok,10421.8,4,MISMATCH,sha1:ab291ab1b216283c6c379e5d501453a5b186ff7e,,md5:f426c2f91ec6127bbfb91a57413a59e9,,,
+tpch_01,tpch,measured,ok,10178.3,4,MISMATCH,sha1:ab291ab1b216283c6c379e5d501453a5b186ff7e,,md5:f426c2f91ec6127bbfb91a57413a59e9,,,
+tpch_01,tpch,measured,ok,10338.6,4,MISMATCH,sha1:ab291ab1b216283c6c379e5d501453a5b186ff7e,,md5:f426c2f91ec6127bbfb91a57413a59e9,,,
+tpch_03,tpch,prepare,ok,,,n/a,,34.4,md5:125b7c19bbfe575c32ced2a7ed00d856,"PLAN SORT (JOIN (HASH (ORDERS NATURAL, CUSTOMER NATURAL), LINEITEM INDEX (LINEITEM_PK)))","Select Expression
+    -> Sort (record length: 60, key length: 28) (rows=312565.41)
+        -> Hash Aggregate (keys: 3, key length: 15, group length: 96) (rows=312565.41)
+            -> Nested Loop Join (inner) (rows=312565.41)
+                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=144959.00)
+                    -> Filter (rows=721380.48)
+                        -> Table ""ORDERS"" Full Scan (rows=1500000.00)
+                    -> Record Buffer (record length: 65) (rows=30142.00)
+                        -> Filter (rows=30142.00)
+                            -> Table ""CUSTOMER"" Full Scan (rows=150000.00)
+                -> Filter (rows=2.16)
+                    -> Table ""LINEITEM"" Access By ID (rows=3.98)
+                        -> Bitmap
+                            -> Index ""LINEITEM_PK"" Range Scan (partial match: 1/2)",
+tpch_03,tpch,measured,ok,1823.5,11626,MISMATCH,sha1:3d4f3420dcb3bc555984454b1426377a553bd16c,,md5:125b7c19bbfe575c32ced2a7ed00d856,,,
+tpch_03,tpch,measured,ok,1808.9,11626,MISMATCH,sha1:3d4f3420dcb3bc555984454b1426377a553bd16c,,md5:125b7c19bbfe575c32ced2a7ed00d856,,,
+tpch_03,tpch,measured,ok,1788.8,11626,MISMATCH,sha1:3d4f3420dcb3bc555984454b1426377a553bd16c,,md5:125b7c19bbfe575c32ced2a7ed00d856,,,
+tpch_06,tpch,prepare,ok,,,n/a,,21.3,md5:7edd07cb9c357bde4516b3aeeea404c1,PLAN (LINEITEM NATURAL),"Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=396378.37)
+            -> Table ""LINEITEM"" Full Scan (rows=6001215.00)",
+tpch_06,tpch,measured,ok,1975.4,1,MISMATCH,sha1:7f6ee2f54c0a364ac66374467a77b7acdb424243,,md5:7edd07cb9c357bde4516b3aeeea404c1,,,
+tpch_06,tpch,measured,ok,2007.9,1,MISMATCH,sha1:7f6ee2f54c0a364ac66374467a77b7acdb424243,,md5:7edd07cb9c357bde4516b3aeeea404c1,,,
+tpch_06,tpch,measured,ok,2042.3,1,MISMATCH,sha1:7f6ee2f54c0a364ac66374467a77b7acdb424243,,md5:7edd07cb9c357bde4516b3aeeea404c1,,,
+tpch_12,tpch,prepare,ok,,,n/a,,27.8,md5:43a45e54831d86276c9207276174b136,"PLAN SORT (JOIN (LINEITEM NATURAL, ORDERS INDEX (ORDERS_PK)))","Select Expression
+    -> Sort (record length: 84, key length: 44) (rows=2.00)
+        -> Hash Aggregate (keys: 1, key length: 43, group length: 144) (rows=2.00)
+            -> Nested Loop Join (inner) (rows=375995.07)
+                -> Filter (rows=375995.07)
+                    -> Table ""LINEITEM"" Full Scan (rows=6001215.00)
+                -> Filter (rows=1.00)
+                    -> Table ""ORDERS"" Access By ID (rows=1.00)
+                        -> Bitmap
+                            -> Index ""ORDERS_PK"" Unique Scan",
+tpch_12,tpch,measured,ok,3221.5,2,MISMATCH,sha1:03befedc981c342ec267fa280efd1c7d8cd861b5,,md5:43a45e54831d86276c9207276174b136,,,
+tpch_12,tpch,measured,ok,3184.7,2,MISMATCH,sha1:03befedc981c342ec267fa280efd1c7d8cd861b5,,md5:43a45e54831d86276c9207276174b136,,,
+tpch_12,tpch,measured,ok,3258.0,2,MISMATCH,sha1:03befedc981c342ec267fa280efd1c7d8cd861b5,,md5:43a45e54831d86276c9207276174b136,,,
+tpch_19,tpch,prepare,ok,,,n/a,,28.9,md5:5d486ea4504b6093489f744b7ae10b1d,"PLAN HASH (LINEITEM NATURAL, PART NATURAL)","Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=3643.79)
+            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=6447.36)
+                -> Filter (rows=392426.36)
+                    -> Table ""LINEITEM"" Full Scan (rows=6001215.00)
+                -> Record Buffer (record length: 113) (rows=3315.53)
+                    -> Filter (rows=3315.53)
+                        -> Table ""PART"" Full Scan (rows=200000.00)",
+tpch_19,tpch,measured,ok,2899.3,1,MISMATCH,sha1:fdbb69ef267966a7f2b1807c396649eda4c073b3,,md5:5d486ea4504b6093489f744b7ae10b1d,,,
+tpch_19,tpch,measured,ok,2843.3,1,MISMATCH,sha1:fdbb69ef267966a7f2b1807c396649eda4c073b3,,md5:5d486ea4504b6093489f744b7ae10b1d,,,
+tpch_19,tpch,measured,ok,2826.9,1,MISMATCH,sha1:fdbb69ef267966a7f2b1807c396649eda4c073b3,,md5:5d486ea4504b6093489f744b7ae10b1d,,,

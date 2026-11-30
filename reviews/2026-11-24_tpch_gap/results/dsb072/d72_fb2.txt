@@ -1,0 +1,78 @@
+
+N                               DefaultDbCachePages
+V                               131072
+
+N                               OuterJoinConversion
+V                               true
+
+N                               SubQueryConversion
+V                               true
+
+N                               JoinOrderDP
+V                               true
+
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> First N Records (rows=1.00)
+            -> Top N Sort (top: 100, record length: 960, key length: 916) (rows=1.00)
+                -> Hash Aggregate (keys: 3, key length: 891, group length: 208) (rows=1.00)
+                    -> Nested Loop Join (outer) (rows=1.00)
+                        -> Nested Loop Join (outer) (rows=1.00)
+                            -> Filter (rows=1.00)
+                                -> Nested Loop Join (inner) (rows=1.00)
+                                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=7260.34)
+                                        -> Nested Loop Join (inner) (rows=7260.34)
+                                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=55583.50)
+                                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=333500.97)
+                                                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=66744964.82)
+                                                        -> Table "INVENTORY" as "T INVENTORY" Full Scan (rows=11745000.00)
+                                                        -> Record Buffer (record length: 1033) (rows=6790.00)
+                                                            -> Filter (rows=6790.00)
+                                                                -> Table "ITEM" as "T ITEM" Full Scan (rows=18000.00)
+                                                        -> Record Buffer (record length: 57) (rows=275130.81)
+                                                            -> Filter (rows=275130.81)
+                                                                -> Table "CATALOG_SALES" as "T CATALOG_SALES" Full Scan (rows=1438815.00)
+                                                    -> Record Buffer (record length: 41) (rows=365.00)
+                                                        -> Filter (rows=365.00)
+                                                            -> Table "DATE_DIM" as "T D1" Full Scan (rows=73049.00)
+                                                -> Record Buffer (record length: 89) (rows=1200.00)
+                                                    -> Filter (rows=1200.00)
+                                                        -> Table "HOUSEHOLD_DEMOGRAPHICS" as "T HOUSEHOLD_DEMOGRAPHICS" Full Scan (rows=7200.00)
+                                            -> Filter (rows=0.13)
+                                                -> Table "CUSTOMER_DEMOGRAPHICS" as "T CUSTOMER_DEMOGRAPHICS" Access By ID (rows=1.00)
+                                                    -> Bitmap
+                                                        -> Index "CUSTOMER_DEMOGRAPHICS_PK" Unique Scan
+                                        -> Record Buffer (record length: 113) (rows=5.00)
+                                            -> Table "WAREHOUSE" as "T WAREHOUSE" Full Scan (rows=5.00)
+                                    -> Filter (rows=0.000096)
+                                        -> Table "DATE_DIM" as "T D2" Access By ID (rows=1.00)
+                                            -> Bitmap
+                                                -> Index "DATE_DIM_PK" Unique Scan
+                                    -> Filter (rows=0.50)
+                                        -> Table "DATE_DIM" as "T D3" Access By ID (rows=1.00)
+                                            -> Bitmap
+                                                -> Index "DATE_DIM_PK" Unique Scan
+                            -> Filter (rows=1.00)
+                                -> Table "PROMOTION" as "T PROMOTION" Access By ID (rows=1.00)
+                                    -> Bitmap
+                                        -> Index "PROMOTION_PK" Unique Scan
+                        -> Filter (rows=1.00)
+                            -> Table "CATALOG_RETURNS" as "T CATALOG_RETURNS" Access By ID (rows=1.00)
+                                -> Bitmap
+                                    -> Index "CATALOG_RETURNS_PK" Unique Scan
+
+Q                               V3 as written, JoinOrderDP                                                                              
+C                               34
+S                                                                          37
+
+
+Current memory = 2201915280
+Delta memory = 2440192
+Max memory = 2232456368
+Elapsed time = 27.473 sec
+Buffers = 131072
+Reads = 68039
+Writes = 0
+Fetches = 17941037

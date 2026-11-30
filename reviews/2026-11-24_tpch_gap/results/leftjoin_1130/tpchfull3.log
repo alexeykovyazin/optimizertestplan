@@ -1,0 +1,18 @@
+conf8 made
+defender cpu before lt3e fast: 3632
+defender cpu after lt3e fast: 3635
+lt3e fast done 22:53:54,84
+defender cpu before ljfe fast: 3636
+defender cpu after ljfe fast: 3639
+ljfe fast done 22:56:53,77
+defender cpu before ljfe slow: 3639
+defender cpu after ljfe slow: 3654
+ljfe slow done 23:06:56,47
+defender cpu before ljte fast: 3655
+defender cpu after ljte fast: 3658
+ljte fast done 23:09:53,80
+        STATE              : 1  STOPPED 
+RESTORED f2
+RESTORED conf
+23.11.2026  09:32    10ÿ125ÿ049ÿ856 imdb_fb5.fdb
+TPCHFULL3DONE

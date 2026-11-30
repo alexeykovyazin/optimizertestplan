@@ -1,0 +1,54 @@
+conf8 made
+cpu probe before_lt3_r1: 0.957 s
+cpu probe after_lt3_r1: 0.925 s
+lt3 r1 done 22:14:48,68
+cpu probe before_ljb_r1: 0.899 s
+cpu probe after_ljb_r1: 0.928 s
+ljb r1 done 22:17:07,94
+cpu probe before_ljt_r1: 0.899 s
+cpu probe after_ljt_r1: 0.901 s
+ljt r1 done 22:19:29,40
+cpu probe before_ljf_r1: 0.938 s
+cpu probe after_ljf_r1: 0.898 s
+ljf r1 done 22:21:52,27
+cpu probe before_ljf_r2: 0.925 s
+cpu probe after_ljf_r2: 0.849 s
+ljf r2 done 22:24:15,44
+cpu probe before_ljt_r2: 0.963 s
+cpu probe after_ljt_r2: 1.076 s
+ljt r2 done 22:26:40,76
+cpu probe before_ljb_r2: 0.896 s
+cpu probe after_ljb_r2: 0.949 s
+ljb r2 done 22:29:03,61
+cpu probe before_lt3_r2: 0.985 s
+cpu probe after_lt3_r2: 0.978 s
+lt3 r2 done 22:31:28,68
+cpu probe before_ljb_r3: 1.114 s
+cpu probe after_ljb_r3: 1.009 s
+ljb r3 done 22:33:52,69
+cpu probe before_lt3_r3: 0.845 s
+cpu probe after_lt3_r3: 1.072 s
+lt3 r3 done 22:35:46,09
+cpu probe before_ljf_r3: 0.894 s
+cpu probe after_ljf_r3: 0.950 s
+ljf r3 done 22:37:36,98
+cpu probe before_ljt_r3: 0.825 s
+cpu probe after_ljt_r3: 0.867 s
+ljt r3 done 22:39:27,65
+cpu probe before_ljt_r4: 0.868 s
+cpu probe after_ljt_r4: 0.886 s
+ljt r4 done 22:41:19,69
+cpu probe before_ljf_r4: 0.867 s
+cpu probe after_ljf_r4: 0.870 s
+ljf r4 done 22:43:09,25
+cpu probe before_lt3_r4: 0.806 s
+cpu probe after_lt3_r4: 1.022 s
+lt3 r4 done 22:45:02,56
+cpu probe before_ljb_r4: 0.847 s
+cpu probe after_ljb_r4: 0.951 s
+ljb r4 done 22:46:53,36
+        STATE              : 1  STOPPED 
+RESTORED f2
+RESTORED conf
+23.11.2026  09:32    10ÿ125ÿ049ÿ856 imdb_fb5.fdb
+LJABDONE

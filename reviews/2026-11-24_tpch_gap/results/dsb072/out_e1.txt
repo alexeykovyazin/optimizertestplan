@@ -1,0 +1,110 @@
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=26.58)
+            -> Nested Loop Join (inner) (rows=53.16)
+                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=2424.26)
+                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=24242.63)
+                        -> Filter (rows=75189.36)
+                            -> Table "CS" Full Scan (rows=300757.43)
+                        -> Record Buffer (record length: 113) (rows=967.26)
+                            -> Filter (rows=967.26)
+                                -> Table "IT" Full Scan (rows=3224.21)
+                    -> Record Buffer (record length: 89) (rows=720.71)
+                        -> Filter (rows=720.71)
+                            -> Table "HD" Full Scan (rows=7207.06)
+                -> Filter (rows=0.100000)
+                    -> Table "DD" as "D1" Access By ID (rows=1.00)
+                        -> Bitmap
+                            -> Index "RDB$PRIMARY1" Unique Scan
+                -> Filter (rows=0.50)
+                    -> Table "DD" as "D3" Access By ID (rows=1.00)
+                        -> Bitmap
+                            -> Index "RDB$PRIMARY1" Unique Scan
+                -> Filter (rows=0.025000)
+                    -> Table "CD" Access By ID (rows=1.00)
+                        -> Bitmap
+                            -> Index "RDB$PRIMARY3" Unique Scan
+                -> Filter (rows=7.01)
+                    -> Table "DD" as "D2" Access By ID (rows=7.01)
+                        -> Bitmap
+                            -> Index "DD_WEEK" Range Scan (full match)
+                -> Filter (rows=2.50)
+                    -> Table "INV" Access By ID (rows=5.00)
+                        -> Bitmap
+                            -> Index "INV_PK" Range Scan (partial match: 2/3)
+            -> Record Buffer (record length: 25) (rows=5.00)
+                -> Table "WH" Full Scan (rows=5.00)
+
+Q                               E1-M0
+C                               0
+
+
+Current memory = 19610528
+Delta memory = 156784
+Max memory = 22432880
+Elapsed time = 0.081 sec
+Buffers = 2048
+Reads = 3401
+Writes = 2
+Fetches = 345380
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Nested Loop Join (inner) (rows=263780.08)
+            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=52704.35)
+                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=7518.94)
+                    -> Filter (rows=75189.36)
+                        -> Table "CS" Full Scan (rows=300757.43)
+                    -> Record Buffer (record length: 33) (rows=7315.16)
+                        -> Filter (rows=7315.16)
+                            -> Table "DD" as "D1" Full Scan (rows=73151.65)
+                -> Record Buffer (record length: 33) (rows=73151.65)
+                    -> Table "DD" as "D2" Full Scan (rows=73151.65)
+            -> Count (rows=1.00)
+                -> Filter (rows=5.00)
+                    -> Table "INV" Access By ID (rows=5.00)
+                        -> Bitmap
+                            -> Index "INV_PK" Range Scan (partial match: 2/3)
+
+Q                               E1-M3
+C                               6315
+
+
+Current memory = 19637552
+Delta memory = 27024
+Max memory = 24694672
+Elapsed time = 0.091 sec
+Buffers = 2048
+Reads = 3884
+Writes = 0
+Fetches = 505540
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=6884660.07)
+            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=68846600.66)
+                -> Hash Join (inner) (keys: 1, total key length: 8) (rows=2746928.71)
+                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=3918838.24)
+                        -> Table "INV" Full Scan (rows=3918838.24)
+                        -> Record Buffer (record length: 33) (rows=73151.65)
+                            -> Table "DD" as "D2" Full Scan (rows=73151.65)
+                    -> Record Buffer (record length: 33) (rows=7315.16)
+                        -> Filter (rows=7315.16)
+                            -> Table "DD" as "D1" Full Scan (rows=73151.65)
+                -> Record Buffer (record length: 33) (rows=75189.36)
+                    -> Filter (rows=75189.36)
+                        -> Table "CS" Full Scan (rows=300757.43)
+
+Q                               E2-M3 no index on the week
+C                               6315
+
+
+Current memory = 19664912
+Delta memory = 27360
+Max memory = 25144672
+Elapsed time = 2.296 sec
+Buffers = 2048
+Reads = 36359
+Writes = 0
+Fetches = 4508899
