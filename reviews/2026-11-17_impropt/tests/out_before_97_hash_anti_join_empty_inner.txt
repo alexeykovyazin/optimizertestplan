@@ -1,0 +1,28 @@
+
+Q                               E01         
+C                               3000
+
+
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+After line 37 in file 97_hash_anti_join_empty_inner.sql
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+After line 40 in file 97_hash_anti_join_empty_inner.sql
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+After line 43 in file 97_hash_anti_join_empty_inner.sql
+
+Q                               E05         
+C                               3000
+
+
+
+Q                               E06         
+C                               3000
+
+
+-- rc=1, 0 s

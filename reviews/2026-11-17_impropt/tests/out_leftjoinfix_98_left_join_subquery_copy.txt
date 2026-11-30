@@ -1,0 +1,59 @@
+
+Q                               G01         
+N                               1
+
+
+
+Q                               G02         
+R                               ok      
+
+
+
+Q                               G03         
+XID                             1
+YID                             1
+
+
+
+Q                               G04         
+R                               ok      
+
+
+
+Q                               G05         
+N                               1
+
+
+
+Q                               G06         
+N                               1
+
+
+
+Q                               G07         
+XID                             1
+YID                             1
+
+
+
+Q                               G08         
+N                               1
+
+
+
+Q                               G09         
+N                               2
+M                               0
+
+
+
+Q                               G10         
+N                               1
+
+
+
+Q                               G11         
+N                               1
+
+
+-- rc=0, 1 s

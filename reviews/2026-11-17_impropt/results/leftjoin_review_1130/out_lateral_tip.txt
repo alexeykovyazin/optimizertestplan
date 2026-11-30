@@ -1,0 +1,152 @@
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+After line 2 in file lj_q3.sql
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+After line 4 in file lj_q3.sql
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+After line 5 in file lj_q3.sql
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+After line 6 in file lj_q3.sql
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+After line 7 in file lj_q3.sql
+
+Q                               LT06
+C                               30
+S                                                                       29622
+M                                                                       25296
+
+
+
+Q                               LT07
+C                               90
+S                               180
+M                               200
+CM                              6
+
+
+
+Q                               LT08
+C                               570
+S                               5700
+M                               1865
+CM                              52
+
+
+
+Q                               LT09
+C                               9
+S                               90
+M                               40
+CM                              2
+
+
+
+Q                               LT10
+C                               30
+S                               870
+M                               94
+CM                              3
+
+
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+After line 13 in file lj_q3.sql
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+After line 14 in file lj_q3.sql
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+After line 15 in file lj_q3.sql
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+After line 16 in file lj_q3.sql
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+After line 17 in file lj_q3.sql
+
+Q                               LT16
+C                               30
+S                                                                       62997
+
+
+
+Q                               LT17
+C                               30
+S                                                                       57303
+
+
+
+Q                               LT18
+C                               28
+S                               832
+
+
+
+Q                               LT19
+C                               1
+S                               38
+
+
+
+Q                               LT20
+C                               30
+S                                                                       47907
+
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+After line 23 in file lj_q3.sql
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+After line 26 in file lj_q3.sql
+
+Q                               LN03
+C                               3008
+CN                              2953
+SN                              4435452
+
+
+
+Q                               LN04
+C                               4087
+CN                              4014
+SN                              6033630
+S                                                                        5516
+
+
+
+Q                               LN05
+C                               339
+CN                              266
+SN                              26260
+S                                                                         365
+
+
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+After line 34 in file lj_q3.sql
+
+Q                               LN07
+C                               694
+CN                              474
+SN                              46013
+
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+After line 38 in file lj_q3.sql

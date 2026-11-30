@@ -1,0 +1,23 @@
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+After line 33 in file 100_left_join_lateral_parent_reference.sql
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+After line 36 in file 100_left_join_lateral_parent_reference.sql
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+After line 39 in file 100_left_join_lateral_parent_reference.sql
+
+Statement failed, SQLSTATE = 22000
+no current record for fetch operation
+After line 42 in file 100_left_join_lateral_parent_reference.sql
+
+Q                               L05         
+C                               4
+S                                                                           8
+
+
+-- rc=1, 0 s

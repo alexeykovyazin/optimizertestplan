@@ -1,0 +1,42 @@
+
+PLAN JOIN (PA NATURAL, PB INDEX (RDB$PRIMARY1))
+
+Q                ID NAME                 
+====== ============ ==================== 
+X01               1 b6                   
+X01               2 b7                   
+X01               3 b8                   
+
+
+PLAN JOIN (PA INDEX (RDB$PRIMARY2), PB INDEX (RDB$PRIMARY1))
+
+Q                ID NAME                 
+====== ============ ==================== 
+X02               1 b6                   
+X02               2 b7                   
+X02               3 b8                   
+
+
+PLAN JOIN (PA ORDER RDB$PRIMARY2, PB INDEX (RDB$PRIMARY1))
+
+Q                ID NAME                 
+====== ============ ==================== 
+X03               1 b6                   
+X03               2 b7                   
+X03               3 b8                   
+
+
+PLAN JOIN (T PA NATURAL, T PB INDEX (RDB$PRIMARY1))
+
+Q                          C                     M 
+====== ===================== ===================== 
+X04                        3                     3 
+
+
+PLAN HASH (PA INDEX (RDB$PRIMARY2), PB INDEX (RDB$PRIMARY1))
+
+Q                          C                     M 
+====== ===================== ===================== 
+X05                    20000                 19995 
+
+-- rc=0, 0 s

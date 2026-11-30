@@ -1,0 +1,343 @@
+
+Q                               PS01
+C                               20335
+CN                              19967
+SN                              29968754
+SJ                              31790
+SX                              20335
+
+
+
+Q                               PS02
+C                               1943
+CN                              1943
+SN                              2918038
+SJ                              3132
+SX                              1809
+
+
+
+Q                               PS03
+C                               200
+CN                              0
+SN                              <null>
+SJ                              <null>
+SX                              201
+
+
+
+Q                               PS04
+C                               19824
+CN                              19824
+SN                              29741690
+SJ                              20216
+
+
+
+Q                               PS05
+C                               667
+CN                              299
+C1                              299
+S1                              299
+S2                              37099
+
+
+
+Q                               PS06
+C                               100
+CN                              44
+C1                              44
+S2                              5644
+CC                              43
+
+
+
+Q                               PS07
+CNT                             7847
+CN                              7479
+SN                              11204880
+
+
+
+Q                               PS08
+CNT                             7934
+CN                              7571
+SN                              11361862
+
+
+
+Q                               PS09
+CNT                             667
+CN                              0
+SN                              <null>
+
+
+
+Q                               PS10
+C                               29
+CN                              0
+S1                              29628
+S2                              <null>
+
+
+
+Q                               PS11
+C                               31
+CN                              0
+S1                              30429
+S2                              <null>
+
+
+
+Q                               PS12
+C                               0
+CN                              0
+S1                              <null>
+S2                              <null>
+
+
+
+Q                               PS13
+C                               376
+CN                              256
+S1                              381267
+S2                              21056
+
+
+
+Q                               PS14
+S                               2956
+
+
+
+Q                               PS15
+ID                              1
+C                               667
+CN                              299
+
+Q                               PS15
+ID                              2
+C                               667
+CN                              297
+
+
+
+Q                               PA01
+C                               696
+CN                              696
+SN                              1139700
+
+Q                               PA02
+C                               0
+CN                              0
+SN                              <null>
+
+Q                               PA03
+C                               1105
+CN                              1105
+SN                              1682745
+
+Q                               PA04
+C                               17
+CN                              0
+SN                              <null>
+
+Q                               PA05
+C                               667
+CN                              281
+SN                              8606
+
+Q                               PA06
+C                               3886
+CN                              3857
+SN                              5815689
+
+Q                               PA07
+C                               200
+CN                              0
+SN                              <null>
+
+
+
+Q                               DM00
+C                               2000
+S1                              2001000
+S2                              52323
+S3                              3424
+S4                              3000
+S5                                                                   53786.00
+S6                              3638
+
+
+
+Q                               DM01
+C                               2000
+S1                              2001000
+S2                              52323
+S3                              3424
+S4                              3368
+S5                                                                   53786.00
+S6                              3638
+
+
+
+Q                               DM02
+C                               2000
+S1                              2001000
+S2                              52323
+S3                              3424
+S4                              2480
+S5                                                                   53786.00
+S6                              3638
+
+
+
+Q                               DM03
+C                               1632
+S1                              1633813
+S2                              43400
+S3                              2798
+S4                              2469
+S5                                                                   43711.00
+S6                              2972
+
+
+
+Q                               DM04
+C                               867
+S1                              57397200
+S2                              1470
+S3                              20758
+
+
+
+Q                               DM05
+C                               667
+S1                              667000
+S2                              17521
+S3                              1136
+S4                              1000
+CK                              591
+
+
+
+Q                               DM06
+C                               2000
+S1                              2001000
+S2                              52323
+S3                              3424
+S4                              3000
+S5                                                                   53786.00
+S6                              3637
+
+
+Statement failed, SQLSTATE = HY015
+Dynamic SQL Error
+-SQL error code = -504
+-Invalid cursor reference
+-Relation P is not found in cursor CU
+After line 101 in file lj_q2.sql
+
+Q                               CU02
+C                               2000
+S1                              2001000
+S2                              52323
+S3                              3424
+S4                              3000
+S5                                                                   53786.00
+S6                              3638
+
+
+Statement failed, SQLSTATE = HY015
+Dynamic SQL Error
+-SQL error code = -504
+-Invalid cursor reference
+-Relation D is not found in cursor CU
+After line 117 in file lj_q2.sql
+
+Q                               CU04
+C                               3000
+S1                              4501500
+S2                              103912
+S3                              4805
+S4                              3000
+S5                                                                  102566.00
+S6                              5000
+
+
+Statement failed, SQLSTATE = HY015
+Dynamic SQL Error
+-SQL error code = -504
+-Invalid cursor reference
+-Relation U is not found in cursor CU
+After line 133 in file lj_q2.sql
+
+Q                               CU06
+C                               30
+S1                              870
+S2                              30
+
+
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Token unknown - line 1, column 116
+-with
+At line 149 in file lj_q2.sql
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-WITH LOCK can be used only with a single physical table
+After line 150 in file lj_q2.sql
+
+Q                               WL02
+C                               2000
+S1                              2001000
+S2                              52323
+S3                              3424
+S4                              3000
+S5                                                                   53786.00
+S6                              3638
+
+
+
+Q                               WL03
+C                               3000
+S1                              4501500
+S2                              103912
+S3                              4805
+S4                              3000
+S5                                                                  102566.00
+S6                              5000
+
+
+
+Q                               WL04
+C                               30
+S1                              870
+S2                              30
+
+
+
+Q                               PL01
+C                               20335
+CN                              19967
+SN                              29968754
+
+
+
+Q                               PL02
+C                               20335
+CN                              19967
+SN                              29968754
+
+
+
+Q                               RC01
+C                               13
+S1                              160
+S2                              128
+C2                              13
+S3                              15
+
+
