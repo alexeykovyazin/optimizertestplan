@@ -1,0 +1,568 @@
+
+RDB$CONFIG_VALUE                                                                                                                                                                                                                                                
+=============================================================================================================================================================================================================================================================== 
+true                                                                                                                                                                                                                                                            
+
+
+PLAN HASH (P NATURAL, D NATURAL)
+
+Q                               J01         
+C                               225
+S                               56825
+
+
+
+PLAN HASH (P NATURAL, D NATURAL)
+
+Q                               J02         
+C                               275
+S                               68425
+
+
+
+PLAN HASH (P NATURAL, D NATURAL)
+
+Q                               J03         
+C                               76
+S                               19732
+
+
+
+PLAN HASH (P NATURAL, D NATURAL)
+
+Q                               J04         
+C                               424
+S                               105518
+
+
+
+PLAN HASH (P NATURAL, D NATURAL)
+
+Q                               J05         
+C                               225
+S                               56825
+
+
+
+PLAN HASH (P NATURAL, D NATURAL)
+
+Q                               J06         
+C                               313
+S                               77773
+
+
+
+PLAN HASH (P NATURAL, D NATURAL)
+
+Q                               J07         
+C                               114
+S                               28635
+
+
+
+PLAN HASH (P NATURAL, D NATURAL)
+
+Q                               J08         
+C                               386
+S                               96615
+
+
+
+PLAN HASH (P NATURAL, D NATURAL)
+
+Q                               J09         
+C                               162
+S                               41144
+
+
+
+PLAN HASH (P NATURAL, D NATURAL)
+
+Q                               J10         
+C                               286
+S                               68786
+
+
+
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               J11         
+C                               225
+S                               56825
+
+
+
+PLAN (D NATURAL)
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               J12         
+C                               0
+S                               <null>
+
+
+
+PLAN HASH (HASH (P NATURAL, C NATURAL), D NATURAL)
+
+Q                               J13         
+C                               181
+S                               45569
+
+
+
+PLAN JOIN (P INDEX (RDB$PRIMARY1), C INDEX (RDB$PRIMARY2))
+
+Q                               J14         
+C                               21
+S                               1783
+
+
+
+PLAN JOIN (P INDEX (RDB$PRIMARY1), C INDEX (RDB$PRIMARY2))
+
+Q                               J15         
+C                               8
+S                               682
+
+
+
+PLAN JOIN (P INDEX (RDB$PRIMARY1), C INDEX (RDB$PRIMARY2))
+
+Q                               J16         
+C                               15
+S                               1273
+
+
+
+PLAN HASH (P NATURAL, D NATURAL)
+
+Q                               J17         
+C                               275
+S                               69575
+
+
+
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               J18         
+C                               125
+S                               31375
+
+
+
+PLAN (C INDEX (C_K))
+PLAN (C NATURAL)
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               J19         
+C                               190
+S                               48201
+
+
+
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               J20         
+C                               225
+S                               56825
+
+
+
+PLAN HASH (HASH (C NATURAL, P NATURAL), D NATURAL)
+
+Q                               J21         
+C                               160
+S                               39988
+
+
+
+PLAN SORT (HASH (P NATURAL, D NATURAL))
+
+Q                               J22         
+X                               0
+C                               49
+
+Q                               J22         
+X                               1
+C                               62
+
+Q                               J22         
+X                               2
+C                               51
+
+Q                               J22         
+X                               3
+C                               63
+
+
+
+PLAN HASH (P NATURAL, E NATURAL)
+
+Q                               J23         
+C                               500
+S                               125250
+
+
+
+PLAN HASH (D1 NATURAL, D2 NATURAL)
+
+Q                               J24         
+C                               712
+S                               285156
+
+
+
+Q                               J25         
+C                               275
+S                               68425
+
+
+
+PLAN HASH (P NATURAL, D NATURAL)
+
+Q                               J26         
+C                               38
+S                               9348
+
+
+
+PLAN HASH (P NATURAL, SORT (G D NATURAL))
+
+Q                               J27         
+C                               174
+S                               43871
+
+
+
+PLAN HASH (D1 NATURAL, D2 NATURAL)
+
+Q                               J28         
+C                               672
+S                               281240
+
+
+
+PLAN HASH (P NATURAL, D NATURAL)
+
+Q                               J29         
+C                               125
+S                               30895
+
+
+
+PLAN HASH (P NATURAL, D NATURAL)
+
+Q                               J30         
+C                               375
+S                               94355
+
+
+
+PLAN JOIN (P INDEX (RDB$PRIMARY1), C INDEX (RDB$PRIMARY2))
+
+Q                               J31         
+C                               23
+S                               1959
+
+
+
+RDB$CONFIG_VALUE                false
+
+
+
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               S01         
+C                               225
+S                               56825
+
+
+
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               S02         
+C                               275
+S                               68425
+
+
+
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               S03         
+C                               76
+S                               19732
+
+
+
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               S04         
+C                               424
+S                               105518
+
+
+
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               S05         
+C                               225
+S                               56825
+
+
+
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               S06         
+C                               313
+S                               77773
+
+
+
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               S07         
+C                               114
+S                               28635
+
+
+
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               S08         
+C                               386
+S                               96615
+
+
+
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               S09         
+C                               162
+S                               41144
+
+
+
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               S10         
+C                               286
+S                               68786
+
+
+
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               S11         
+C                               225
+S                               56825
+
+
+
+PLAN (D NATURAL)
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               S12         
+C                               0
+S                               <null>
+
+
+
+PLAN (D NATURAL)
+PLAN (C INDEX (C_K))
+PLAN (P NATURAL)
+
+Q                               S13         
+C                               181
+S                               45569
+
+
+
+PLAN (C INDEX (RDB$PRIMARY2))
+PLAN (P INDEX (RDB$PRIMARY1))
+
+Q                               S14         
+C                               21
+S                               1783
+
+
+
+PLAN (C INDEX (RDB$PRIMARY2))
+PLAN (P INDEX (RDB$PRIMARY1))
+
+Q                               S15         
+C                               8
+S                               682
+
+
+
+PLAN (C INDEX (RDB$PRIMARY2))
+PLAN (P INDEX (RDB$PRIMARY1))
+
+Q                               S16         
+C                               15
+S                               1273
+
+
+
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               S17         
+C                               275
+S                               69575
+
+
+
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               S18         
+C                               125
+S                               31375
+
+
+
+PLAN (C INDEX (C_K))
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               S19         
+C                               190
+S                               48201
+
+
+
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               S20         
+C                               225
+S                               56825
+
+
+
+PLAN (D NATURAL)
+PLAN HASH (C NATURAL, P NATURAL)
+
+Q                               S21         
+C                               160
+S                               39988
+
+
+
+PLAN (D NATURAL)
+PLAN SORT (P NATURAL)
+
+Q                               S22         
+X                               0
+C                               49
+
+Q                               S22         
+X                               1
+C                               62
+
+Q                               S22         
+X                               2
+C                               51
+
+Q                               S22         
+X                               3
+C                               63
+
+
+
+PLAN (E NATURAL)
+PLAN (P NATURAL)
+
+Q                               S23         
+C                               500
+S                               125250
+
+
+
+PLAN (D2 NATURAL)
+PLAN (D1 NATURAL)
+
+Q                               S24         
+C                               712
+S                               285156
+
+
+
+Q                               S25         
+C                               275
+S                               68425
+
+
+
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               S26         
+C                               38
+S                               9348
+
+
+
+PLAN SORT (G D NATURAL)
+PLAN (P NATURAL)
+
+Q                               S27         
+C                               174
+S                               43871
+
+
+
+PLAN (D2 NATURAL)
+PLAN (D1 NATURAL)
+
+Q                               S28         
+C                               672
+S                               281240
+
+
+
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               S29         
+C                               125
+S                               30895
+
+
+
+PLAN (D NATURAL)
+PLAN (P NATURAL)
+
+Q                               S30         
+C                               375
+S                               94355
+
+
+
+PLAN (C INDEX (RDB$PRIMARY2))
+PLAN (P INDEX (RDB$PRIMARY1))
+
+Q                               S31         
+C                               23
+S                               1959
+
+
+
+##### rc=0

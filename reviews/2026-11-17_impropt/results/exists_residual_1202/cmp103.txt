@@ -1,0 +1,70 @@
+01 ok   plan lines J/S: 1/2  C=225 S=56825
+    J PLAN HASH (P NATURAL, D NATURAL)
+02 ok   plan lines J/S: 1/2  C=275 S=68425
+    J PLAN HASH (P NATURAL, D NATURAL)
+03 ok   plan lines J/S: 1/2  C=76 S=19732
+    J PLAN HASH (P NATURAL, D NATURAL)
+04 ok   plan lines J/S: 1/2  C=424 S=105518
+    J PLAN HASH (P NATURAL, D NATURAL)
+05 ok   plan lines J/S: 1/2  C=225 S=56825
+    J PLAN HASH (P NATURAL, D NATURAL)
+06 ok   plan lines J/S: 1/2  C=313 S=77773
+    J PLAN HASH (P NATURAL, D NATURAL)
+07 ok   plan lines J/S: 1/2  C=114 S=28635
+    J PLAN HASH (P NATURAL, D NATURAL)
+08 ok   plan lines J/S: 1/2  C=386 S=96615
+    J PLAN HASH (P NATURAL, D NATURAL)
+09 ok   plan lines J/S: 1/2  C=162 S=41144
+    J PLAN HASH (P NATURAL, D NATURAL)
+10 ok   plan lines J/S: 1/2  C=286 S=68786
+    J PLAN HASH (P NATURAL, D NATURAL)
+11 ok   plan lines J/S: 2/2  C=225 S=56825
+    J PLAN (D NATURAL)
+    J PLAN (P NATURAL)
+12 ok   plan lines J/S: 3/3  C=0 S=<null>
+    J PLAN (D NATURAL)
+    J PLAN (D NATURAL)
+    J PLAN (P NATURAL)
+13 ok   plan lines J/S: 1/3  C=181 S=45569
+    J PLAN HASH (HASH (P NATURAL, C NATURAL), D NATURAL)
+14 ok   plan lines J/S: 1/2  C=21 S=1783
+    J PLAN JOIN (P INDEX (RDB$PRIMARY1), C INDEX (RDB$PRIMARY2))
+15 ok   plan lines J/S: 1/2  C=8 S=682
+    J PLAN JOIN (P INDEX (RDB$PRIMARY1), C INDEX (RDB$PRIMARY2))
+16 ok   plan lines J/S: 1/2  C=15 S=1273
+    J PLAN JOIN (P INDEX (RDB$PRIMARY1), C INDEX (RDB$PRIMARY2))
+17 ok   plan lines J/S: 1/2  C=275 S=69575
+    J PLAN HASH (P NATURAL, D NATURAL)
+18 ok   plan lines J/S: 2/2  C=125 S=31375
+    J PLAN (D NATURAL)
+    J PLAN (P NATURAL)
+19 ok   plan lines J/S: 4/3  C=190 S=48201
+    J PLAN (C INDEX (C_K))
+    J PLAN (C NATURAL)
+    J PLAN (D NATURAL)
+    J PLAN (P NATURAL)
+20 ok   plan lines J/S: 2/2  C=225 S=56825
+    J PLAN (D NATURAL)
+    J PLAN (P NATURAL)
+21 ok   plan lines J/S: 1/2  C=160 S=39988
+    J PLAN HASH (HASH (C NATURAL, P NATURAL), D NATURAL)
+22 ok   plan lines J/S: 1/2  X=0 C=49 X=1 C=62 X=2 C=51 X=3 C=63
+    J PLAN SORT (HASH (P NATURAL, D NATURAL))
+23 ok   plan lines J/S: 1/2  C=500 S=125250
+    J PLAN HASH (P NATURAL, E NATURAL)
+24 ok   plan lines J/S: 1/2  C=712 S=285156
+    J PLAN HASH (D1 NATURAL, D2 NATURAL)
+25 ok   plan lines J/S: 0/0  C=275 S=68425
+26 ok   plan lines J/S: 1/2  C=38 S=9348
+    J PLAN HASH (P NATURAL, D NATURAL)
+27 ok   plan lines J/S: 1/2  C=174 S=43871
+    J PLAN HASH (P NATURAL, SORT (G D NATURAL))
+28 ok   plan lines J/S: 1/2  C=672 S=281240
+    J PLAN HASH (D1 NATURAL, D2 NATURAL)
+29 ok   plan lines J/S: 1/2  C=125 S=30895
+    J PLAN HASH (P NATURAL, D NATURAL)
+30 ok   plan lines J/S: 1/2  C=375 S=94355
+    J PLAN HASH (P NATURAL, D NATURAL)
+31 ok   plan lines J/S: 1/2  C=23 S=1959
+    J PLAN JOIN (P INDEX (RDB$PRIMARY1), C INDEX (RDB$PRIMARY2))
+queries: 31, different: 0
