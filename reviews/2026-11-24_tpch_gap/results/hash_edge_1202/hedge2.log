@@ -1,0 +1,11 @@
+conf8 made
+scan main b done: 835 queries
+scan horses b done: 8 queries
+scan horses l done: 8 queries
+scan main l done: 835 queries
+scan done 13:31:33,24
+        STATE              : 1  STOPPED 
+RESTORED f2
+RESTORED conf
+23.11.2026  09:32    10ÿ125ÿ049ÿ856 imdb_fb5.fdb
+HEDGE2DONE 13:32:46,25

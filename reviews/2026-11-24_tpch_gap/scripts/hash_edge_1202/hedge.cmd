@@ -1,6 +1,6 @@
 @echo off
 rem hedge.cmd - the check of the hash edges of the join order search (the optimizer note 4.80).
-rem One build (engine13_he.dll, branch v5.0-impr-opt-hash-edge), the setting JoinOrderHashEdges false and true.
+rem One build (engine13_hedge.dll, branch v5.0-impr-opt-hash-edge), the setting JoinOrderHashEdges false and true.
 rem 1. The plans of every query of the suites with the setting off (tag b) and on (tag l):
 rem    E:\results\heall_main_b.csv, heall_main_l.csv, heall_horses_b.csv, heall_horses_l.csv.
 rem 2. he_pick.py picks the queries whose plan differs and every DSB 072 query: E:\fbdata\he_exp_<suite>.json.
@@ -90,10 +90,10 @@ C:\pgsql\bin\psql.exe -U postgres -d dsb -A -t -q -f E:\pgdumps\dsb-%2ref\q_%3.s
 goto :eof
 
 :swap
-rem %1 = the config; the engine is always engine13_he.dll
+rem %1 = the config; the engine is always engine13_hedge.dll
 sc stop FB_impropt >nul
 ping -n 15 127.0.0.1 >nul
-copy /y E:\fbdata\engine13_he.dll E:\fb50-impropt\plugins\engine13.dll >nul
+copy /y E:\fbdata\engine13_hedge.dll E:\fb50-impropt\plugins\engine13.dll >nul
 copy /y E:\fbdata\%1 %CONF% >nul
 sc start FB_impropt >nul
 ping -n 8 127.0.0.1 >nul

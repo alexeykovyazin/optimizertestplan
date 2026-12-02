@@ -1,0 +1,20 @@
+conf8 made
+scan main b done: 835 queries
+scan horses b done: 8 queries
+scan main l done: 835 queries
+scan horses l done: 8 queries
+scan done 11:41:40,04
+main: queries=835 plan differs=30 errors off/on=0/0
+horses: queries=8 plan differs=0 errors off/on=0/0
+dsb-s1: picked=15 (plan differs 15, timed 15): dsb_072_01 dsb_072_02 dsb_072_03 dsb_072_04 dsb_072_05 dsb_072_spj_01 dsb_072_spj_02 dsb_072_spj_03 dsb_072_spj_04 dsb_072_spj_05 dsb_084_spj_01 dsb_084_spj_02 dsb_084_spj_03 dsb_084_spj_04 dsb_084_spj_05
+dsb-s2: picked=15 (plan differs 15, timed 15): dsb_072_01 dsb_072_02 dsb_072_03 dsb_072_04 dsb_072_05 dsb_072_spj_01 dsb_072_spj_02 dsb_072_spj_03 dsb_072_spj_04 dsb_072_spj_05 dsb_084_spj_01 dsb_084_spj_02 dsb_084_spj_03 dsb_084_spj_04 dsb_084_spj_05
+pass off1 done 12:29:21,16
+pass on1 done 12:30:36,74
+pass on2 done 12:31:51,29
+pass off2 done 13:25:46,22
+        STATE              : 1  STOPPED 
+RESTORED f2
+RESTORED conf
+23.11.2026  09:32    10ÿ125ÿ049ÿ856 imdb_fb5.fdb
+FB PART DONE 13:26:07,67
+HEDGEDONE
