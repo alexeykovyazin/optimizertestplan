@@ -39,6 +39,8 @@ ALIASES = {
     'tstsqc': ['SubQueryConversion = true'],
     'tstsqcic': ['SubQueryConversion = true', 'UseIntegrityConstraints = true'],
     'tsthedge': [], 'tsthedgeoff': ['JoinOrderHashEdges = false'], 'tsthedgedp': ['JoinOrderDP = true'],
+    'tstsqrc': ['SubQueryConversion = true'],
+    'tstsqrcoff': ['SubQueryConversion = true', 'SubQueryResultCache = false'],
 }
 
 

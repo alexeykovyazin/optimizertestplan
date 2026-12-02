@@ -1,0 +1,110 @@
+
+Sub-query (cached, grouped on demand)
+    -> Singularity Check (rows=1.00)
+        -> Aggregate (rows=1.00)
+            -> Filter (rows=122.76)
+                -> Hash Aggregate (keys: 3, key length: 15, group length: 96) (rows=1227.63)
+                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1227.63)
+                        -> Filter (rows=254572.23)
+                            -> Table "STORE_RETURNS" as "CTR2 STORE_RETURNS" Full Scan (rows=720039.00)
+                        -> Record Buffer (record length: 33) (rows=365.00)
+                            -> Filter (rows=365.00)
+                                -> Table "DATE_DIM" as "CTR2 DATE_DIM" Full Scan (rows=73049.00)
+Sub-query (invariant) (grouped form)
+    -> Aggregate (rows=1.23)
+        -> Sort (record length: 52, key length: 8) (rows=1227.63)
+            -> Hash Aggregate (keys: 3, key length: 15, group length: 96) (rows=1227.63)
+                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1227.63)
+                    -> Filter (rows=254572.23)
+                        -> Table "STORE_RETURNS" as "CTR2 STORE_RETURNS" Full Scan (rows=720039.00)
+                    -> Record Buffer (record length: 33) (rows=365.00)
+                        -> Filter (rows=365.00)
+                            -> Table "DATE_DIM" as "CTR2 DATE_DIM" Full Scan (rows=73049.00)
+Select Expression
+    -> First N Records (rows=1.00)
+        -> Refetch
+            -> Top N Sort (top: 100, record length: 164, key length: 68) (rows=1.00)
+                -> Nested Loop Join (inner) (rows=1.00)
+                    -> Filter (rows=123.36)
+                        -> Hash Aggregate (keys: 3, key length: 15, group length: 96) (rows=414.93)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=414.93)
+                                -> Filter (rows=86043.84)
+                                    -> Table "STORE_RETURNS" as "CTR1 STORE_RETURNS" Full Scan (rows=720039.00)
+                                -> Record Buffer (record length: 33) (rows=365.00)
+                                    -> Filter (rows=365.00)
+                                        -> Table "DATE_DIM" as "CTR1 DATE_DIM" Full Scan (rows=73049.00)
+                    -> Filter (rows=0.25)
+                        -> Table "STORE" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "STORE_PK" Unique Scan
+                    -> Filter (rows=0.032048)
+                        -> Table "CUSTOMER" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "CUSTOMER_PK" Unique Scan
+                    -> Filter (rows=0.15)
+                        -> Table "CUSTOMER_DEMOGRAPHICS" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "CUSTOMER_DEMOGRAPHICS_PK" Unique Scan
+Current memory = 2200975440
+Delta memory = 1519440
+Max memory = 2201457520
+Elapsed time = 0.614 sec
+Buffers = 131072
+Reads = 6623
+Writes = 0
+Fetches = 2459490
+
+Sub-query (cached, grouped on demand)
+    -> Singularity Check (rows=1.00)
+        -> Aggregate (rows=1.00)
+            -> Filter (rows=122.76)
+                -> Hash Aggregate (keys: 3, key length: 15, group length: 96) (rows=1227.63)
+                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1227.63)
+                        -> Filter (rows=254572.23)
+                            -> Table "STORE_RETURNS" as "CTR2 STORE_RETURNS" Full Scan (rows=720039.00)
+                        -> Record Buffer (record length: 33) (rows=365.00)
+                            -> Filter (rows=365.00)
+                                -> Table "DATE_DIM" as "CTR2 DATE_DIM" Full Scan (rows=73049.00)
+Sub-query (invariant) (grouped form)
+    -> Aggregate (rows=1.23)
+        -> Sort (record length: 52, key length: 8) (rows=1227.63)
+            -> Hash Aggregate (keys: 3, key length: 15, group length: 96) (rows=1227.63)
+                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1227.63)
+                    -> Filter (rows=254572.23)
+                        -> Table "STORE_RETURNS" as "CTR2 STORE_RETURNS" Full Scan (rows=720039.00)
+                    -> Record Buffer (record length: 33) (rows=365.00)
+                        -> Filter (rows=365.00)
+                            -> Table "DATE_DIM" as "CTR2 DATE_DIM" Full Scan (rows=73049.00)
+Select Expression
+    -> First N Records (rows=1.00)
+        -> Refetch
+            -> Top N Sort (top: 100, record length: 164, key length: 68) (rows=1.00)
+                -> Nested Loop Join (inner) (rows=1.00)
+                    -> Filter (rows=123.36)
+                        -> Hash Aggregate (keys: 3, key length: 15, group length: 96) (rows=414.93)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=414.93)
+                                -> Filter (rows=86043.84)
+                                    -> Table "STORE_RETURNS" as "CTR1 STORE_RETURNS" Full Scan (rows=720039.00)
+                                -> Record Buffer (record length: 33) (rows=365.00)
+                                    -> Filter (rows=365.00)
+                                        -> Table "DATE_DIM" as "CTR1 DATE_DIM" Full Scan (rows=73049.00)
+                    -> Filter (rows=0.25)
+                        -> Table "STORE" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "STORE_PK" Unique Scan
+                    -> Filter (rows=0.032048)
+                        -> Table "CUSTOMER" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "CUSTOMER_PK" Unique Scan
+                    -> Filter (rows=0.15)
+                        -> Table "CUSTOMER_DEMOGRAPHICS" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "CUSTOMER_DEMOGRAPHICS_PK" Unique Scan
+Current memory = 2200976560
+Delta memory = 1120
+Max memory = 2201466416
+Elapsed time = 0.579 sec
+Buffers = 131072
+Reads = 0
+Writes = 0
+Fetches = 2457403

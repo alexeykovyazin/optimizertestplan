@@ -1,0 +1,84 @@
+
+Sub-query
+    -> Filter (rows=22.04)
+        -> Table "WEB_SALES" as "WS2" Full Scan (rows=719384.00)
+Select Expression
+    -> First N Records (rows=1.00)
+        -> Top N Sort (top: 100, record length: 52, key length: 12) (rows=1.00)
+            -> Aggregate (rows=1.00)
+                -> Hash Join (anti) (keys: 1, total key length: 4) (rows=2.92)
+                    -> Filter (rows=3.42)
+                        -> Nested Loop Join (inner) (rows=6.84)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=8194.59)
+                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=58233.31)
+                                    -> Filter (rows=58248.37)
+                                        -> Table "WEB_SALES" as "WS1" Full Scan (rows=719384.00)
+                                    -> Record Buffer (record length: 33) (rows=30.00)
+                                        -> Filter (rows=30.00)
+                                            -> Table "WEB_SITE" Full Scan (rows=30.00)
+                                -> Record Buffer (record length: 33) (rows=7036.00)
+                                    -> Filter (rows=7036.00)
+                                        -> Table "CUSTOMER_ADDRESS" Full Scan (rows=50000.00)
+                            -> Filter (rows=0.000835)
+                                -> Table "DATE_DIM" Access By ID (rows=1.00)
+                                    -> Bitmap
+                                        -> Index "DATE_DIM_PK" Unique Scan
+                    -> Record Buffer (record length: 33) (rows=8860.00)
+                        -> Filter (rows=8860.00)
+                            -> Table "WEB_RETURNS" as "WR1" Full Scan (rows=144042.00)
+
+order count                     223
+total shipping cost             595932.17
+total net profit                151893.27
+
+
+Current memory = 2201436640
+Delta memory = 1997344
+Max memory = 2203852144
+Elapsed time = 18.274 sec
+Buffers = 131072
+Reads = 10467
+Writes = 0
+Fetches = 105928619
+
+Sub-query
+    -> Filter (rows=22.04)
+        -> Table "WEB_SALES" as "WS2" Full Scan (rows=719384.00)
+Select Expression
+    -> First N Records (rows=1.00)
+        -> Top N Sort (top: 100, record length: 52, key length: 12) (rows=1.00)
+            -> Aggregate (rows=1.00)
+                -> Hash Join (anti) (keys: 1, total key length: 4) (rows=2.92)
+                    -> Filter (rows=3.42)
+                        -> Nested Loop Join (inner) (rows=6.84)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=8194.59)
+                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=58233.31)
+                                    -> Filter (rows=58248.37)
+                                        -> Table "WEB_SALES" as "WS1" Full Scan (rows=719384.00)
+                                    -> Record Buffer (record length: 33) (rows=30.00)
+                                        -> Filter (rows=30.00)
+                                            -> Table "WEB_SITE" Full Scan (rows=30.00)
+                                -> Record Buffer (record length: 33) (rows=7036.00)
+                                    -> Filter (rows=7036.00)
+                                        -> Table "CUSTOMER_ADDRESS" Full Scan (rows=50000.00)
+                            -> Filter (rows=0.000835)
+                                -> Table "DATE_DIM" Access By ID (rows=1.00)
+                                    -> Bitmap
+                                        -> Index "DATE_DIM_PK" Unique Scan
+                    -> Record Buffer (record length: 33) (rows=8860.00)
+                        -> Filter (rows=8860.00)
+                            -> Table "WEB_RETURNS" as "WR1" Full Scan (rows=144042.00)
+
+order count                     223
+total shipping cost             595932.17
+total net profit                151893.27
+
+
+Current memory = 2201437760
+Delta memory = 1120
+Max memory = 2203853968
+Elapsed time = 17.879 sec
+Buffers = 131072
+Reads = 0
+Writes = 0
+Fetches = 105926332

@@ -1,0 +1,96 @@
+
+Sub-query (cached, grouped on demand)
+    -> Singularity Check (rows=1.00)
+        -> Aggregate (rows=1.00)
+            -> Nested Loop Join (inner) (rows=1.00)
+                -> Filter (rows=0.45)
+                    -> Table "CATALOG_SALES" Access By ID (rows=79.36)
+                        -> Bitmap
+                            -> Index "CATALOG_SALES_PK" Range Scan (partial match: 1/2)
+                -> Filter (rows=0.001246)
+                    -> Table "DATE_DIM" Access By ID (rows=1.00)
+                        -> Bitmap
+                            -> Index "DATE_DIM_PK" Unique Scan
+Sub-query (invariant) (grouped form)
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 144) (rows=10.10)
+        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=10.10)
+            -> Filter (rows=8150.58)
+                -> Table "CATALOG_SALES" Full Scan (rows=1438815.00)
+            -> Record Buffer (record length: 33) (rows=91.00)
+                -> Filter (rows=91.00)
+                    -> Table "DATE_DIM" Full Scan (rows=73049.00)
+Select Expression
+    -> First N Records (rows=1.00)
+        -> Top N Sort (top: 100, record length: 36, key length: 12) (rows=1.00)
+            -> Aggregate (rows=1.00)
+                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=294.67)
+                    -> Nested Loop Join (inner) (rows=236536.43)
+                        -> Filter (rows=5961.35)
+                            -> Table "ITEM" Full Scan (rows=18000.00)
+                        -> Filter (rows=39.68)
+                            -> Table "CATALOG_SALES" Access By ID (rows=79.36)
+                                -> Bitmap
+                                    -> Index "CATALOG_SALES_PK" Range Scan (partial match: 1/2)
+                    -> Record Buffer (record length: 33) (rows=91.00)
+                        -> Filter (rows=91.00)
+                            -> Table "DATE_DIM" Full Scan (rows=73049.00)
+
+excess discount amount          2782578.47
+
+
+Current memory = 2201084096
+Delta memory = 1644800
+Max memory = 2201875536
+Elapsed time = 0.866 sec
+Buffers = 131072
+Reads = 18651
+Writes = 0
+Fetches = 2325471
+
+Sub-query (cached, grouped on demand)
+    -> Singularity Check (rows=1.00)
+        -> Aggregate (rows=1.00)
+            -> Nested Loop Join (inner) (rows=1.00)
+                -> Filter (rows=0.45)
+                    -> Table "CATALOG_SALES" Access By ID (rows=79.36)
+                        -> Bitmap
+                            -> Index "CATALOG_SALES_PK" Range Scan (partial match: 1/2)
+                -> Filter (rows=0.001246)
+                    -> Table "DATE_DIM" Access By ID (rows=1.00)
+                        -> Bitmap
+                            -> Index "DATE_DIM_PK" Unique Scan
+Sub-query (invariant) (grouped form)
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 144) (rows=10.10)
+        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=10.10)
+            -> Filter (rows=8150.58)
+                -> Table "CATALOG_SALES" Full Scan (rows=1438815.00)
+            -> Record Buffer (record length: 33) (rows=91.00)
+                -> Filter (rows=91.00)
+                    -> Table "DATE_DIM" Full Scan (rows=73049.00)
+Select Expression
+    -> First N Records (rows=1.00)
+        -> Top N Sort (top: 100, record length: 36, key length: 12) (rows=1.00)
+            -> Aggregate (rows=1.00)
+                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=294.67)
+                    -> Nested Loop Join (inner) (rows=236536.43)
+                        -> Filter (rows=5961.35)
+                            -> Table "ITEM" Full Scan (rows=18000.00)
+                        -> Filter (rows=39.68)
+                            -> Table "CATALOG_SALES" Access By ID (rows=79.36)
+                                -> Bitmap
+                                    -> Index "CATALOG_SALES_PK" Range Scan (partial match: 1/2)
+                    -> Record Buffer (record length: 33) (rows=91.00)
+                        -> Filter (rows=91.00)
+                            -> Table "DATE_DIM" Full Scan (rows=73049.00)
+
+excess discount amount          2782578.47
+
+
+Current memory = 2201085136
+Delta memory = 1040
+Max memory = 2201875536
+Elapsed time = 0.637 sec
+Buffers = 131072
+Reads = 0
+Writes = 0
+Fetches = 2323785

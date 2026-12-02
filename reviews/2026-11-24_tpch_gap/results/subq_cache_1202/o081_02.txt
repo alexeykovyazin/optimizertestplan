@@ -1,0 +1,1036 @@
+
+Sub-query (cached, grouped on demand)
+    -> Singularity Check (rows=1.00)
+        -> Aggregate (rows=1.00)
+            -> Filter (rows=105.44)
+                -> Hash Aggregate (keys: 2, key length: 16, group length: 80) (rows=1054.37)
+                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1054.37)
+                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=211016.00)
+                            -> Table "CATALOG_RETURNS" as "CTR2 CATALOG_RETURNS" Full Scan (rows=215301.00)
+                            -> Record Buffer (record length: 33) (rows=50000.00)
+                                -> Table "CUSTOMER_ADDRESS" as "CTR2 CUSTOMER_ADDRESS" Full Scan (rows=50000.00)
+                        -> Record Buffer (record length: 33) (rows=365.00)
+                            -> Filter (rows=365.00)
+                                -> Table "DATE_DIM" as "CTR2 DATE_DIM" Full Scan (rows=73049.00)
+Sub-query (invariant) (grouped form)
+    -> Aggregate (rows=1.05)
+        -> Sort (record length: 52, key length: 12) (rows=1054.37)
+            -> Hash Aggregate (keys: 2, key length: 16, group length: 80) (rows=1054.37)
+                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1054.37)
+                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=211016.00)
+                        -> Table "CATALOG_RETURNS" as "CTR2 CATALOG_RETURNS" Full Scan (rows=215301.00)
+                        -> Record Buffer (record length: 33) (rows=50000.00)
+                            -> Table "CUSTOMER_ADDRESS" as "CTR2 CUSTOMER_ADDRESS" Full Scan (rows=50000.00)
+                    -> Record Buffer (record length: 33) (rows=365.00)
+                        -> Filter (rows=365.00)
+                            -> Table "DATE_DIM" as "CTR2 DATE_DIM" Full Scan (rows=73049.00)
+Select Expression
+    -> First N Records (rows=2.64)
+        -> Refetch
+            -> Top N Sort (top: 100, record length: 1420, key length: 1344) (rows=2.64)
+                -> Nested Loop Join (inner) (rows=2.64)
+                    -> Filter (rows=527.19)
+                        -> Hash Aggregate (keys: 2, key length: 16, group length: 80) (rows=1054.37)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1054.37)
+                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=211016.00)
+                                    -> Table "CATALOG_RETURNS" as "CTR1 CATALOG_RETURNS" Full Scan (rows=215301.00)
+                                    -> Record Buffer (record length: 33) (rows=50000.00)
+                                        -> Table "CUSTOMER_ADDRESS" as "CTR1 CUSTOMER_ADDRESS" Full Scan (rows=50000.00)
+                                -> Record Buffer (record length: 33) (rows=365.00)
+                                    -> Filter (rows=365.00)
+                                        -> Table "DATE_DIM" as "CTR1 DATE_DIM" Full Scan (rows=73049.00)
+                    -> Filter (rows=1.00)
+                        -> Table "CUSTOMER" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "CUSTOMER_PK" Unique Scan
+                    -> Filter (rows=0.005000)
+                        -> Table "CUSTOMER_ADDRESS" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "CUSTOMER_ADDRESS_PK" Unique Scan
+
+C_CUSTOMER_ID                   AAAAAAAAAGJBAAAA                                                
+C_SALUTATION                    Miss                                    
+C_FIRST_NAME                    Brenda                                                                          
+C_LAST_NAME                     Jones                                                                                                                   
+CA_STREET_NUMBER                443                                     
+CA_STREET_NAME                  Elm Maple
+CA_STREET_TYPE                  Wy                                                          
+CA_SUITE_NUMBER                 Suite T                                 
+CA_CITY                         Cooper
+CA_COUNTY                       Aroostook County
+CA_STATE                        ME      
+CA_ZIP                          05451                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                7439.35
+
+C_CUSTOMER_ID                   AAAAAAAAALEBAAAA                                                
+C_SALUTATION                    Dr.                                     
+C_FIRST_NAME                    Marianne                                                                        
+C_LAST_NAME                     Zeller                                                                                                                  
+CA_STREET_NUMBER                443                                     
+CA_STREET_NAME                  Elm Maple
+CA_STREET_TYPE                  Wy                                                          
+CA_SUITE_NUMBER                 Suite T                                 
+CA_CITY                         Cooper
+CA_COUNTY                       Aroostook County
+CA_STATE                        ME      
+CA_ZIP                          05451                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                1542.24
+
+C_CUSTOMER_ID                   AAAAAAAAAPNCBAAA                                                
+C_SALUTATION                    Ms.                                     
+C_FIRST_NAME                    Beverly                                                                         
+C_LAST_NAME                     Labonte                                                                                                                 
+CA_STREET_NUMBER                996                                     
+CA_STREET_NAME                  Fourth Second
+CA_STREET_TYPE                  Road                                                        
+CA_SUITE_NUMBER                 Suite 70                                
+CA_CITY                         Ebenezer
+CA_COUNTY                       Somerset County
+CA_STATE                        ME      
+CA_ZIP                          04571                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                1768.63
+
+C_CUSTOMER_ID                   AAAAAAAACMEAAAAA                                                
+C_SALUTATION                    Sir                                     
+C_FIRST_NAME                    David                                                                           
+C_LAST_NAME                     Boyd                                                                                                                    
+CA_STREET_NUMBER                45                                      
+CA_STREET_NAME                  Miller 
+CA_STREET_TYPE                  Way                                                         
+CA_SUITE_NUMBER                 Suite R                                 
+CA_CITY                         Clearwater
+CA_COUNTY                       Waldo County
+CA_STATE                        ME      
+CA_ZIP                          09534                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                3174.22
+
+C_CUSTOMER_ID                   AAAAAAAADDAAAAAA                                                
+C_SALUTATION                    Mr.                                     
+C_FIRST_NAME                    Jason                                                                           
+C_LAST_NAME                     Brooks                                                                                                                  
+CA_STREET_NUMBER                934                                     
+CA_STREET_NAME                  Pine Jefferson
+CA_STREET_TYPE                  Ln                                                          
+CA_SUITE_NUMBER                 Suite D                                 
+CA_CITY                         Wildwood
+CA_COUNTY                       Sagadahoc County
+CA_STATE                        ME      
+CA_ZIP                          07471                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                single family                                                                   
+CTR_TOTAL_RETURN                3093.55
+
+C_CUSTOMER_ID                   AAAAAAAAEJEBAAAA                                                
+C_SALUTATION                    Mrs.                                    
+C_FIRST_NAME                    Sheila                                                                          
+C_LAST_NAME                     Ahmed                                                                                                                   
+CA_STREET_NUMBER                395                                     
+CA_STREET_NAME                  Ash Maple
+CA_STREET_TYPE                  Way                                                         
+CA_SUITE_NUMBER                 Suite E                                 
+CA_CITY                         Williamstown
+CA_COUNTY                       Somerset County
+CA_STATE                        ME      
+CA_ZIP                          09535                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                condo                                                                           
+CTR_TOTAL_RETURN                2414.10
+
+C_CUSTOMER_ID                   AAAAAAAAEJLIAAAA                                                
+C_SALUTATION                    Mr.                                     
+C_FIRST_NAME                    Jared                                                                           
+C_LAST_NAME                     Fortenberry                                                                                                             
+CA_STREET_NUMBER                77                                      
+CA_STREET_NAME                  Dogwood Spring
+CA_STREET_TYPE                  Parkway                                                     
+CA_SUITE_NUMBER                 Suite K                                 
+CA_CITY                         Rocky Point
+CA_COUNTY                       Knox County
+CA_STATE                        ME      
+CA_ZIP                          01809                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                single family                                                                   
+CTR_TOTAL_RETURN                5276.90
+
+C_CUSTOMER_ID                   AAAAAAAAEJLIAAAA                                                
+C_SALUTATION                    Mr.                                     
+C_FIRST_NAME                    Jared                                                                           
+C_LAST_NAME                     Fortenberry                                                                                                             
+CA_STREET_NUMBER                77                                      
+CA_STREET_NAME                  Dogwood Spring
+CA_STREET_TYPE                  Parkway                                                     
+CA_SUITE_NUMBER                 Suite K                                 
+CA_CITY                         Rocky Point
+CA_COUNTY                       Knox County
+CA_STATE                        ME      
+CA_ZIP                          01809                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                single family                                                                   
+CTR_TOTAL_RETURN                8729.99
+
+C_CUSTOMER_ID                   AAAAAAAAGCMCAAAA                                                
+C_SALUTATION                    Mrs.                                    
+C_FIRST_NAME                    Stefani                                                                         
+C_LAST_NAME                     Huffman                                                                                                                 
+CA_STREET_NUMBER                579                                     
+CA_STREET_NAME                  Twelfth 
+CA_STREET_TYPE                  Avenue                                                      
+CA_SUITE_NUMBER                 Suite 140                               
+CA_CITY                         Avalon
+CA_COUNTY                       Hancock County
+CA_STATE                        ME      
+CA_ZIP                          03069                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                single family                                                                   
+CTR_TOTAL_RETURN                3591.00
+
+C_CUSTOMER_ID                   AAAAAAAAHECCAAAA                                                
+C_SALUTATION                    Dr.                                     
+C_FIRST_NAME                    Andrew                                                                          
+C_LAST_NAME                     Anderson                                                                                                                
+CA_STREET_NUMBER                303                                     
+CA_STREET_NAME                  Lee Madison
+CA_STREET_TYPE                  Court                                                       
+CA_SUITE_NUMBER                 Suite 430                               
+CA_CITY                         Clearwater
+CA_COUNTY                       Somerset County
+CA_STATE                        ME      
+CA_ZIP                          09534                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                condo                                                                           
+CTR_TOTAL_RETURN                2108.82
+
+C_CUSTOMER_ID                   AAAAAAAAIMOFAAAA                                                
+C_SALUTATION                    Ms.                                     
+C_FIRST_NAME                    Jacqueline                                                                      
+C_LAST_NAME                     Bass                                                                                                                    
+CA_STREET_NUMBER                775                                     
+CA_STREET_NAME                  Center 
+CA_STREET_TYPE                  Ln                                                          
+CA_SUITE_NUMBER                 Suite O                                 
+CA_CITY                         Johnsonville
+CA_COUNTY                       Franklin County
+CA_STATE                        ME      
+CA_ZIP                          08345                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                1774.28
+
+C_CUSTOMER_ID                   AAAAAAAAIOKBBAAA                                                
+C_SALUTATION                    Mrs.                                    
+C_FIRST_NAME                    Venita                                                                          
+C_LAST_NAME                     Martin                                                                                                                  
+CA_STREET_NUMBER                841                                     
+CA_STREET_NAME                  Elm 
+CA_STREET_TYPE                  Ave                                                         
+CA_SUITE_NUMBER                 Suite E                                 
+CA_CITY                         Creston
+CA_COUNTY                       Hancock County
+CA_STATE                        ME      
+CA_ZIP                          01704                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                condo                                                                           
+CTR_TOTAL_RETURN                2949.84
+
+C_CUSTOMER_ID                   AAAAAAAAJDFHAAAA                                                
+C_SALUTATION                    Mrs.                                    
+C_FIRST_NAME                    Marie                                                                           
+C_LAST_NAME                     Myers                                                                                                                   
+CA_STREET_NUMBER                810                                     
+CA_STREET_NAME                  Elevnth Meadow
+CA_STREET_TYPE                  Court                                                       
+CA_SUITE_NUMBER                 Suite 220                               
+CA_CITY                         Petersburg
+CA_COUNTY                       Aroostook County
+CA_STATE                        ME      
+CA_ZIP                          08709                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                2070.73
+
+C_CUSTOMER_ID                   AAAAAAAAJDHCAAAA                                                
+C_SALUTATION                    Dr.                                     
+C_FIRST_NAME                    Roy                                                                             
+C_LAST_NAME                     Brown                                                                                                                   
+CA_STREET_NUMBER                41                                      
+CA_STREET_NAME                  Spring Central
+CA_STREET_TYPE                  Ln                                                          
+CA_SUITE_NUMBER                 Suite X                                 
+CA_CITY                         Alton
+CA_COUNTY                       Washington County
+CA_STATE                        ME      
+CA_ZIP                          01085                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                condo                                                                           
+CTR_TOTAL_RETURN                3166.04
+
+C_CUSTOMER_ID                   AAAAAAAAJDHCAAAA                                                
+C_SALUTATION                    Dr.                                     
+C_FIRST_NAME                    Roy                                                                             
+C_LAST_NAME                     Brown                                                                                                                   
+CA_STREET_NUMBER                41                                      
+CA_STREET_NAME                  Spring Central
+CA_STREET_TYPE                  Ln                                                          
+CA_SUITE_NUMBER                 Suite X                                 
+CA_CITY                         Alton
+CA_COUNTY                       Washington County
+CA_STATE                        ME      
+CA_ZIP                          01085                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                condo                                                                           
+CTR_TOTAL_RETURN                4107.70
+
+C_CUSTOMER_ID                   AAAAAAAAJGEOAAAA                                                
+C_SALUTATION                    Sir                                     
+C_FIRST_NAME                    Roland                                                                          
+C_LAST_NAME                     Roberts                                                                                                                 
+CA_STREET_NUMBER                253                                     
+CA_STREET_NAME                  Railroad 4th
+CA_STREET_TYPE                  RD                                                          
+CA_SUITE_NUMBER                 Suite 310                               
+CA_CITY                         London
+CA_COUNTY                       Penobscot County
+CA_STATE                        ME      
+CA_ZIP                          07253                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                3386.10
+
+C_CUSTOMER_ID                   AAAAAAAAJGNOAAAA                                                
+C_SALUTATION                    Mr.                                     
+C_FIRST_NAME                    Kenneth                                                                         
+C_LAST_NAME                     Mccrary                                                                                                                 
+CA_STREET_NUMBER                874                                     
+CA_STREET_NAME                  Smith West
+CA_STREET_TYPE                  Drive                                                       
+CA_SUITE_NUMBER                 Suite 190                               
+CA_CITY                         Allison
+CA_COUNTY                       Hancock County
+CA_STATE                        ME      
+CA_ZIP                          04767                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                condo                                                                           
+CTR_TOTAL_RETURN                2275.16
+
+C_CUSTOMER_ID                   AAAAAAAAKHEFAAAA                                                
+C_SALUTATION                    Mr.                                     
+C_FIRST_NAME                    Charles                                                                         
+C_LAST_NAME                     Rossi                                                                                                                   
+CA_STREET_NUMBER                35                                      
+CA_STREET_NAME                  Williams Washington
+CA_STREET_TYPE                  Court                                                       
+CA_SUITE_NUMBER                 Suite 0                                 
+CA_CITY                         Monticello
+CA_COUNTY                       Hancock County
+CA_STATE                        ME      
+CA_ZIP                          04746                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                single family                                                                   
+CTR_TOTAL_RETURN                1721.62
+
+C_CUSTOMER_ID                   AAAAAAAALEFFAAAA                                                
+C_SALUTATION                    Miss                                    
+C_FIRST_NAME                    Ellen                                                                           
+C_LAST_NAME                     Morris                                                                                                                  
+CA_STREET_NUMBER                565                                     
+CA_STREET_NAME                  9th 
+CA_STREET_TYPE                  Court                                                       
+CA_SUITE_NUMBER                 Suite 40                                
+CA_CITY                         Waterford
+CA_COUNTY                       Piscataquis County
+CA_STATE                        ME      
+CA_ZIP                          02682                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                5435.89
+
+C_CUSTOMER_ID                   AAAAAAAALHPAAAAA                                                
+C_SALUTATION                    Miss                                    
+C_FIRST_NAME                    Joanne                                                                          
+C_LAST_NAME                     Lundberg                                                                                                                
+CA_STREET_NUMBER                788                                     
+CA_STREET_NAME                  Sunset 3rd
+CA_STREET_TYPE                  Ct.                                                         
+CA_SUITE_NUMBER                 Suite 430                               
+CA_CITY                         Ramsey
+CA_COUNTY                       Washington County
+CA_STATE                        ME      
+CA_ZIP                          02760                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                condo                                                                           
+CTR_TOTAL_RETURN                2147.71
+
+C_CUSTOMER_ID                   AAAAAAAALLAAAAAA                                                
+C_SALUTATION                    Miss                                    
+C_FIRST_NAME                    Grace                                                                           
+C_LAST_NAME                     Green                                                                                                                   
+CA_STREET_NUMBER                627                                     
+CA_STREET_NAME                  Railroad Cherry
+CA_STREET_TYPE                  Circle                                                      
+CA_SUITE_NUMBER                 Suite B                                 
+CA_CITY                         Sugar Grove
+CA_COUNTY                       Knox County
+CA_STATE                        ME      
+CA_ZIP                          05871                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                1962.95
+
+C_CUSTOMER_ID                   AAAAAAAAMAOBBAAA                                                
+C_SALUTATION                    Ms.                                     
+C_FIRST_NAME                    Eleanor                                                                         
+C_LAST_NAME                     Walls                                                                                                                   
+CA_STREET_NUMBER                540                                     
+CA_STREET_NAME                  Ash 
+CA_STREET_TYPE                  Street                                                      
+CA_SUITE_NUMBER                 Suite 120                               
+CA_CITY                         Berlin
+CA_COUNTY                       Penobscot County
+CA_STATE                        ME      
+CA_ZIP                          04639                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                single family                                                                   
+CTR_TOTAL_RETURN                5437.44
+
+C_CUSTOMER_ID                   AAAAAAAAMJAEBAAA                                                
+C_SALUTATION                    Mrs.                                    
+C_FIRST_NAME                    Kathleen                                                                        
+C_LAST_NAME                     <null>
+CA_STREET_NUMBER                454                                     
+CA_STREET_NAME                  15th 
+CA_STREET_TYPE                  Drive                                                       
+CA_SUITE_NUMBER                 Suite R                                 
+CA_CITY                         Pleasant Ridge
+CA_COUNTY                       Cumberland County
+CA_STATE                        ME      
+CA_ZIP                          04737                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                3232.75
+
+C_CUSTOMER_ID                   AAAAAAAANMIDAAAA                                                
+C_SALUTATION                    Ms.                                     
+C_FIRST_NAME                    Debra                                                                           
+C_LAST_NAME                     Alaniz                                                                                                                  
+CA_STREET_NUMBER                397                                     
+CA_STREET_NAME                  6th Center
+CA_STREET_TYPE                  Blvd                                                        
+CA_SUITE_NUMBER                 Suite 170                               
+CA_CITY                         Rogers
+CA_COUNTY                       Aroostook County
+CA_STATE                        ME      
+CA_ZIP                          04411                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                1788.06
+
+C_CUSTOMER_ID                   AAAAAAAANOFHAAAA                                                
+C_SALUTATION                    Sir                                     
+C_FIRST_NAME                    Brian                                                                           
+C_LAST_NAME                     Vega                                                                                                                    
+CA_STREET_NUMBER                557                                     
+CA_STREET_NAME                  Railroad 
+CA_STREET_TYPE                  Road                                                        
+CA_SUITE_NUMBER                 Suite 430                               
+CA_CITY                         Linden
+CA_COUNTY                       Knox County
+CA_STATE                        ME      
+CA_ZIP                          01787                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                3020.39
+
+C_CUSTOMER_ID                   AAAAAAAANOOABAAA                                                
+C_SALUTATION                    Miss                                    
+C_FIRST_NAME                    Celeste                                                                         
+C_LAST_NAME                     Orellana                                                                                                                
+CA_STREET_NUMBER                798                                     
+CA_STREET_NAME                  Elm 
+CA_STREET_TYPE                  Ln                                                          
+CA_SUITE_NUMBER                 Suite 250                               
+CA_CITY                         Garland
+CA_COUNTY                       York County
+CA_STATE                        ME      
+CA_ZIP                          09367                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                13500.42
+
+C_CUSTOMER_ID                   AAAAAAAANPDLAAAA                                                
+C_SALUTATION                    Mrs.                                    
+C_FIRST_NAME                    Lisa                                                                            
+C_LAST_NAME                     Sparks                                                                                                                  
+CA_STREET_NUMBER                25                                      
+CA_STREET_NAME                  Washington Miller
+CA_STREET_TYPE                  Way                                                         
+CA_SUITE_NUMBER                 Suite 10                                
+CA_CITY                         Ridgeville
+CA_COUNTY                       Franklin County
+CA_STATE                        ME      
+CA_ZIP                          09906                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                3597.70
+
+
+Current memory = 2201093296
+Delta memory = 1654000
+Max memory = 2213187328
+Elapsed time = 0.509 sec
+Buffers = 131072
+Reads = 4673
+Writes = 0
+Fetches = 1099041
+
+Sub-query (cached, grouped on demand)
+    -> Singularity Check (rows=1.00)
+        -> Aggregate (rows=1.00)
+            -> Filter (rows=105.44)
+                -> Hash Aggregate (keys: 2, key length: 16, group length: 80) (rows=1054.37)
+                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1054.37)
+                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=211016.00)
+                            -> Table "CATALOG_RETURNS" as "CTR2 CATALOG_RETURNS" Full Scan (rows=215301.00)
+                            -> Record Buffer (record length: 33) (rows=50000.00)
+                                -> Table "CUSTOMER_ADDRESS" as "CTR2 CUSTOMER_ADDRESS" Full Scan (rows=50000.00)
+                        -> Record Buffer (record length: 33) (rows=365.00)
+                            -> Filter (rows=365.00)
+                                -> Table "DATE_DIM" as "CTR2 DATE_DIM" Full Scan (rows=73049.00)
+Sub-query (invariant) (grouped form)
+    -> Aggregate (rows=1.05)
+        -> Sort (record length: 52, key length: 12) (rows=1054.37)
+            -> Hash Aggregate (keys: 2, key length: 16, group length: 80) (rows=1054.37)
+                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1054.37)
+                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=211016.00)
+                        -> Table "CATALOG_RETURNS" as "CTR2 CATALOG_RETURNS" Full Scan (rows=215301.00)
+                        -> Record Buffer (record length: 33) (rows=50000.00)
+                            -> Table "CUSTOMER_ADDRESS" as "CTR2 CUSTOMER_ADDRESS" Full Scan (rows=50000.00)
+                    -> Record Buffer (record length: 33) (rows=365.00)
+                        -> Filter (rows=365.00)
+                            -> Table "DATE_DIM" as "CTR2 DATE_DIM" Full Scan (rows=73049.00)
+Select Expression
+    -> First N Records (rows=2.64)
+        -> Refetch
+            -> Top N Sort (top: 100, record length: 1420, key length: 1344) (rows=2.64)
+                -> Nested Loop Join (inner) (rows=2.64)
+                    -> Filter (rows=527.19)
+                        -> Hash Aggregate (keys: 2, key length: 16, group length: 80) (rows=1054.37)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1054.37)
+                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=211016.00)
+                                    -> Table "CATALOG_RETURNS" as "CTR1 CATALOG_RETURNS" Full Scan (rows=215301.00)
+                                    -> Record Buffer (record length: 33) (rows=50000.00)
+                                        -> Table "CUSTOMER_ADDRESS" as "CTR1 CUSTOMER_ADDRESS" Full Scan (rows=50000.00)
+                                -> Record Buffer (record length: 33) (rows=365.00)
+                                    -> Filter (rows=365.00)
+                                        -> Table "DATE_DIM" as "CTR1 DATE_DIM" Full Scan (rows=73049.00)
+                    -> Filter (rows=1.00)
+                        -> Table "CUSTOMER" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "CUSTOMER_PK" Unique Scan
+                    -> Filter (rows=0.005000)
+                        -> Table "CUSTOMER_ADDRESS" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "CUSTOMER_ADDRESS_PK" Unique Scan
+
+C_CUSTOMER_ID                   AAAAAAAAAGJBAAAA                                                
+C_SALUTATION                    Miss                                    
+C_FIRST_NAME                    Brenda                                                                          
+C_LAST_NAME                     Jones                                                                                                                   
+CA_STREET_NUMBER                443                                     
+CA_STREET_NAME                  Elm Maple
+CA_STREET_TYPE                  Wy                                                          
+CA_SUITE_NUMBER                 Suite T                                 
+CA_CITY                         Cooper
+CA_COUNTY                       Aroostook County
+CA_STATE                        ME      
+CA_ZIP                          05451                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                7439.35
+
+C_CUSTOMER_ID                   AAAAAAAAALEBAAAA                                                
+C_SALUTATION                    Dr.                                     
+C_FIRST_NAME                    Marianne                                                                        
+C_LAST_NAME                     Zeller                                                                                                                  
+CA_STREET_NUMBER                443                                     
+CA_STREET_NAME                  Elm Maple
+CA_STREET_TYPE                  Wy                                                          
+CA_SUITE_NUMBER                 Suite T                                 
+CA_CITY                         Cooper
+CA_COUNTY                       Aroostook County
+CA_STATE                        ME      
+CA_ZIP                          05451                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                1542.24
+
+C_CUSTOMER_ID                   AAAAAAAAAPNCBAAA                                                
+C_SALUTATION                    Ms.                                     
+C_FIRST_NAME                    Beverly                                                                         
+C_LAST_NAME                     Labonte                                                                                                                 
+CA_STREET_NUMBER                996                                     
+CA_STREET_NAME                  Fourth Second
+CA_STREET_TYPE                  Road                                                        
+CA_SUITE_NUMBER                 Suite 70                                
+CA_CITY                         Ebenezer
+CA_COUNTY                       Somerset County
+CA_STATE                        ME      
+CA_ZIP                          04571                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                1768.63
+
+C_CUSTOMER_ID                   AAAAAAAACMEAAAAA                                                
+C_SALUTATION                    Sir                                     
+C_FIRST_NAME                    David                                                                           
+C_LAST_NAME                     Boyd                                                                                                                    
+CA_STREET_NUMBER                45                                      
+CA_STREET_NAME                  Miller 
+CA_STREET_TYPE                  Way                                                         
+CA_SUITE_NUMBER                 Suite R                                 
+CA_CITY                         Clearwater
+CA_COUNTY                       Waldo County
+CA_STATE                        ME      
+CA_ZIP                          09534                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                3174.22
+
+C_CUSTOMER_ID                   AAAAAAAADDAAAAAA                                                
+C_SALUTATION                    Mr.                                     
+C_FIRST_NAME                    Jason                                                                           
+C_LAST_NAME                     Brooks                                                                                                                  
+CA_STREET_NUMBER                934                                     
+CA_STREET_NAME                  Pine Jefferson
+CA_STREET_TYPE                  Ln                                                          
+CA_SUITE_NUMBER                 Suite D                                 
+CA_CITY                         Wildwood
+CA_COUNTY                       Sagadahoc County
+CA_STATE                        ME      
+CA_ZIP                          07471                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                single family                                                                   
+CTR_TOTAL_RETURN                3093.55
+
+C_CUSTOMER_ID                   AAAAAAAAEJEBAAAA                                                
+C_SALUTATION                    Mrs.                                    
+C_FIRST_NAME                    Sheila                                                                          
+C_LAST_NAME                     Ahmed                                                                                                                   
+CA_STREET_NUMBER                395                                     
+CA_STREET_NAME                  Ash Maple
+CA_STREET_TYPE                  Way                                                         
+CA_SUITE_NUMBER                 Suite E                                 
+CA_CITY                         Williamstown
+CA_COUNTY                       Somerset County
+CA_STATE                        ME      
+CA_ZIP                          09535                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                condo                                                                           
+CTR_TOTAL_RETURN                2414.10
+
+C_CUSTOMER_ID                   AAAAAAAAEJLIAAAA                                                
+C_SALUTATION                    Mr.                                     
+C_FIRST_NAME                    Jared                                                                           
+C_LAST_NAME                     Fortenberry                                                                                                             
+CA_STREET_NUMBER                77                                      
+CA_STREET_NAME                  Dogwood Spring
+CA_STREET_TYPE                  Parkway                                                     
+CA_SUITE_NUMBER                 Suite K                                 
+CA_CITY                         Rocky Point
+CA_COUNTY                       Knox County
+CA_STATE                        ME      
+CA_ZIP                          01809                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                single family                                                                   
+CTR_TOTAL_RETURN                5276.90
+
+C_CUSTOMER_ID                   AAAAAAAAEJLIAAAA                                                
+C_SALUTATION                    Mr.                                     
+C_FIRST_NAME                    Jared                                                                           
+C_LAST_NAME                     Fortenberry                                                                                                             
+CA_STREET_NUMBER                77                                      
+CA_STREET_NAME                  Dogwood Spring
+CA_STREET_TYPE                  Parkway                                                     
+CA_SUITE_NUMBER                 Suite K                                 
+CA_CITY                         Rocky Point
+CA_COUNTY                       Knox County
+CA_STATE                        ME      
+CA_ZIP                          01809                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                single family                                                                   
+CTR_TOTAL_RETURN                8729.99
+
+C_CUSTOMER_ID                   AAAAAAAAGCMCAAAA                                                
+C_SALUTATION                    Mrs.                                    
+C_FIRST_NAME                    Stefani                                                                         
+C_LAST_NAME                     Huffman                                                                                                                 
+CA_STREET_NUMBER                579                                     
+CA_STREET_NAME                  Twelfth 
+CA_STREET_TYPE                  Avenue                                                      
+CA_SUITE_NUMBER                 Suite 140                               
+CA_CITY                         Avalon
+CA_COUNTY                       Hancock County
+CA_STATE                        ME      
+CA_ZIP                          03069                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                single family                                                                   
+CTR_TOTAL_RETURN                3591.00
+
+C_CUSTOMER_ID                   AAAAAAAAHECCAAAA                                                
+C_SALUTATION                    Dr.                                     
+C_FIRST_NAME                    Andrew                                                                          
+C_LAST_NAME                     Anderson                                                                                                                
+CA_STREET_NUMBER                303                                     
+CA_STREET_NAME                  Lee Madison
+CA_STREET_TYPE                  Court                                                       
+CA_SUITE_NUMBER                 Suite 430                               
+CA_CITY                         Clearwater
+CA_COUNTY                       Somerset County
+CA_STATE                        ME      
+CA_ZIP                          09534                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                condo                                                                           
+CTR_TOTAL_RETURN                2108.82
+
+C_CUSTOMER_ID                   AAAAAAAAIMOFAAAA                                                
+C_SALUTATION                    Ms.                                     
+C_FIRST_NAME                    Jacqueline                                                                      
+C_LAST_NAME                     Bass                                                                                                                    
+CA_STREET_NUMBER                775                                     
+CA_STREET_NAME                  Center 
+CA_STREET_TYPE                  Ln                                                          
+CA_SUITE_NUMBER                 Suite O                                 
+CA_CITY                         Johnsonville
+CA_COUNTY                       Franklin County
+CA_STATE                        ME      
+CA_ZIP                          08345                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                1774.28
+
+C_CUSTOMER_ID                   AAAAAAAAIOKBBAAA                                                
+C_SALUTATION                    Mrs.                                    
+C_FIRST_NAME                    Venita                                                                          
+C_LAST_NAME                     Martin                                                                                                                  
+CA_STREET_NUMBER                841                                     
+CA_STREET_NAME                  Elm 
+CA_STREET_TYPE                  Ave                                                         
+CA_SUITE_NUMBER                 Suite E                                 
+CA_CITY                         Creston
+CA_COUNTY                       Hancock County
+CA_STATE                        ME      
+CA_ZIP                          01704                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                condo                                                                           
+CTR_TOTAL_RETURN                2949.84
+
+C_CUSTOMER_ID                   AAAAAAAAJDFHAAAA                                                
+C_SALUTATION                    Mrs.                                    
+C_FIRST_NAME                    Marie                                                                           
+C_LAST_NAME                     Myers                                                                                                                   
+CA_STREET_NUMBER                810                                     
+CA_STREET_NAME                  Elevnth Meadow
+CA_STREET_TYPE                  Court                                                       
+CA_SUITE_NUMBER                 Suite 220                               
+CA_CITY                         Petersburg
+CA_COUNTY                       Aroostook County
+CA_STATE                        ME      
+CA_ZIP                          08709                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                2070.73
+
+C_CUSTOMER_ID                   AAAAAAAAJDHCAAAA                                                
+C_SALUTATION                    Dr.                                     
+C_FIRST_NAME                    Roy                                                                             
+C_LAST_NAME                     Brown                                                                                                                   
+CA_STREET_NUMBER                41                                      
+CA_STREET_NAME                  Spring Central
+CA_STREET_TYPE                  Ln                                                          
+CA_SUITE_NUMBER                 Suite X                                 
+CA_CITY                         Alton
+CA_COUNTY                       Washington County
+CA_STATE                        ME      
+CA_ZIP                          01085                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                condo                                                                           
+CTR_TOTAL_RETURN                3166.04
+
+C_CUSTOMER_ID                   AAAAAAAAJDHCAAAA                                                
+C_SALUTATION                    Dr.                                     
+C_FIRST_NAME                    Roy                                                                             
+C_LAST_NAME                     Brown                                                                                                                   
+CA_STREET_NUMBER                41                                      
+CA_STREET_NAME                  Spring Central
+CA_STREET_TYPE                  Ln                                                          
+CA_SUITE_NUMBER                 Suite X                                 
+CA_CITY                         Alton
+CA_COUNTY                       Washington County
+CA_STATE                        ME      
+CA_ZIP                          01085                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                condo                                                                           
+CTR_TOTAL_RETURN                4107.70
+
+C_CUSTOMER_ID                   AAAAAAAAJGEOAAAA                                                
+C_SALUTATION                    Sir                                     
+C_FIRST_NAME                    Roland                                                                          
+C_LAST_NAME                     Roberts                                                                                                                 
+CA_STREET_NUMBER                253                                     
+CA_STREET_NAME                  Railroad 4th
+CA_STREET_TYPE                  RD                                                          
+CA_SUITE_NUMBER                 Suite 310                               
+CA_CITY                         London
+CA_COUNTY                       Penobscot County
+CA_STATE                        ME      
+CA_ZIP                          07253                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                3386.10
+
+C_CUSTOMER_ID                   AAAAAAAAJGNOAAAA                                                
+C_SALUTATION                    Mr.                                     
+C_FIRST_NAME                    Kenneth                                                                         
+C_LAST_NAME                     Mccrary                                                                                                                 
+CA_STREET_NUMBER                874                                     
+CA_STREET_NAME                  Smith West
+CA_STREET_TYPE                  Drive                                                       
+CA_SUITE_NUMBER                 Suite 190                               
+CA_CITY                         Allison
+CA_COUNTY                       Hancock County
+CA_STATE                        ME      
+CA_ZIP                          04767                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                condo                                                                           
+CTR_TOTAL_RETURN                2275.16
+
+C_CUSTOMER_ID                   AAAAAAAAKHEFAAAA                                                
+C_SALUTATION                    Mr.                                     
+C_FIRST_NAME                    Charles                                                                         
+C_LAST_NAME                     Rossi                                                                                                                   
+CA_STREET_NUMBER                35                                      
+CA_STREET_NAME                  Williams Washington
+CA_STREET_TYPE                  Court                                                       
+CA_SUITE_NUMBER                 Suite 0                                 
+CA_CITY                         Monticello
+CA_COUNTY                       Hancock County
+CA_STATE                        ME      
+CA_ZIP                          04746                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                single family                                                                   
+CTR_TOTAL_RETURN                1721.62
+
+C_CUSTOMER_ID                   AAAAAAAALEFFAAAA                                                
+C_SALUTATION                    Miss                                    
+C_FIRST_NAME                    Ellen                                                                           
+C_LAST_NAME                     Morris                                                                                                                  
+CA_STREET_NUMBER                565                                     
+CA_STREET_NAME                  9th 
+CA_STREET_TYPE                  Court                                                       
+CA_SUITE_NUMBER                 Suite 40                                
+CA_CITY                         Waterford
+CA_COUNTY                       Piscataquis County
+CA_STATE                        ME      
+CA_ZIP                          02682                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                5435.89
+
+C_CUSTOMER_ID                   AAAAAAAALHPAAAAA                                                
+C_SALUTATION                    Miss                                    
+C_FIRST_NAME                    Joanne                                                                          
+C_LAST_NAME                     Lundberg                                                                                                                
+CA_STREET_NUMBER                788                                     
+CA_STREET_NAME                  Sunset 3rd
+CA_STREET_TYPE                  Ct.                                                         
+CA_SUITE_NUMBER                 Suite 430                               
+CA_CITY                         Ramsey
+CA_COUNTY                       Washington County
+CA_STATE                        ME      
+CA_ZIP                          02760                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                condo                                                                           
+CTR_TOTAL_RETURN                2147.71
+
+C_CUSTOMER_ID                   AAAAAAAALLAAAAAA                                                
+C_SALUTATION                    Miss                                    
+C_FIRST_NAME                    Grace                                                                           
+C_LAST_NAME                     Green                                                                                                                   
+CA_STREET_NUMBER                627                                     
+CA_STREET_NAME                  Railroad Cherry
+CA_STREET_TYPE                  Circle                                                      
+CA_SUITE_NUMBER                 Suite B                                 
+CA_CITY                         Sugar Grove
+CA_COUNTY                       Knox County
+CA_STATE                        ME      
+CA_ZIP                          05871                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                1962.95
+
+C_CUSTOMER_ID                   AAAAAAAAMAOBBAAA                                                
+C_SALUTATION                    Ms.                                     
+C_FIRST_NAME                    Eleanor                                                                         
+C_LAST_NAME                     Walls                                                                                                                   
+CA_STREET_NUMBER                540                                     
+CA_STREET_NAME                  Ash 
+CA_STREET_TYPE                  Street                                                      
+CA_SUITE_NUMBER                 Suite 120                               
+CA_CITY                         Berlin
+CA_COUNTY                       Penobscot County
+CA_STATE                        ME      
+CA_ZIP                          04639                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                single family                                                                   
+CTR_TOTAL_RETURN                5437.44
+
+C_CUSTOMER_ID                   AAAAAAAAMJAEBAAA                                                
+C_SALUTATION                    Mrs.                                    
+C_FIRST_NAME                    Kathleen                                                                        
+C_LAST_NAME                     <null>
+CA_STREET_NUMBER                454                                     
+CA_STREET_NAME                  15th 
+CA_STREET_TYPE                  Drive                                                       
+CA_SUITE_NUMBER                 Suite R                                 
+CA_CITY                         Pleasant Ridge
+CA_COUNTY                       Cumberland County
+CA_STATE                        ME      
+CA_ZIP                          04737                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                3232.75
+
+C_CUSTOMER_ID                   AAAAAAAANMIDAAAA                                                
+C_SALUTATION                    Ms.                                     
+C_FIRST_NAME                    Debra                                                                           
+C_LAST_NAME                     Alaniz                                                                                                                  
+CA_STREET_NUMBER                397                                     
+CA_STREET_NAME                  6th Center
+CA_STREET_TYPE                  Blvd                                                        
+CA_SUITE_NUMBER                 Suite 170                               
+CA_CITY                         Rogers
+CA_COUNTY                       Aroostook County
+CA_STATE                        ME      
+CA_ZIP                          04411                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                1788.06
+
+C_CUSTOMER_ID                   AAAAAAAANOFHAAAA                                                
+C_SALUTATION                    Sir                                     
+C_FIRST_NAME                    Brian                                                                           
+C_LAST_NAME                     Vega                                                                                                                    
+CA_STREET_NUMBER                557                                     
+CA_STREET_NAME                  Railroad 
+CA_STREET_TYPE                  Road                                                        
+CA_SUITE_NUMBER                 Suite 430                               
+CA_CITY                         Linden
+CA_COUNTY                       Knox County
+CA_STATE                        ME      
+CA_ZIP                          01787                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                3020.39
+
+C_CUSTOMER_ID                   AAAAAAAANOOABAAA                                                
+C_SALUTATION                    Miss                                    
+C_FIRST_NAME                    Celeste                                                                         
+C_LAST_NAME                     Orellana                                                                                                                
+CA_STREET_NUMBER                798                                     
+CA_STREET_NAME                  Elm 
+CA_STREET_TYPE                  Ln                                                          
+CA_SUITE_NUMBER                 Suite 250                               
+CA_CITY                         Garland
+CA_COUNTY                       York County
+CA_STATE                        ME      
+CA_ZIP                          09367                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                13500.42
+
+C_CUSTOMER_ID                   AAAAAAAANPDLAAAA                                                
+C_SALUTATION                    Mrs.                                    
+C_FIRST_NAME                    Lisa                                                                            
+C_LAST_NAME                     Sparks                                                                                                                  
+CA_STREET_NUMBER                25                                      
+CA_STREET_NAME                  Washington Miller
+CA_STREET_TYPE                  Way                                                         
+CA_SUITE_NUMBER                 Suite 10                                
+CA_CITY                         Ridgeville
+CA_COUNTY                       Franklin County
+CA_STATE                        ME      
+CA_ZIP                          09906                                   
+CA_COUNTRY                      United States
+CA_GMT_OFFSET                   -5.00
+CA_LOCATION_TYPE                apartment                                                                       
+CTR_TOTAL_RETURN                3597.70
+
+
+Current memory = 2201094928
+Delta memory = 1632
+Max memory = 2213191936
+Elapsed time = 0.417 sec
+Buffers = 131072
+Reads = 0
+Writes = 0
+Fetches = 1097259

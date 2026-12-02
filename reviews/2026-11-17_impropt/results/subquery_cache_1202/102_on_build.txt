@@ -1,0 +1,537 @@
+
+Q                               C00
+READS                           0
+
+
+
+Q                               C01         
+CNT                             633
+SV                              24299
+
+
+
+Q                               C01
+READS                           800
+
+
+
+Q                               C02         
+CNT                             699
+SV                              26018
+
+
+
+Q                               C02
+READS                           800
+
+
+
+Q                               C03         
+SM                              9067
+
+
+
+Q                               C03
+READS                           800
+
+
+
+Q                               C04         
+CNT                             2000
+MN                              N1
+MX                              N9
+
+
+
+Q                               C04
+READS                           19
+
+
+
+Q                               C05         
+CNT                             693
+SV                              26660
+
+
+
+Q                               C05
+READS                           800
+
+
+
+Q                               C06         
+SM                                                                     340000
+
+
+
+Q                               C06
+READS                           20000
+
+
+
+Q                               C07         
+CNT                             633
+
+
+
+Q                               C07
+READS                           800000
+
+
+
+Q                               C08         
+CNT                             633
+
+
+
+Q                               C08
+READS                           800000
+
+
+
+Q                               C09
+CNT                             415
+
+
+
+Q                               C09
+READS                           800000
+
+
+
+Statement failed, SQLSTATE = 21000
+multiple rows in singleton select
+After line 126 in file E:\Projects_Big\optimizertestplan\reviews\2026-11-17_impropt\tests\102_subquery_result_cache.sql
+
+Q                               C10
+READS                           1650
+
+
+
+Q                               C11
+I                               1
+CNT                             633
+
+Q                               C11
+I                               2
+CNT                             99
+
+
+
+Q                               C11
+READS                           2400
+
+
+
+Q                               C12         
+CNT                             5000
+MN                              N10
+MX                              N999
+
+
+
+Q                               C12
+READS                           4999
+
+
+
+Q                               C13         
+CNT                             1500
+SM                              25305
+
+
+
+Q                               C13
+READS                           800
+
+
+
+Q                               C14         
+CNT                             532
+
+
+
+Q                               C14
+READS                           800800
+
+
+
+Q                               C15         
+CNT                             43
+SSV                                                                     15478
+
+
+
+Q                               C15
+READS                           6000
+
+
+
+Q                               C16         
+CNT                             1466
+
+
+
+Q                               C16
+READS                           800
+
+
+
+Q                               C17         
+CNT                             633
+SV                              24299
+
+
+
+Q                               C17
+READS                           800
+
+
+
+Q                               C18         
+CNT                             699
+SV                              26018
+
+
+
+Q                               C18
+READS                           800
+
+
+
+Q                               C19         
+CNT                             1466
+SV                              44718
+
+
+
+Q                               C19
+READS                           8400
+
+
+
+Q                               C20         
+CNT                             1485
+SV                              36640
+
+
+
+Q                               C20
+READS                           2400
+
+
+
+Q                               C21         
+CNT                             207
+SV                              5006
+
+
+
+Q                               C21
+READS                           800
+
+
+
+Q                               C22         
+CNT                             5
+SID                             1457
+
+
+
+Q                               C22
+READS                           800
+
+
+
+Sub-query (cached, grouped on demand)
+    -> Singularity Check
+        -> Aggregate
+            -> Filter
+                -> Filter
+                    -> Table "D" Full Scan
+Sub-query (invariant) (grouped form)
+    -> Aggregate
+        -> Sort (record length: 36, key length: 8)
+            -> Filter
+                -> Table "D" Full Scan
+Select Expression
+    -> Aggregate
+        -> Filter
+            -> Table "T" Full Scan
+
+Q                               C23         
+CNT                             357
+
+
+
+Q                               C23
+READS                           800
+
+
+
+Q                               N00
+READS                           0
+
+
+
+Q                               N01         
+CNT                             633
+SV                              24299
+
+
+
+Q                               N01
+READS                           800000
+
+
+
+Q                               N02         
+CNT                             699
+SV                              26018
+
+
+
+Q                               N02
+READS                           800000
+
+
+
+Q                               N03         
+SM                              9067
+
+
+
+Q                               N03
+READS                           800000
+
+
+
+Q                               N04         
+CNT                             2000
+MN                              N1
+MX                              N9
+
+
+
+Q                               N04
+READS                           1881
+
+
+
+Q                               N05         
+CNT                             693
+SV                              26660
+
+
+
+Q                               N05
+READS                           800000
+
+
+
+Q                               N06         
+SM                                                                     340000
+
+
+
+Q                               N06
+READS                           800000
+
+
+
+Q                               N07         
+CNT                             633
+
+
+
+Q                               N07
+READS                           800000
+
+
+
+Q                               N08         
+CNT                             633
+
+
+
+Q                               N08
+READS                           800000
+
+
+
+Q                               N09
+CNT                             415
+
+
+
+Q                               N09
+READS                           800000
+
+
+
+Statement failed, SQLSTATE = 21000
+multiple rows in singleton select
+After line 310 in file E:\Projects_Big\optimizertestplan\reviews\2026-11-17_impropt\tests\102_subquery_result_cache.sql
+
+Q                               N10
+READS                           1650
+
+
+
+Q                               N11
+I                               1
+CNT                             633
+
+Q                               N11
+I                               2
+CNT                             99
+
+
+
+Q                               N11
+READS                           1600800
+
+
+
+Q                               N12         
+CNT                             5000
+MN                              N10
+MX                              N999
+
+
+
+Q                               N12
+READS                           4999
+
+
+
+Q                               N13         
+CNT                             1500
+SM                              25305
+
+
+
+Q                               N13
+READS                           600000
+
+
+
+Q                               N14         
+CNT                             532
+
+
+
+Q                               N14
+READS                           13504000
+
+
+
+Q                               N15         
+CNT                             43
+SSV                                                                     15478
+
+
+
+Q                               N15
+READS                           296000
+
+
+
+Q                               N16         
+CNT                             1466
+
+
+
+Q                               N16
+READS                           800000
+
+
+
+Q                               N17         
+CNT                             633
+SV                              24299
+
+
+
+Q                               N17
+READS                           800000
+
+
+
+Q                               N18         
+CNT                             699
+SV                              26018
+
+
+
+Q                               N18
+READS                           800000
+
+
+
+Q                               N19         
+CNT                             1466
+SV                              44718
+
+
+
+Q                               N19
+READS                           800000
+
+
+
+Q                               N20         
+CNT                             1485
+SV                              36640
+
+
+
+Q                               N20
+READS                           800000
+
+
+
+Q                               N21         
+CNT                             207
+SV                              5006
+
+
+
+Q                               N21
+READS                           800000
+
+
+
+Q                               N22         
+CNT                             5
+SID                             1457
+
+
+
+Q                               N22
+READS                           119600
+
+
+
+Sub-query
+    -> Singularity Check
+        -> Aggregate
+            -> Filter
+                -> Filter
+                    -> Table "D" Full Scan
+Select Expression
+    -> Aggregate
+        -> Filter
+            -> Table "T" Full Scan
+
+Q                               N23         
+CNT                             357
+
+
+
+Q                               N23
+READS                           800000
+
+
+
+##### rc=1
