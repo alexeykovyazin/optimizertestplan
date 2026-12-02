@@ -1,0 +1,84 @@
+queries: firebird 465, postgresql 465
+  firebird statuses: {'ok': 445, 'timeout': 20}
+  postgresql statuses: {'ok': 463, 'timeout': 2}
+measured on both: 443
+  sum: postgresql 1569.8 s, firebird 640.6 s, ratio of the sums 0.41
+  geometric mean of the ratio firebird / postgresql: 1.40, median 1.24
+  dsb-s1: n=219 postgresql 786.8 s firebird 318.3 s
+  dsb-s2: n=224 postgresql 783.0 s firebird 322.3 s
+ratio classes (firebird / postgresql), queries measured on both:
+  firebird faster 2 times or more      71   pg 1385.9 s  fb 39.9 s
+  firebird faster, 1.25 - 2 times      71   pg 57.7 s  fb 36.7 s
+  about the same (0.8 - 1.25)          81   pg 59.5 s  fb 65.3 s
+  slower, 1.25 - 2 times               63   pg 27.0 s  fb 40.1 s
+  slower, 2 - 5 times                 111   pg 30.9 s  fb 84.1 s
+  slower, 5 - 20 times                 15   pg 5.4 s  fb 67.0 s
+  slower, 20 times or more             31   pg 3.4 s  fb 307.5 s
+firebird not measured: 20
+  dsb-s1 dsb_032_01 fb=timeout pg=186.32 warm-up: watchdog 120s
+  dsb-s1 dsb_032_02 fb=timeout pg=502.70 warm-up: watchdog 120s
+  dsb-s1 dsb_032_03 fb=timeout pg=125.87 warm-up: watchdog 120s
+  dsb-s1 dsb_032_04 fb=timeout pg=723.59 warm-up: watchdog 120s
+  dsb-s1 dsb_032_05 fb=timeout pg=60.93 warm-up: watchdog 120s
+  dsb-s1 dsb_081_01 fb=timeout pg=94.09 warm-up: watchdog 120s
+  dsb-s1 dsb_081_02 fb=timeout pg=17.76 warm-up: watchdog 120s
+  dsb-s1 dsb_081_03 fb=timeout pg=74.40 warm-up: watchdog 120s
+  dsb-s1 dsb_081_04 fb=timeout pg=46.60 warm-up: watchdog 120s
+  dsb-s1 dsb_081_05 fb=timeout pg=53.07 warm-up: watchdog 120s
+  dsb-s2 dsb_032_01 fb=timeout pg=188.13 warm-up: watchdog 120s
+  dsb-s2 dsb_032_02 fb=timeout pg=509.82 warm-up: watchdog 120s
+  dsb-s2 dsb_032_03 fb=timeout pg=129.39 warm-up: watchdog 120s
+  dsb-s2 dsb_032_04 fb=timeout pg=738.80 warm-up: watchdog 120s
+  dsb-s2 dsb_032_05 fb=timeout pg=63.86 warm-up: watchdog 120s
+  dsb-s2 dsb_081_01 fb=timeout pg=90.80 warm-up: watchdog 120s
+  dsb-s2 dsb_081_02 fb=timeout pg=16.42 warm-up: watchdog 120s
+  dsb-s2 dsb_081_03 fb=timeout pg=74.51 warm-up: watchdog 120s
+  dsb-s2 dsb_081_04 fb=timeout pg=42.63 warm-up: watchdog 120s
+  dsb-s2 dsb_081_05 fb=timeout pg=52.12 warm-up: watchdog 120s
+postgresql not measured: 2
+  dsb-s1 dsb_092_02 pg=timeout fb=18.72 psql:E:/pgdumps/dsb-s1ref/q_dsb_092_02.sql:3: ERROR:  canceling statement due to statement
+  dsb-s2 dsb_092_02 pg=timeout fb=18.98 psql:E:/pgdumps/dsb-s2ref/q_dsb_092_02.sql:3: ERROR:  canceling statement due to statement
+templates: 55
+the templates with the largest loss of time (firebird - postgresql, a firebird timeout counts as 120 s):
+| template | queries | fb timeouts | postgresql, s | firebird, s | ratio |
+| dsb_081 | 10 | 10 | 562.39 | >1200.0 | 2.1 |
+| dsb_001 | 10 | 0 | 2.29 | 224.3 | 97.9 |
+| dsb_094 | 10 | 0 | 4.92 | 98.2 | 19.9 |
+| dsb_023 | 10 | 0 | 8.53 | 37.9 | 4.4 |
+| dsb_054 | 10 | 0 | 0.62 | 27.5 | 44.5 |
+| dsb_064 | 10 | 0 | 5.47 | 16.7 | 3.1 |
+| dsb_059 | 10 | 0 | 22.48 | 29.1 | 1.3 |
+| dsb_100_spj | 10 | 0 | 9.54 | 15.7 | 1.6 |
+| dsb_100 | 10 | 0 | 11.34 | 16.1 | 1.4 |
+| dsb_084_spj | 10 | 0 | 1.07 | 4.1 | 3.8 |
+| dsb_084 | 10 | 0 | 1.03 | 4.1 | 3.9 |
+| dsb_058 | 5 | 0 | 4.51 | 7.4 | 1.6 |
+| dsb_050_spj | 10 | 0 | 0.73 | 3.2 | 4.4 |
+| dsb_027_spj | 10 | 0 | 0.06 | 2.4 | 38.5 |
+| dsb_013 | 10 | 0 | 9.40 | 11.6 | 1.2 |
+| dsb_085 | 10 | 0 | 2.02 | 4.1 | 2.0 |
+| dsb_050 | 10 | 0 | 1.55 | 3.5 | 2.3 |
+| dsb_085_spj | 10 | 0 | 1.91 | 3.8 | 2.0 |
+| dsb_013_spj | 10 | 0 | 9.42 | 10.8 | 1.1 |
+| dsb_075 | 10 | 0 | 3.09 | 4.5 | 1.4 |
+| dsb_065 | 10 | 0 | 17.25 | 18.4 | 1.1 |
+| dsb_099_spj | 10 | 0 | 3.51 | 4.6 | 1.3 |
+| dsb_083 | 10 | 0 | 1.52 | 2.5 | 1.6 |
+| dsb_091 | 10 | 0 | 0.56 | 1.4 | 2.5 |
+| dsb_091_spj | 10 | 0 | 0.56 | 1.4 | 2.5 |
+the templates where firebird is faster (by the time won):
+| dsb_032 | 10 | 10 | 3229.39 | 1200.00 | 0.37 |
+| dsb_092 | 10 | 0 | 1323.25 | 26.52 | 0.02 |
+| dsb_010 | 10 | 0 | 17.50 | 4.93 | 0.28 |
+| dsb_101 | 10 | 0 | 9.30 | 3.87 | 0.42 |
+| dsb_025 | 10 | 0 | 11.91 | 6.94 | 0.58 |
+| dsb_101_spj | 10 | 0 | 8.69 | 4.07 | 0.47 |
+| dsb_025_spj | 10 | 0 | 10.50 | 6.35 | 0.61 |
+| dsb_069 | 10 | 0 | 7.25 | 3.60 | 0.50 |
+| dsb_039_02_1 | 2 | 0 | 3.31 | 0.43 | 0.13 |
+| dsb_039_01_1 | 2 | 0 | 3.26 | 0.43 | 0.13 |
+| dsb_039_02_2 | 2 | 0 | 3.23 | 0.43 | 0.13 |
+| dsb_039_01_2 | 2 | 0 | 3.11 | 0.38 | 0.12 |
+all the queries postgresql measured, a firebird timeout as 120 s: postgresql 5361.6 s, firebird 3040.6 s, ratio 0.6
+row counts that differ: 0
+firebird queries whose checksum differs between the runs: 0 []
