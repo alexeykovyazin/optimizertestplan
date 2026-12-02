@@ -1,0 +1,33 @@
+conf8 made
+cpu probe before_ljf_r1: 0.804 s
+cpu probe after_ljf_r1: 0.969 s
+ljf r1 done 14:33:35,33
+cpu probe before_tipb_r1: 0.821 s
+cpu probe after_tipb_r1: 0.825 s
+tipb r1 done 14:35:31,07
+cpu probe before_hedge2_r1: 0.948 s
+cpu probe after_hedge2_r1: 1.065 s
+hedge2 r1 done 14:37:29,96
+cpu probe before_hedge2_r2: 0.789 s
+cpu probe after_hedge2_r2: 0.814 s
+hedge2 r2 done 14:39:28,23
+cpu probe before_ljf_r2: 0.981 s
+cpu probe after_ljf_r2: 0.822 s
+ljf r2 done 14:41:23,38
+cpu probe before_tipb_r2: 0.804 s
+cpu probe after_tipb_r2: 1.011 s
+tipb r2 done 14:43:19,92
+cpu probe before_tipb_r3: 0.784 s
+cpu probe after_tipb_r3: 0.984 s
+tipb r3 done 14:45:16,90
+cpu probe before_hedge2_r3: 0.888 s
+cpu probe after_hedge2_r3: 0.940 s
+hedge2 r3 done 14:47:15,82
+cpu probe before_ljf_r3: 0.902 s
+cpu probe after_ljf_r3: 1.046 s
+ljf r3 done 14:49:10,48
+        STATE              : 1  STOPPED 
+RESTORED f2
+RESTORED conf
+23.11.2026  09:32    10ÿ125ÿ049ÿ856 imdb_fb5.fdb
+HEABDONE 14:49:31,88

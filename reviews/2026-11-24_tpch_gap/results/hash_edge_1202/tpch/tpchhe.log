@@ -1,0 +1,21 @@
+conf8 made
+defender cpu before ljfg fast: 2389
+defender cpu after ljfg fast: 2393
+ljfg fast done 14:06:31,73
+defender cpu before he2g fast: 2393
+defender cpu after he2g fast: 2397
+he2g fast done 14:09:49,46
+defender cpu before he2g slow: 2397
+defender cpu after he2g slow: 2409
+he2g slow done 14:19:52,21
+defender cpu before he2x fast: 2410
+defender cpu after he2x fast: 2414
+he2x fast done 14:23:08,68
+defender cpu before he2h fast: 2415
+defender cpu after he2h fast: 2419
+he2h fast done 14:26:26,49
+        STATE              : 1  STOPPED 
+RESTORED f2
+RESTORED conf
+23.11.2026  09:32    10ÿ125ÿ049ÿ856 imdb_fb5.fdb
+TPCHHEDONE 14:26:47,89
