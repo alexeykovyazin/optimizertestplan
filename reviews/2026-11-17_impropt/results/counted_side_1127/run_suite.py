@@ -38,6 +38,7 @@ ALIASES = {
     'tsthagg512': ['AggregateHashMemory = 512K'],
     'tstsqc': ['SubQueryConversion = true'],
     'tstsqcic': ['SubQueryConversion = true', 'UseIntegrityConstraints = true'],
+    'tsthedge': [], 'tsthedgeoff': ['JoinOrderHashEdges = false'], 'tsthedgedp': ['JoinOrderDP = true'],
 }
 
 

@@ -1,0 +1,283 @@
+tests with different output: 16
+##### 03_est.txt 8 lines
+    -        -> Filter (rows=1020.00)
+    +        -> Filter (rows=1030.00)
+    -        -> Filter (rows=10273.33)
+    +        -> Filter (rows=10240.00)
+    -        -> Filter (rows=190.72)
+    +        -> Filter (rows=192.85)
+    -        -> Filter (rows=10030.00)
+    +        -> Filter (rows=9976.67)
+##### 05_sample.txt 4 lines
+    -        -> Filter (rows=1053.38)
+    +        -> Filter (rows=1010.04)
+    -        -> Filter (rows=233.34)
+    +        -> Filter (rows=193.75)
+##### 101_hash_edge_bridge.txt 16 lines
+    -PLAN HASH (HASH (HASH (INV NATURAL, D2 NATURAL), CS NATURAL), D1 NATURAL)
+    +PLAN JOIN (HASH (HASH (CS NATURAL, D1 NATURAL), D2 NATURAL), INV INDEX (INV_PK))
+    -PLAN HASH (HASH (HASH (HASH (HASH (INV NATURAL, WH NATURAL), IT NATURAL), D2 NATURAL), CS NATURAL), D1 NATURAL)
+    +PLAN HASH (JOIN (HASH (HASH (JOIN (IT NATURAL, CS INDEX (CS_PK)), D1 NATURAL), D2 NATURAL), INV INDEX (INV_PK)), WH NATURAL)
+    -PLAN HASH (HASH (HASH (INV NATURAL, D2 NATURAL), CS NATURAL), D1 NATURAL)
+    +PLAN JOIN (HASH (HASH (CS NATURAL, D1 NATURAL), D2 NATURAL), INV INDEX (INV_PK))
+    -PLAN HASH (HASH (HASH (INV NATURAL, D2 NATURAL), CS NATURAL), D1 NATURAL)
+    +PLAN JOIN (HASH (HASH (CS NATURAL, D1 NATURAL), D2 NATURAL), INV INDEX (INV_PK))
+    -PLAN HASH (HASH (HASH (INV NATURAL, D2 NATURAL), CS NATURAL), D1 NATURAL)
+    +PLAN JOIN (HASH (HASH (CS NATURAL, D1 NATURAL), D2 NATURAL), INV INDEX (INV_PK))
+    -PLAN HASH (HASH (HASH (HASH (INV NATURAL, D2 NATURAL), CS NATURAL), D1 NATURAL), IT NATURAL)
+    +PLAN HASH (JOIN (HASH (HASH (CS NATURAL, D1 NATURAL), D2 NATURAL), INV INDEX (INV_PK)), IT NATURAL)
+    -PLAN HASH (HASH (HASH (INV NATURAL, D2 NATURAL), CS NATURAL), D1 NATURAL)
+    +PLAN JOIN (HASH (HASH (CS NATURAL, D1 NATURAL), D2 NATURAL), INV INDEX (INV_PK))
+    -PLAN HASH (HASH (HASH (HASH (HASH (INV NATURAL, IT NATURAL), WH NATURAL), D2 NATURAL), CS NATURAL), D1 NATURAL)
+    +PLAN HASH (JOIN (HASH (HASH (JOIN (IT NATURAL, CS INDEX (CS_PK)), D1 NATURAL), D2 NATURAL), INV INDEX (INV_PK)), WH NATURAL)
+##### 10_nd.txt 8 lines
+    -Y                                                                               20697                 30000      0.3000000000000000 <false>
+    +Y                                                                               20342                 30000      0.3000000000000000 <false>
+    -        -> Filter (rows=10400.42)
+    +        -> Filter (rows=9620.38)
+    -        -> Filter (rows=52238.76)
+    +        -> Filter (rows=49641.99)
+    -        -> Filter (rows=9703.72)
+    +        -> Filter (rows=10197.07)
+##### 12_geq.txt 8 lines
+    -        -> Filter (rows=51785.51)
+    +        -> Filter (rows=51002.64)
+    -        -> Filter (rows=47765.24)
+    +        -> Filter (rows=50362.01)
+    -        -> Filter (rows=11311.20)
+    +        -> Filter (rows=10957.70)
+    -        -> Filter (rows=11077.86)
+    +        -> Filter (rows=10957.70)
+##### 13_hist.txt 104 lines
+    -STAT$MCV_ROWS                   425
+    -STAT$HIST_ROWS                  29575
+    +STAT$MCV_ROWS                   500
+    +STAT$HIST_ROWS                  29500
+    -  "mcv_rows": 425,
+    +  "mcv_rows": 500,
+    -    { "value": "7800", "frequency": 0.0001666666667, "count": 5 },
+    -    { "value": "7801", "frequency": 0.0001666666667, "count": 5 },
+    -    { "value": "7802", "frequency": 0.0001666666667, "count": 5 },
+    -    {
+    +    { "value": "800", "frequency": 0.0001666666667, "count": 5 },
+    +    { "value": "801", "frequency": 0.0001666666667, "count": 5 },
+    +    { "value": "802", "frequency": 0.0001666666667, "count": 5 },
+    +    { "va
+    -  "hist_rows": 29575,
+    +  "hist_rows": 29500,
+    -    "320",
+    -    "520",
+    -    "743",
+    -    "941",
+    -    "1126",
+    -    "1266",
+    -    "1556",
+    -    "1720",
+    -    "1878",
+    -    "2116",
+    -    "2376",
+    -    "2573",
+    -    "2894",
+    -    "3120",
+    -    "3286",
+    -    "3528",
+    -    "3692",
+    -    "3907",
+    -    "4047",
+    -    "4264",
+    +    "184",
+    +    "389",
+    +    "584",
+    +    "884",
+    +    "1058",
+    +    "1172",
+    +    "1354",
+    +    "1559",
+    +    "1839",
+    +    "1999",
+    +    "2142",
+    +    "2321",
+    +    "2509",
+    +    "2739",
+    +    "3016",
+    +    "3198",
+    +    "3464",
+    +    "3634",
+    +    "3864",
+    +    "4062",
+    -  "15621",
+    -    "15819",
+    -    "16054",
+    -    "16240",
+    -    "16463",
+    -    "16615",
+    -    "16796",
+    -    "16944",
+    -    "17078",
+    -    "17301",
+    -    "17500",
+    -    "17746",
+    -    "17996",
+    -    "18196",
+    -    "18416",
+    -    "18654",
+    -    "18837",
+    -    "19121",
+    -    "19347",
+    -    "19456",
+    -    "19658",
+    -    "19814",
+    +  "15804",
+    +    "15951",
+    +    "16049",
+    +    "16259",
+    +    "16488",
+    +    "16753",
+    +    "16927",
+    +    "17162",
+    +    "17459",
+    +    "17689",
+    +    "17894",
+    +    "18039",
+    +    "18218",
+    +    "18381",
+    +    "18529",
+    +    "18758",
+    +    "18943",
+    +    "19087",
+    +    "19247",
+    +    "19482",
+    +    "19634",
+    +    "19843",
+    -    "6162636465666768696A6162636465666768696A6162636465666768696A6162636465666768696A6162636465666768696A6162636465666768696A6162636465666768696A6162636465666768696A6162636465666768696A61626364653130303235",
+    +    "6162636465666768696A6162636465666768696A6162636465666768696A6162636465666768696A6162636465666768696A6162636465666768696A6162636465666768696A6162636465666768696A6162636465666768696A61626364653130303030",
+    -68696A6162636465666768696A6162636465666768696A6162636465666768696A61626364656639373734",
+    +68696A6162636465666768696A6162636465666768696A6162636465666768696A61626364656667323439",
+##### 14_text.txt 20 lines
+    -        -> Filter (rows=12383.00)
+    +        -> Filter (rows=13194.57)
+    -        -> Filter (rows=88004.33)
+    +        -> Filter (rows=87188.97)
+    -        -> Filter (rows=20471.33)
+    +        -> Filter (rows=19023.13)
+    -        -> Filter (rows=12383.00)
+    +        -> Filter (rows=13194.57)
+    -        -> Filter (rows=88004.33)
+    +        -> Filter (rows=87188.97)
+    -        -> Filter (rows=193.18)
+    +        -> Filter (rows=191.29)
+    -        -> Filter (rows=11311.20)
+    +        -> Filter (rows=10957.70)
+    -        -> Filter (rows=89074.98)
+    +        -> Filter (rows=89434.77)
+    -        -> Filter (rows=12383.00)
+    +        -> Filter (rows=13194.57)
+    -        -> Filter (rows=20471.33)
+    +        -> Filter (rows=19023.13)
+##### 16_between.txt 8 lines
+    -        -> Filter (rows=1082.62)
+    +        -> Filter (rows=1217.71)
+    -        -> Filter (rows=1082.62)
+    +        -> Filter (rows=1217.71)
+    -        -> Filter (rows=51785.51)
+    +        -> Filter (rows=51002.64)
+    -        -> Filter (rows=50282.94)
+    +        -> Filter (rows=51198.40)
+##### 25_new.txt 30 lines
+    -        -> Filter (rows=1541.58)
+    -            -> Table "TZI" Access By ID (rows=1541.58)
+    +        -> Filter (rows=1200.76)
+    +            -> Table "TZI" Access By ID (rows=1200.76)
+    -        -> Filter (rows=999.46)
+    -            -> Table "TZI" Access By ID (rows=999.46)
+    +        -> Filter (rows=998.38)
+    +            -> Table "TZI" Access By ID (rows=998.38)
+    -        -> Filter (rows=26054.17)
+    +        -> Filter (rows=26240.33)
+    -        -> Filter (rows=450.15)
+    +        -> Filter (rows=622.36)
+    -        -> Filter (rows=1082.62)
+    +        -> Filter (rows=1217.71)
+    -        -> Filter (rows=995.80)
+    +        -> Filter (rows=988.34)
+    -        -> Filter (rows=3092.56)
+    +        -> Filter (rows=3119.57)
+    -        -> Filter (rows=1541.58)
+    -            -> Table "TZI" Access By ID (rows=1541.58)
+    +        -> Filter (rows=1200.76)
+    +            -> Table "TZI" Access By ID (rows=1200.76)
+    -        -> Filter (rows=26054.17)
+    +        -> Filter (rows=26240.33)
+    -        -> Filter (rows=450.15)
+    +        -> Filter (rows=622.36)
+    -        -> Filter (rows=995.80)
+    +        -> Filter (rows=988.34)
+    -        -> Filter (rows=3092.56)
+    +        -> Filter (rows=3119.57)
+##### 26_eqjoin.txt 8 lines
+    -        -> Filter (rows=123831.48)
+    -            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=123831.48)
+    +        -> Filter (rows=126197.63)
+    +            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=126197.63)
+    -        -> Filter (rows=123831.48)
+    -            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=123831.48)
+    +        -> Filter (rows=126197.63)
+    +            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=126197.63)
+##### 27_reverse.txt 16 lines
+    -        -> Filter (rows=50000.69)
+    +        -> Filter (rows=51474.97)
+    -        -> Filter (rows=718.68)
+    +        -> Filter (rows=697.49)
+    -        -> Filter (rows=51540.71)
+    +        -> Filter (rows=52969.58)
+    -        -> Filter (rows=1129.35)
+    +        -> Filter (rows=1096.05)
+    -        -> Filter (rows=50000.69)
+    +        -> Filter (rows=51474.97)
+    -        -> Filter (rows=718.68)
+    +        -> Filter (rows=697.49)
+    -        -> Filter (rows=51540.71)
+    +        -> Filter (rows=52969.58)
+    -        -> Filter (rows=1129.35)
+    +        -> Filter (rows=1096.05)
+##### 28_unique.txt 10 lines
+    -        -> Filter (rows=49999.50)
+    +        -> Filter (rows=49931.91)
+    -        -> Filter (rows=1001.01)
+    +        -> Filter (rows=1002.36)
+    -        -> Filter (rows=51250.00)
+    +        -> Filter (rows=50250.00)
+    -        -> Filter (rows=49999.50)
+    +        -> Filter (rows=49931.91)
+    -        -> Filter (rows=1001.01)
+    +        -> Filter (rows=1002.36)
+##### 33_sort_bhj.txt 18 lines
+    -        -> Sort (record length: 60, key length: 8) (rows=35802105.11)
+    -            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=35802105.11)
+    +        -> Sort (record length: 60, key length: 8) (rows=35842495.41)
+    +            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=35842495.41)
+    -                -> Record Buffer (record length: 33) (rows=597834.59)
+    -                    -> Filter (rows=597834.59)
+    -                        -> Table "RC" Access By ID (rows=597834.59)
+    +                -> Record Buffer (record length: 33) (rows=598505.64)
+    +                    -> Filter (rows=598505.64)
+    +                        -> Table "RC" Access By ID (rows=598505.64)
+    -        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=35802105.11)
+    +        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=35842495.41)
+    -            -> Record Buffer (record length: 33) (rows=597834.59)
+    -                -> Filter (rows=597834.59)
+    -                    -> Table "RC" Access By ID (rows=597834.59)
+    +            -> Record Buffer (record length: 33) (rows=598505.64)
+    +                -> Filter (rows=598505.64)
+    +                    -> Table "RC" Access By ID (rows=598505.64)
+##### 36_bhj_slot_crash.txt 4 lines
+    -2026-12-02 11:15:27.7080 Europe/Belgrade
+    +2026-12-02 11:15:26.1400 Europe/Belgrade
+    -2026-12-02 11:15:27.7300 Europe/Belgrade
+    +2026-12-02 11:15:26.1610 Europe/Belgrade
+##### 48_like_estimates.txt 2 lines
+    -        -> Filter (rows=9733.33)
+    +        -> Filter (rows=10033.33)
+##### 84_nav_first_match.txt 2 lines
+    -        -> Filter (rows=79266.67)
+    +        -> Filter (rows=78693.33)

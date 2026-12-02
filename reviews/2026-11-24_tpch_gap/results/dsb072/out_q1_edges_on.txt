@@ -1,0 +1,145 @@
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=3.79)
+            -> Nested Loop Join (inner) (rows=7.58)
+                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=3.03)
+                    -> Nested Loop Join (inner) (rows=3.03)
+                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=2424.26)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=24242.63)
+                                -> Filter (rows=75189.36)
+                                    -> Table "CS" Full Scan (rows=300757.43)
+                                -> Record Buffer (record length: 113) (rows=967.26)
+                                    -> Filter (rows=967.26)
+                                        -> Table "IT" Full Scan (rows=3224.21)
+                            -> Record Buffer (record length: 89) (rows=720.71)
+                                -> Filter (rows=720.71)
+                                    -> Table "HD" Full Scan (rows=7207.06)
+                        -> Filter (rows=0.100000)
+                            -> Table "DD" as "D1" Access By ID (rows=1.00)
+                                -> Bitmap
+                                    -> Index "RDB$PRIMARY1" Unique Scan
+                        -> Filter (rows=0.50)
+                            -> Table "DD" as "D3" Access By ID (rows=1.00)
+                                -> Bitmap
+                                    -> Index "RDB$PRIMARY1" Unique Scan
+                        -> Filter (rows=0.025000)
+                            -> Table "CD" Access By ID (rows=1.00)
+                                -> Bitmap
+                                    -> Index "RDB$PRIMARY3" Unique Scan
+                    -> Record Buffer (record length: 33) (rows=73151.65)
+                        -> Table "DD" as "D2" Full Scan (rows=73151.65)
+                -> Filter (rows=2.50)
+                    -> Table "INV" Access By ID (rows=5.00)
+                        -> Bitmap
+                            -> Index "INV_PK" Range Scan (partial match: 2/3)
+            -> Record Buffer (record length: 25) (rows=5.00)
+                -> Table "WH" Full Scan (rows=5.00)
+
+Q                               M0
+C                               0
+
+
+Current memory = 19380752
+Delta memory = 203184
+Max memory = 21597712
+Elapsed time = 0.075 sec
+Buffers = 2048
+Reads = 3427
+Writes = 2
+Fetches = 345468
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Nested Loop Join (inner) (rows=6.26)
+            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1.25)
+                -> Nested Loop Join (inner) (rows=1.25)
+                    -> Filter (rows=1.25)
+                        -> Table "CS" Access By ID (rows=1.25)
+                            -> Bitmap
+                                -> Index "CS_PK" Range Scan (lower bound: 2/2, upper bound: 2/2)
+                    -> Filter (rows=1.00)
+                        -> Table "DD" as "D1" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "RDB$PRIMARY1" Unique Scan
+                -> Record Buffer (record length: 33) (rows=73151.65)
+                    -> Table "DD" as "D2" Full Scan (rows=73151.65)
+            -> Count (rows=1.00)
+                -> Filter (rows=5.00)
+                    -> Table "INV" Access By ID (rows=5.00)
+                        -> Bitmap
+                            -> Index "INV_PK" Range Scan (partial match: 2/3)
+
+Q                               M1
+C                               85
+
+
+Current memory = 19410224
+Delta memory = 29472
+Max memory = 24444896
+Elapsed time = 0.015 sec
+Buffers = 2048
+Reads = 665
+Writes = 0
+Fetches = 76207
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Nested Loop Join (inner) (rows=6.26)
+            -> Filter (rows=1.25)
+                -> Table "CS" Access By ID (rows=1.25)
+                    -> Bitmap
+                        -> Index "CS_PK" Range Scan (lower bound: 2/2, upper bound: 2/2)
+            -> Filter (rows=1.00)
+                -> Table "DD" as "D2" Access By ID (rows=1.00)
+                    -> Bitmap
+                        -> Index "RDB$PRIMARY1" Unique Scan
+            -> Count (rows=1.00)
+                -> Filter (rows=5.00)
+                    -> Table "INV" Access By ID (rows=5.00)
+                        -> Bitmap
+                            -> Index "INV_PK" Range Scan (partial match: 2/3)
+
+Q                               M2
+C                               85
+
+
+Current memory = 19449760
+Delta memory = 39536
+Max memory = 24444896
+Elapsed time = 0.001 sec
+Buffers = 2048
+Reads = 4
+Writes = 0
+Fetches = 277
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Nested Loop Join (inner) (rows=37631.54)
+            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=7518.94)
+                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=7518.94)
+                    -> Filter (rows=75189.36)
+                        -> Table "CS" Full Scan (rows=300757.43)
+                    -> Record Buffer (record length: 33) (rows=7315.16)
+                        -> Filter (rows=7315.16)
+                            -> Table "DD" as "D1" Full Scan (rows=73151.65)
+                -> Record Buffer (record length: 33) (rows=73151.65)
+                    -> Table "DD" as "D2" Full Scan (rows=73151.65)
+            -> Count (rows=1.00)
+                -> Filter (rows=5.00)
+                    -> Table "INV" Access By ID (rows=5.00)
+                        -> Bitmap
+                            -> Index "INV_PK" Range Scan (partial match: 2/3)
+
+Q                               M3
+C                               6315
+
+
+Current memory = 19476624
+Delta memory = 26864
+Max memory = 24533904
+Elapsed time = 0.084 sec
+Buffers = 2048
+Reads = 3252
+Writes = 0
+Fetches = 505535

@@ -1,0 +1,114 @@
+
+PLAN JOIN (HASH (HASH (CS NATURAL, D1 NATURAL), D2 NATURAL), INV INDEX (INV_PK))
+
+Q                          C                     S 
+====== ===================== ===================== 
+H01                       30                   692 
+
+
+PLAN HASH (JOIN (HASH (HASH (JOIN (IT NATURAL, CS INDEX (CS_PK)), D1 NATURAL), D2 NATURAL), INV INDEX (INV_PK)), WH NATURAL)
+
+Q                          C                     S 
+====== ===================== ===================== 
+H02                       14                   320 
+
+
+PLAN JOIN (HASH (HASH (CS NATURAL, D1 NATURAL), D2 NATURAL), INV INDEX (INV_PK))
+
+Q                          C                     S 
+====== ===================== ===================== 
+H03                       30                   692 
+
+
+PLAN JOIN (HASH (HASH (CS NATURAL, D1 NATURAL), D2 NATURAL), INV INDEX (INV_PK))
+
+Q                          C                     S 
+====== ===================== ===================== 
+H04                       30                   692 
+
+
+PLAN JOIN (HASH (HASH (CS NATURAL, D1 NATURAL), D2 NATURAL), INV INDEX (INV_PK))
+
+Q                          C                     S 
+====== ===================== ===================== 
+H05                       30                   692 
+
+
+PLAN HASH (JOIN (HASH (HASH (CS NATURAL, D1 NATURAL), D2 NATURAL), INV INDEX (INV_PK)), IT NATURAL)
+
+Q                          C                     M 
+====== ===================== ===================== 
+H06                       30                    30 
+
+
+PLAN JOIN (T D2 NATURAL, T INV INDEX (INV_PK), T CS INDEX (CS_PK), T D1 INDEX (RDB$PRIMARY1))
+
+Q                          C 
+====== ===================== 
+H07                        5 
+
+
+PLAN JOIN (INV NATURAL, D2 INDEX (RDB$PRIMARY1), CS INDEX (CS_PK), D1 INDEX (RDB$PRIMARY1))
+
+Q                          C                     S 
+====== ===================== ===================== 
+H08                       30                   692 
+
+
+PLAN HASH (HASH (HASH (INV NATURAL, D2 NATURAL), CS NATURAL), D1 NATURAL)
+
+Q                          C                     S 
+====== ===================== ===================== 
+N01                       30                   692 
+
+
+PLAN HASH (HASH (HASH (HASH (HASH (INV NATURAL, WH NATURAL), IT NATURAL), D2 NATURAL), CS NATURAL), D1 NATURAL)
+
+Q                          C                     S 
+====== ===================== ===================== 
+N02                       14                   320 
+
+
+PLAN HASH (HASH (HASH (INV NATURAL, D2 NATURAL), CS NATURAL), D1 NATURAL)
+
+Q                          C                     S 
+====== ===================== ===================== 
+N03                       30                   692 
+
+
+PLAN HASH (HASH (HASH (INV NATURAL, D2 NATURAL), CS NATURAL), D1 NATURAL)
+
+Q                          C                     S 
+====== ===================== ===================== 
+N04                       30                   692 
+
+
+PLAN HASH (HASH (HASH (INV NATURAL, D2 NATURAL), CS NATURAL), D1 NATURAL)
+
+Q                          C                     S 
+====== ===================== ===================== 
+N05                       30                   692 
+
+
+PLAN HASH (HASH (HASH (HASH (INV NATURAL, D2 NATURAL), CS NATURAL), D1 NATURAL), IT NATURAL)
+
+Q                          C                     M 
+====== ===================== ===================== 
+N06                       30                    30 
+
+
+PLAN JOIN (HASH (HASH (CS NATURAL, D1 NATURAL), D2 NATURAL), INV INDEX (INV_PK))
+
+Q                          C                     S 
+====== ===================== ===================== 
+P01                       30                   692 
+
+
+PLAN HASH (JOIN (HASH (HASH (JOIN (IT NATURAL, CS INDEX (CS_PK)), D1 NATURAL), D2 NATURAL), INV INDEX (INV_PK)), WH NATURAL)
+
+Q                          C                     S 
+====== ===================== ===================== 
+P02                       14                   320 
+
+
+##### rc=0
