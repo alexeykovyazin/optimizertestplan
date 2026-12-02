@@ -1,0 +1,16 @@
+Limit [] est=1 act=1 x1 
+  Sort [] est=1 act=1 x1 
+    Aggregate [Plain] est=1 act=1 x1 
+      Hash Join [Inner] est=187 act=511 x1 Hash: (catalog_sales.cs_item_sk = item.i_item_sk) | Join Filter: (catalog_sales.cs_ext_discount_amt > (SubPlan 1))
+        Hash Join [Inner] est=1822 act=46027 x1 Hash: (catalog_sales.cs_sold_date_sk = date_dim.d_date_sk)
+          Seq Scan [catalog_sales catalog_sales] est=1438815 act=1438815 x1 
+          Hash [] est=93 act=91 x1 
+            Seq Scan [date_dim date_dim] est=93 act=91 x1 removed=72958 Filter: ((d_date >= '2002-01-29'::date) AND (d_date <= '2002-04-29 00:00:00'::timestamp without ti
+        Hash [] est=5538 act=5557 x1 
+          Seq Scan [item item] est=5538 act=5557 x1 removed=12443 Filter: ((i_manufact_id = ANY ('{304,350,756,935,975}'::integer[])) OR ((i_manager_id >= 68) AND (
+        Aggregate [SubPlan 1 SubPlan Plain] est=1 act=1 x10402 
+          Nested Loop [Inner] est=1 act=0 x10402 
+            Bitmap Heap Scan [catalog_sales catalog_sales_1] est=1 act=18 x10402 removed=7581 Filter: ((cs_list_price >= '271'::numeric) AND (cs_list_price <= '300'::numeric) AND ((cs_sales_pr
+              Bitmap Index Scan [catalog_sales_pkey] est=121 act=7599 x10402 idx: (cs_item_sk = item.i_item_sk)
+            Index Scan [date_dim date_dim_1 date_dim_pkey] est=1 act=0 x185098 removed=1 idx: (d_date_sk = catalog_sales_1.cs_sold_date_sk) | Filter: ((d_date >= '2002-01-29'::date) AND (d_date <= '2002-04-29 00:00:00'::timestamp without ti
+Execution Time: 64901.0 ms, Planning 3.7 ms

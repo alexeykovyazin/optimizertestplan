@@ -1,0 +1,14 @@
+Limit [] est=1 act=5 x1 
+  Aggregate [Sorted] est=1 act=5 x1 
+    Sort [] est=1 act=5310 x1 
+      Nested Loop [Inner] est=1 act=5310 x1 Join Filter: ((d1.d_date <= d2.d_date) AND (d1.d_date >= (d2.d_date - '120 days'::interval)))
+        Nested Loop [Inner] est=1 act=7907 x1 Join Filter: (store.s_store_sk = store_sales.ss_store_sk)
+          Nested Loop [Inner] est=1 act=8125 x1 
+            Hash Join [Inner] est=275 act=10960 x1 Hash: (store_returns.sr_returned_date_sk = d2.d_date_sk)
+              Seq Scan [store_returns store_returns] est=719795 act=720039 x1 
+              Hash [] est=29 act=30 x1 
+                Seq Scan [date_dim d2] est=29 act=30 x1 removed=73019 Filter: ((d_year = 1999) AND (d_moy = 4))
+            Index Scan [store_sales store_sales store_sales_pkey] est=1 act=1 x10960 idx: ((ss_item_sk = store_returns.sr_item_sk) AND (ss_ticket_number = store_returns.sr_ticket_n | Filter: (store_returns.sr_customer_sk = ss_customer_sk)
+          Seq Scan [store store] est=12 act=7 x8125 
+        Index Scan [date_dim d1 date_dim_pkey] est=1 act=1 x7907 idx: (d_date_sk = store_sales.ss_sold_date_sk)
+Execution Time: 159.6 ms, Planning 4.4 ms

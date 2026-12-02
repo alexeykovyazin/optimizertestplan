@@ -1,0 +1,15 @@
+Aggregate [Plain] est=1 act=1 x1 
+  Nested Loop [Inner] est=1 act=5 x1 Join Filter: (store.s_store_sk = store_sales.ss_store_sk)
+    Nested Loop [Inner] est=1 act=5 x1 Join Filter: ((household_demographics.hd_demo_sk = store_sales.ss_hdemo_sk) AND (((customer_demographic
+      Seq Scan [household_demographics household_demographics] est=1951 act=1440 x1 removed=5760 Filter: ((hd_dep_count = 3) OR (hd_dep_count = 1) OR (hd_dep_count = 1))
+      Materialize [] est=2 act=261 x1440 
+        Nested Loop [Inner] est=2 act=261 x1 
+          Nested Loop [Inner] est=30 act=1532 x1 
+            Nested Loop [Inner] est=468 act=13609 x1 
+              Seq Scan [store_sales store_sales] est=98152 act=74815 x1 removed=2805589 Filter: ((((ss_sales_price >= 100.00) AND (ss_sales_price <= 150.00)) OR ((ss_sales_price >= 50.00
+              Memoize [] est=1 act=0 x74815 
+                Index Scan [date_dim date_dim date_dim_pkey] est=1 act=0 x2087 removed=1 idx: (d_date_sk = store_sales.ss_sold_date_sk) | Filter: (d_year = 2001)
+            Index Scan [customer_address customer_address customer_address_pkey] est=1 act=0 x13609 removed=1 idx: (ca_address_sk = store_sales.ss_addr_sk) | Filter: (((ca_country)::text = 'United States'::text) AND ((ca_state = ANY ('{IL,MI,MO}'::bpchar[]
+          Index Scan [customer_demographics customer_demographics customer_demographics_pkey] est=1 act=0 x1532 removed=1 idx: (cd_demo_sk = store_sales.ss_cdemo_sk) | Filter: (((cd_marital_status = 'S'::bpchar) AND (cd_education_status = '2 yr Degree'::bpchar)) OR 
+    Seq Scan [store store] est=12 act=10 x5 
+Execution Time: 908.4 ms, Planning 6.5 ms

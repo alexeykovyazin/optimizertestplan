@@ -1,0 +1,43 @@
+-- dsb_059_04: Firebird time 2.95 s, statuses ['ok'], rows 
+-- legacy plan:
+PLAN SORT (HASH (HASH (JOIN (HASH (HASH (Y WSS STORE_SALES NATURAL, Y WSS DATE_DIM NATURAL), HASH (X WSS STORE_SALES NATURAL, X WSS DATE_DIM NATURAL)), Y STORE INDEX (STORE_PK), X STORE INDEX (STORE_PK)), X D NATURAL), Y D NATURAL))
+-- detailed plan (rows= are ESTIMATES; the text is cut at 8000 characters):
+Select Expression
+    -> First N Records (rows=100.00)
+        -> Refetch
+            -> Top N Sort (top: 100, record length: 538, key length: 284) (rows=100.00)
+                -> Filter (rows=37321.90)
+                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=37321.90)
+                        -> Filter (rows=111562.27)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=111562.27)
+                                -> Nested Loop Join (inner) (rows=326730.30)
+                                    -> Filter (rows=3920763.46)
+                                        -> Hash Join (inner) (keys: 1, total key length: 8) (rows=3920763.46)
+                                            -> Hash Aggregate (keys: 2, key length: 10, group length: 472) (rows=62616.00)
+                                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=972381.78)
+                                                    -> Filter (rows=1018376.60)
+                                                        -> Table "STORE_SALES" as "Y WSS STORE_SALES" Full Scan (rows=2880404.00)
+                                                    -> Record Buffer (record length: 65) (rows=73049.00)
+                                                        -> Table "DATE_DIM" as "Y WSS DATE_DIM" Full Scan (rows=73049.00)
+                                            -> Record Buffer (record length: 89) (rows=62616.00)
+                                                -> Hash Aggregate (keys: 2, key length: 10, group length: 472) (rows=62616.00)
+                                                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=972381.78)
+                                                        -> Filter (rows=1018376.60)
+                                                            -> Table "STORE_SALES" as "X WSS STORE_SALES" Full Scan (rows=2880404.00)
+                                                        -> Record Buffer (record length: 65) (rows=73049.00)
+                                                            -> Table "DATE_DIM" as "X WSS DATE_DIM" Full Scan (rows=73049.00)
+                                    -> Filter (rows=0.083333)
+                                        -> Table "STORE" as "Y STORE" Access By ID (rows=1.00)
+                                            -> Bitmap
+                                                -> Index "STORE_PK" Unique Scan
+                                    -> Filter (rows=1.00)
+                                        -> Filter (rows=0.083333)
+                                            -> Table "STORE" as "X STORE" Access By ID (rows=1.00)
+                                                -> Bitmap
+                                                    -> Index "STORE_PK" Unique Scan
+                                -> Record Buffer (record length: 33) (rows=341.45)
+                                    -> Filter (rows=341.45)
+                                        -> Table "DATE_DIM" as "X D" Full Scan (rows=73049.00)
+                        -> Record Buffer (record length: 33) (rows=334.54)
+                            -> Filter (rows=334.54)
+                                -> Table "DATE_DIM" as "Y D" Full Scan (rows=73049.00)

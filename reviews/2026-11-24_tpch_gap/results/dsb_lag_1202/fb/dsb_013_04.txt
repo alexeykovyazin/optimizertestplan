@@ -1,0 +1,29 @@
+-- dsb_013_04: Firebird time 1.09 s, statuses ['ok'], rows 
+-- legacy plan:
+PLAN JOIN (HASH (HASH (HASH (HASH (STORE_SALES NATURAL, STORE NATURAL), HOUSEHOLD_DEMOGRAPHICS NATURAL), CUSTOMER_ADDRESS NATURAL), DATE_DIM NATURAL), CUSTOMER_DEMOGRAPHICS INDEX (CUSTOMER_DEMOGRAPHICS_PK))
+-- detailed plan (rows= are ESTIMATES; the text is cut at 8000 characters):
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=9.54)
+            -> Nested Loop Join (inner) (rows=17.48)
+                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=168.44)
+                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=34048.71)
+                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=181641.39)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=908206.92)
+                                -> Filter (rows=951145.79)
+                                    -> Table "STORE_SALES" Full Scan (rows=2880404.00)
+                                -> Record Buffer (record length: 25) (rows=12.00)
+                                    -> Table "STORE" Full Scan (rows=12.00)
+                            -> Record Buffer (record length: 33) (rows=1440.00)
+                                -> Filter (rows=1440.00)
+                                    -> Table "HOUSEHOLD_DEMOGRAPHICS" Full Scan (rows=7200.00)
+                        -> Record Buffer (record length: 121) (rows=9372.51)
+                            -> Filter (rows=9372.51)
+                                -> Table "CUSTOMER_ADDRESS" Full Scan (rows=50000.00)
+                    -> Record Buffer (record length: 33) (rows=361.39)
+                        -> Filter (rows=361.39)
+                            -> Table "DATE_DIM" Full Scan (rows=73049.00)
+                -> Filter (rows=0.10)
+                    -> Table "CUSTOMER_DEMOGRAPHICS" Access By ID (rows=1.00)
+                        -> Bitmap
+                            -> Index "CUSTOMER_DEMOGRAPHICS_PK" Unique Scan

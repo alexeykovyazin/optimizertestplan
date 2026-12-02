@@ -1,0 +1,92 @@
+-- dsb_075_01: Firebird time 1.15 s, statuses ['ok'], rows 
+-- legacy plan:
+PLAN SORT (HASH (SORT (HASH UNIQUE (JOIN (CURR_YR SALES_DETAIL ITEM NATURAL, CURR_YR SALES_DETAIL CATALOG_RETURNS INDEX (CATALOG_RETURNS_PK), CURR_YR SALES_DETAIL CATALOG_SALES INDEX (CATALOG_SALES_PK), CURR_YR SALES_DETAIL DATE_DIM INDEX (DATE_DIM_PK)), HASH (JOIN (CURR_YR SALES_DETAIL ITEM NATURAL, CURR_YR SALES_DETAIL STORE_RETURNS INDEX (STORE_RETURNS_PK), CURR_YR SALES_DETAIL STORE_SALES INDEX (STORE_SALES_PK)), CURR_YR SALES_DETAIL DATE_DIM NATURAL), JOIN (HASH (CURR_YR SALES_DETAIL WEB_RETURNS NATURAL, CURR_YR SALES_DETAIL ITEM NATURAL), CURR_YR SALES_DETAIL WEB_SALES INDEX (WEB_SALES_PK), CURR_YR SALES_DETAIL DATE_DIM INDEX (DATE_DIM_PK)))), SORT (HASH UNIQUE (JOIN (PREV_YR SALES_DETAIL ITEM NATURAL, PREV_YR SALES_DETAIL CATALOG_RETURNS INDEX (CATALOG_RETURNS_PK), PREV_YR SALES_DETAIL CATALOG_SALES INDEX (CATALOG_SALES_PK), PREV_YR SALES_DETAIL DATE_DIM INDEX (DATE_DIM_PK)), HASH (JOIN (PREV_YR SALES_DETAIL ITEM NATURAL, PREV_YR SALES_DETAIL STORE_RETURNS INDEX (STORE_RETURNS_PK), PREV_YR SALES_DETAIL STORE_SALES INDEX (STORE_SALES_PK)), PREV_YR SALES_DETAIL DATE_DIM NATURAL), JOIN (HASH (PREV_YR SALES_DETAIL WEB_RETURNS NATURAL, PREV_YR SALES_DETAIL ITEM NATURAL), PREV_YR SALES_DETAIL WEB_SALES INDEX (WEB_SALES_PK), PREV_YR SALES_DETAIL DATE_DIM INDEX (DATE_DIM_PK))))))
+-- detailed plan (rows= are ESTIMATES; the text is cut at 8000 characters):
+Select Expression
+    -> First N Records (rows=1.00)
+        -> Top N Sort (top: 100, record length: 204, key length: 40) (rows=1.00)
+            -> Filter (rows=1.00)
+                -> Hash Join (inner) (keys: 4, total key length: 16) (rows=1.00)
+                    -> Filter (rows=1.00)
+                        -> Aggregate (rows=0.000000)
+                            -> Sort (record length: 192, key length: 40) (rows=5.58)
+                                -> Hash Unique (record length: 192) (rows=5.58)
+                                    -> Filter (rows=5.58)
+                                        -> Union (rows=55.82)
+                                            -> Nested Loop Join (inner) (rows=11.48)
+                                                -> Filter (rows=3677.00)
+                                                    -> Table "ITEM" as "CURR_YR SALES_DETAIL ITEM" Full Scan (rows=18000.00)
+                                                -> Filter (rows=1.76)
+                                                    -> Table "CATALOG_RETURNS" as "CURR_YR SALES_DETAIL CATALOG_RETURNS" Access By ID (rows=12.13)
+                                                        -> Bitmap
+                                                            -> Index "CATALOG_RETURNS_PK" Range Scan (partial match: 1/2)
+                                                -> Filter (rows=0.35)
+                                                    -> Table "CATALOG_SALES" as "CURR_YR SALES_DETAIL CATALOG_SALES" Access By ID (rows=1.00)
+                                                        -> Bitmap
+                                                            -> Index "CATALOG_SALES_PK" Unique Scan
+                                                -> Filter (rows=0.005010)
+                                                    -> Table "DATE_DIM" as "CURR_YR SALES_DETAIL DATE_DIM" Access By ID (rows=1.00)
+                                                        -> Bitmap
+                                                            -> Index "DATE_DIM_PK" Unique Scan
+                                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=36.98)
+                                                -> Nested Loop Join (inner) (rows=7381.36)
+                                                    -> Filter (rows=3677.00)
+                                                        -> Table "ITEM" as "CURR_YR SALES_DETAIL ITEM" Full Scan (rows=18000.00)
+                                                    -> Filter (rows=5.68)
+                                                        -> Table "STORE_RETURNS" as "CURR_YR SALES_DETAIL STORE_RETURNS" Access By ID (rows=39.72)
+                                                            -> Bitmap
+                                                                -> Index "STORE_RETURNS_PK" Range Scan (partial match: 1/2)
+                                                    -> Filter (rows=0.35)
+                                                        -> Table "STORE_SALES" as "CURR_YR SALES_DETAIL STORE_SALES" Access By ID (rows=1.00)
+                                                            -> Bitmap
+                                                                -> Index "STORE_SALES_PK" Unique Scan
+                                                -> Record Buffer (record length: 33) (rows=366.00)
+                                                    -> Filter (rows=366.00)
+                                                        -> Table "DATE_DIM" as "CURR_YR SALES_DETAIL DATE_DIM" Full Scan (rows=73049.00)
+                                            -> Nested Loop Join (inner) (rows=7.36)
+                                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=4154.40)
+                                                    -> Filter (rows=20337.00)
+                                                        -> Table "WEB_RETURNS" as "CURR_YR SALES_DETAIL WEB_RETURNS" Full Scan (rows=144042.00)
+                                                    -> Record Buffer (record length: 241) (rows=3677.00)
+                                                        -> Filter (rows=3677.00)
+                                                            -> Table "ITEM" as "CURR_YR SALES_DETAIL ITEM" Full Scan (rows=18000.00)
+                                                -> Filter (rows=0.35)
+                                                    -> Table "WEB_SALES" as "CURR_YR SALES_DETAIL WEB_SALES" Access By ID (rows=1.00)
+                                                        -> Bitmap
+                                                            -> Index "WEB_SALES_PK" Unique Scan
+                                                -> Filter (rows=0.005010)
+                                                    -> Table "DATE_DIM" as "CURR_YR SALES_DETAIL DATE_DIM" Access By ID (rows=1.00)
+                                                        -> Bitmap
+                                                            -> Index "DATE_DIM_PK" Unique Scan
+                    -> Record Buffer (record length: 73) (rows=1.00)
+                        -> Filter (rows=1.00)
+                            -> Aggregate (rows=0.000000)
+                                -> Sort (record length: 192, key length: 40) (rows=5.57)
+                                    -> Hash Unique (record length: 192) (rows=5.57)
+                                        -> Filter (rows=5.57)
+                                            -> Union (rows=55.67)
+                                                -> Nested Loop Join (inner) (rows=11.45)
+                                                    -> Filter (rows=3677.00)
+                                                        -> Table "ITEM" as "PREV_YR SALES_DETAIL ITEM" Full Scan (rows=18000.00)
+                                                    -> Filter (rows=1.76)
+                                                        -> Table "CATALOG_RETURNS" as "PREV_YR SALES_DETAIL CATALOG_RETURNS" Access By ID (rows=12.13)
+                                                            -> Bitmap
+                                                                -> Index "CATALOG_RETURNS_PK" Range Scan (partial match: 1/2)
+                                                    -> Filter (rows=0.35)
+                                                        -> Table "CATALOG_SALES" as "PREV_YR SALES_DETAIL CATALOG_SALES" Access By ID (rows=1.00)
+                                                            -> Bitmap
+                                                                -> Index "CATALOG_SALES_PK" Unique Scan
+                                                    -> Filter (rows=0.004997)
+                                                        -> Table "DATE_DIM" as "PREV_YR SALES_DETAIL DATE_DIM" Access By ID (rows=1.00)
+                                                            -> Bitmap
+                                                                -> Index "DATE_DIM_PK" Unique Scan
+                                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=36.88)
+                                                    -> Nested Loop Join (inner) (rows=7381.36)
+                                                        -> Filter (rows=3677.00)
+                                                            -> Table "ITEM" as "PREV_YR SALES_DETAIL ITEM" Full Scan (rows=18000.00)
+                                                        -> Filter (rows=5.68)
+                                                            -> Table "STORE_RETURNS" as "PREV_YR SALES_DETAIL STORE_RETURNS" Access By ID (rows=39.72)
+                                                                -> Bitmap
+                                                                    -> Index "STORE_RETURNS_PK" Range Scan (partial match: 1/2)
+                                                        -> Filter (rows=0.35)
+                                               

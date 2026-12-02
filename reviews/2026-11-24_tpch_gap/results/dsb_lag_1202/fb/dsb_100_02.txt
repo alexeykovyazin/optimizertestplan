@@ -1,0 +1,39 @@
+-- dsb_100_02: Firebird time 3.00 s, statuses ['ok'], rows 
+-- legacy plan:
+PLAN SORT (JOIN (HASH (JOIN (ITEM1 NATURAL, S1 INDEX (STORE_SALES_PK)), DATE_DIM NATURAL), CUSTOMER INDEX (CUSTOMER_PK), CUSTOMER_ADDRESS INDEX (CUSTOMER_ADDRESS_PK), CUSTOMER_DEMOGRAPHICS INDEX (CUSTOMER_DEMOGRAPHICS_PK), ITEM2 INDEX (ITEM_PK), S2 INDEX (STORE_SALES_PK)))
+-- detailed plan (rows= are ESTIMATES; the text is cut at 8000 characters):
+Select Expression
+    -> Sort (record length: 44, key length: 12) (rows=266.94)
+        -> Hash Aggregate (keys: 2, key length: 10, group length: 88) (rows=266.94)
+            -> Nested Loop Join (inner) (rows=266.94)
+                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=321.71)
+                    -> Nested Loop Join (inner) (rows=42845.64)
+                        -> Filter (rows=3805.00)
+                            -> Table "ITEM" as "ITEM1" Full Scan (rows=18000.00)
+                        -> Filter (rows=11.26)
+                            -> Table "STORE_SALES" as "S1" Access By ID (rows=158.87)
+                                -> Bitmap
+                                    -> Index "STORE_SALES_PK" Range Scan (partial match: 1/2)
+                    -> Record Buffer (record length: 33) (rows=548.50)
+                        -> Filter (rows=548.50)
+                            -> Table "DATE_DIM" Full Scan (rows=73049.00)
+                -> Filter (rows=1.00)
+                    -> Table "CUSTOMER" Access By ID (rows=1.00)
+                        -> Bitmap
+                            -> Index "CUSTOMER_PK" Unique Scan
+                -> Filter (rows=1.00)
+                    -> Table "CUSTOMER_ADDRESS" Access By ID (rows=1.00)
+                        -> Bitmap
+                            -> Index "CUSTOMER_ADDRESS_PK" Unique Scan
+                -> Filter (rows=0.064467)
+                    -> Table "CUSTOMER_DEMOGRAPHICS" Access By ID (rows=1.00)
+                        -> Bitmap
+                            -> Index "CUSTOMER_DEMOGRAPHICS_PK" Unique Scan
+                -> Filter (rows=181.59)
+                    -> Table "ITEM" as "ITEM2" Access By ID (rows=900.95)
+                        -> Bitmap
+                            -> Index "ITEM_PK" Range Scan (lower bound: 1/1)
+                -> Filter (rows=0.070879)
+                    -> Table "STORE_SALES" as "S2" Access By ID (rows=1.00)
+                        -> Bitmap
+                            -> Index "STORE_SALES_PK" Unique Scan

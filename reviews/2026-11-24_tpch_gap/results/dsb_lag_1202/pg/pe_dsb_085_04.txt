@@ -1,0 +1,22 @@
+Limit [] est=1 act=5 x1 
+  Sort [] est=1 act=5 x1 
+    Aggregate [Sorted] est=1 act=5 x1 
+      Sort [] est=1 act=5 x1 
+        Nested Loop [Inner] est=1 act=5 x1 Join Filter: ((cd1.cd_marital_status = cd2.cd_marital_status) AND (cd1.cd_education_status = cd2.cd_edu
+          Nested Loop [Inner] est=1 act=81 x1 
+            Nested Loop [Inner] est=1 act=83 x1 Join Filter: (web_page.wp_web_page_sk = web_sales.ws_web_page_sk)
+              Nested Loop [Inner] est=1 act=83 x1 
+                Nested Loop [Inner] est=66 act=564 x1 Join Filter: (((customer_address.ca_state = ANY ('{KY,LA,SC}'::bpchar[])) AND (web_sales.ws_net_profit 
+                  Hash Join [Inner] est=26824 act=29963 x1 Hash: (web_returns.wr_reason_sk = reason.r_reason_sk)
+                    Hash Join [Inner] est=28122 act=30681 x1 Hash: (web_returns.wr_refunded_addr_sk = customer_address.ca_address_sk)
+                      Seq Scan [web_returns web_returns] est=144042 act=144042 x1 
+                      Hash [] est=10229 act=11185 x1 
+                        Seq Scan [customer_address customer_address] est=10229 act=11185 x1 removed=38815 Filter: (((ca_country)::text = 'United States'::text) AND ((ca_state = ANY ('{KY,LA,SC}'::bpchar[]
+                    Hash [] est=35 act=35 x1 
+                      Seq Scan [reason reason] est=35 act=35 x1 
+                  Index Scan [web_sales web_sales web_sales_pkey] est=1 act=0 x29963 removed=1 idx: ((ws_item_sk = web_returns.wr_item_sk) AND (ws_order_number = web_returns.wr_order_number) | Filter: ((((ws_sales_price >= 100.00) AND (ws_sales_price <= 150.00)) OR ((ws_sales_price >= 50.00
+                Index Scan [date_dim date_dim date_dim_pkey] est=1 act=0 x564 removed=1 idx: (d_date_sk = web_sales.ws_sold_date_sk) | Filter: (d_year = 1998)
+              Seq Scan [web_page web_page] est=60 act=39 x83 
+            Index Scan [customer_demographics cd2 customer_demographics_pkey] est=1 act=1 x83 idx: (cd_demo_sk = web_returns.wr_returning_cdemo_sk)
+          Index Scan [customer_demographics cd1 customer_demographics_pkey] est=1 act=0 x81 removed=1 idx: (cd_demo_sk = web_returns.wr_refunded_cdemo_sk) | Filter: (((cd_marital_status = 'S'::bpchar) AND (cd_education_status = '2 yr Degree'::bpchar)) OR 
+Execution Time: 158.6 ms, Planning 12.4 ms

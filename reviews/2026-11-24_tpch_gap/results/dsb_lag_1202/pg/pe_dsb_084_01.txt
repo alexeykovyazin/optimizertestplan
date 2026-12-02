@@ -1,0 +1,17 @@
+Limit [] est=9 act=5 x1 
+  Sort [] est=9 act=5 x1 
+    Hash Join [Inner] est=9 act=5 x1 Hash: (store_returns.sr_cdemo_sk = customer_demographics.cd_demo_sk)
+      Seq Scan [store_returns store_returns] est=719795 act=720039 x1 
+      Hash [] est=24 act=16 x1 
+        Nested Loop [Inner] est=24 act=16 x1 
+          Nested Loop [Inner] est=25 act=16 x1 Join Filter: (income_band.ib_income_band_sk = household_demographics.hd_income_band_sk)
+            Nested Loop [Inner] est=83 act=59 x1 
+              Hash Join [Inner] est=86 act=62 x1 Hash: (customer.c_current_addr_sk = customer_address.ca_address_sk)
+                Seq Scan [customer customer] est=100000 act=100000 x1 
+                Hash [] est=43 act=26 x1 
+                  Seq Scan [customer_address customer_address] est=43 act=26 x1 removed=49974 Filter: ((ca_city)::text = 'Marion'::text)
+              Index Scan [household_demographics household_demographics household_demographics_pkey] est=1 act=1 x62 idx: (hd_demo_sk = customer.c_current_hdemo_sk)
+            Materialize [] est=6 act=4 x59 
+              Seq Scan [income_band income_band] est=6 act=4 x1 removed=16 Filter: ((ib_lower_bound >= 26340) AND (ib_upper_bound <= 76340))
+          Index Only Scan [customer_demographics customer_demographics customer_demographics_pkey] est=1 act=1 x16 idx: (cd_demo_sk = customer.c_current_cdemo_sk)
+Execution Time: 90.4 ms, Planning 5.7 ms

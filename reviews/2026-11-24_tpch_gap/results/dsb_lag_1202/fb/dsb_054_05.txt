@@ -1,0 +1,61 @@
+-- dsb_054_05: Firebird time 2.69 s, statuses ['ok'], rows 
+-- legacy plan:
+PLAN HASH UNIQUE (SEGMENTS MY_REVENUE DATE_DIM NATURAL)
+PLAN HASH UNIQUE (SEGMENTS MY_REVENUE DATE_DIM NATURAL)
+PLAN SORT (SORT (HASH (HASH (SEGMENTS MY_REVENUE STORE_SALES NATURAL, SEGMENTS MY_REVENUE DATE_DIM NATURAL), HASH (SEGMENTS MY_REVENUE STORE NATURAL, JOIN (HASH UNIQUE (JOIN (SEGMENTS MY_REVENUE MY_CUSTOMERS CS_OR_WS_SALES CATALOG_SALES NATURAL, SEGMENTS MY_REVENUE MY_CUSTOMERS CS_OR_WS_SALES WEB_SALES NATURAL, SEGMENTS MY_REVENUE MY_CUSTOMERS ITEM INDEX (ITEM_PK), SEGMENTS MY_REVENUE MY_CUSTOMERS DATE_DIM INDEX (DATE_DIM_PK), SEGMENTS MY_REVENUE MY_CUSTOMERS CUSTOMER INDEX (CUSTOMER_PK))), SEGMENTS MY_REVENUE CUSTOMER_ADDRESS INDEX (CUSTOMER_ADDRESS_PK))))))
+-- detailed plan (rows= are ESTIMATES; the text is cut at 8000 characters):
+Sub-query (invariant)
+    -> Singularity Check (rows=1.00)
+        -> Hash Unique (record length: 52) (rows=106.63)
+            -> Filter (rows=106.63)
+                -> Table "DATE_DIM" as "SEGMENTS MY_REVENUE DATE_DIM" Full Scan (rows=73049.00)
+Sub-query (invariant)
+    -> Singularity Check (rows=1.00)
+        -> Hash Unique (record length: 52) (rows=106.63)
+            -> Filter (rows=106.63)
+                -> Table "DATE_DIM" as "SEGMENTS MY_REVENUE DATE_DIM" Full Scan (rows=73049.00)
+Select Expression
+    -> First N Records (rows=0.31)
+        -> Top N Sort (top: 100, record length: 44, key length: 20) (rows=0.31)
+            -> Aggregate (rows=0.31)
+                -> Sort (record length: 44, key length: 8) (rows=306.12)
+                    -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=306.12)
+                        -> Filter (rows=306.12)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=306.12)
+                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=306118.76)
+                                    -> Filter (rows=906789.61)
+                                        -> Table "STORE_SALES" as "SEGMENTS MY_REVENUE STORE_SALES" Full Scan (rows=2880404.00)
+                                    -> Record Buffer (record length: 33) (rows=25826.72)
+                                        -> Filter (rows=25826.72)
+                                            -> Table "DATE_DIM" as "SEGMENTS MY_REVENUE DATE_DIM" Full Scan (rows=73049.00)
+                                -> Record Buffer (record length: 822) (rows=1.00)
+                                    -> Filter (rows=1.00)
+                                        -> Hash Join (inner) (keys: 2, total key length: 128) (rows=1.00)
+                                            -> Filter (rows=2.31)
+                                                -> Table "STORE" as "SEGMENTS MY_REVENUE STORE" Full Scan (rows=12.00)
+                                            -> Record Buffer (record length: 669) (rows=1.00)
+                                                -> Nested Loop Join (inner) (rows=1.00)
+                                                    -> Hash Unique (record length: 552) (rows=1.00)
+                                                        -> Nested Loop Join (inner) (rows=1.00)
+                                                            -> Filter (rows=232642.60)
+                                                                -> Union (rows=658012.65)
+                                                                    -> Filter (rows=413271.80)
+                                                                        -> Table "CATALOG_SALES" as "SEGMENTS MY_REVENUE MY_CUSTOMERS CS_OR_WS_SALES CATALOG_SALES" Full Scan (rows=1438815.00)
+                                                                    -> Filter (rows=244740.85)
+                                                                        -> Table "WEB_SALES" as "SEGMENTS MY_REVENUE MY_CUSTOMERS CS_OR_WS_SALES WEB_SALES" Full Scan (rows=719384.00)
+                                                            -> Filter (rows=0.000312)
+                                                                -> Table "ITEM" as "SEGMENTS MY_REVENUE MY_CUSTOMERS ITEM" Access By ID (rows=1.00)
+                                                                    -> Bitmap
+                                                                        -> Index "ITEM_PK" Unique Scan
+                                                            -> Filter (rows=0.001460)
+                                                                -> Table "DATE_DIM" as "SEGMENTS MY_REVENUE MY_CUSTOMERS DATE_DIM" Access By ID (rows=1.00)
+                                                                    -> Bitmap
+                                                                        -> Index "DATE_DIM_PK" Unique Scan
+                                                            -> Filter (rows=0.21)
+                                                                -> Table "CUSTOMER" as "SEGMENTS MY_REVENUE MY_CUSTOMERS CUSTOMER" Access By ID (rows=1.00)
+                                                                    -> Bitmap
+                                                                        -> Index "CUSTOMER_PK" Unique Scan
+                                                    -> Filter (rows=0.10)
+                                                        -> Table "CUSTOMER_ADDRESS" as "SEGMENTS MY_REVENUE CUSTOMER_ADDRESS" Access By ID (rows=1.00)
+                                                            -> Bitmap
+                                                                -> Index "CUSTOMER_ADDRESS_PK" Unique Scan

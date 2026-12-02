@@ -1,0 +1,26 @@
+-- dsb_027_spj_02: Firebird time 0.35 s, statuses ['ok'], rows 
+-- legacy plan:
+PLAN JOIN (HASH (HASH (JOIN (ITEM NATURAL, STORE_SALES INDEX (STORE_SALES_PK)), STORE NATURAL), DATE_DIM NATURAL), CUSTOMER_DEMOGRAPHICS INDEX (CUSTOMER_DEMOGRAPHICS_PK))
+-- detailed plan (rows= are ESTIMATES; the text is cut at 8000 characters):
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Nested Loop Join (inner) (rows=10.70)
+            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=197.46)
+                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=39517.98)
+                    -> Nested Loop Join (inner) (rows=474215.76)
+                        -> Filter (rows=2985.00)
+                            -> Table "ITEM" Full Scan (rows=18000.00)
+                        -> Filter (rows=158.87)
+                            -> Table "STORE_SALES" Access By ID (rows=158.87)
+                                -> Bitmap
+                                    -> Index "STORE_SALES_PK" Range Scan (partial match: 1/2)
+                    -> Record Buffer (record length: 33) (rows=1.00)
+                        -> Filter (rows=1.00)
+                            -> Table "STORE" Full Scan (rows=12.00)
+                -> Record Buffer (record length: 33) (rows=365.00)
+                    -> Filter (rows=365.00)
+                        -> Table "DATE_DIM" Full Scan (rows=73049.00)
+            -> Filter (rows=0.054209)
+                -> Table "CUSTOMER_DEMOGRAPHICS" Access By ID (rows=1.00)
+                    -> Bitmap
+                        -> Index "CUSTOMER_DEMOGRAPHICS_PK" Unique Scan

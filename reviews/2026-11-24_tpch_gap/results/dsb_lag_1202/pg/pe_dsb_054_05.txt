@@ -1,0 +1,36 @@
+Limit [] est=2 act=0 x1 
+  Incremental Sort [] est=2 act=0 x1 
+    Aggregate [Sorted] est=1 act=0 x1 
+      Sort [] est=1 act=0 x1 
+        Subquery Scan [my_revenue] est=1 act=0 x1 
+          Aggregate [Subquery Sorted] est=1 act=0 x1 
+            Unique [InitPlan 1 InitPlan] est=31 act=0 x0 
+              Sort [] est=31 act=0 x0 
+                Seq Scan [date_dim date_dim_2] est=31 act=0 x0 Filter: ((d_year = 2000) AND (d_moy = 3))
+            Unique [InitPlan 2 InitPlan] est=31 act=0 x0 
+              Sort [] est=31 act=0 x0 
+                Seq Scan [date_dim date_dim_3] est=31 act=0 x0 Filter: ((d_year = 2000) AND (d_moy = 3))
+            Sort [] est=1 act=0 x1 
+              Nested Loop [Inner] est=1 act=0 x1 
+                Hash Join [Inner] est=1 act=0 x1 Hash: (store_sales.ss_customer_sk = customer.c_customer_sk)
+                  Seq Scan [store_sales store_sales] est=902719 act=1 x1 removed=1 Filter: ((ss_wholesale_cost >= '5'::numeric) AND (ss_wholesale_cost <= '35'::numeric))
+                  Hash [] est=1 act=0 x1 
+                    Nested Loop [Inner] est=1 act=0 x1 Join Filter: (((customer_address.ca_county)::text = (store.s_county)::text) AND (customer_address.ca_st
+                      Nested Loop [Inner] est=1 act=1 x1 
+                        Unique [] est=1 act=1 x1 
+                          Sort [] est=1 act=1 x1 
+                            Nested Loop [Inner] est=1 act=1 x1 
+                              Nested Loop [Inner] est=1 act=15 x1 
+                                Nested Loop [Inner] est=37 act=539 x1 
+                                  Seq Scan [item item] est=1 act=27 x1 removed=17973 Filter: ((i_category = 'Jewelry'::bpchar) AND (i_class = 'semi-precious'::bpchar))
+                                  Append [] est=56 act=20 x27 
+                                    Bitmap Heap Scan [catalog_sales catalog_sales Member] est=35 act=12 x27 removed=28 Filter: ((cs_wholesale_cost >= '5'::numeric) AND (cs_wholesale_cost <= '35'::numeric))
+                                      Bitmap Index Scan [catalog_sales_pkey] est=121 act=41 x27 idx: (cs_item_sk = item.i_item_sk)
+                                    Bitmap Heap Scan [web_sales web_sales Member] est=21 act=8 x27 removed=15 Filter: ((ws_wholesale_cost >= '5'::numeric) AND (ws_wholesale_cost <= '35'::numeric))
+                                      Bitmap Index Scan [web_sales_pkey] est=62 act=22 x27 idx: (ws_item_sk = item.i_item_sk)
+                                Index Scan [date_dim date_dim_1 date_dim_pkey] est=1 act=0 x539 removed=1 idx: (d_date_sk = catalog_sales.cs_sold_date_sk) | Filter: ((d_moy = 3) AND (d_year = 2000))
+                              Index Scan [customer customer customer_pkey] est=1 act=0 x15 removed=1 idx: (c_customer_sk = catalog_sales.cs_bill_customer_sk) | Filter: ((c_birth_year >= 1980) AND (c_birth_year <= 1993))
+                        Index Scan [customer_address customer_address customer_address_pkey] est=1 act=1 x1 idx: (ca_address_sk = customer.c_current_addr_sk)
+                      Seq Scan [store store] est=12 act=4 x1 removed=8 Filter: (s_state = ANY ('{DC,IA,KY,MN,OK,PA,SD,TN,WA,WI}'::bpchar[]))
+                Index Scan [date_dim date_dim date_dim_pkey] est=1 act=0 x0 idx: (d_date_sk = store_sales.ss_sold_date_sk) | Filter: ((d_month_seq >= (InitPlan 1).col1) AND (d_month_seq <= (InitPlan 2).col1))
+Execution Time: 22.2 ms, Planning 9.0 ms

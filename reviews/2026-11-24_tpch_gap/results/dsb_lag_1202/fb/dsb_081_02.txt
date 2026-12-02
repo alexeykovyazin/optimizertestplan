@@ -1,0 +1,41 @@
+-- dsb_081_02: Firebird time >120 (timeout) s, statuses ['timeout'], rows 
+-- legacy plan:
+PLAN HASH (HASH (CTR2 CATALOG_RETURNS NATURAL, CTR2 CUSTOMER_ADDRESS NATURAL), CTR2 DATE_DIM NATURAL)
+PLAN SORT (JOIN (HASH (HASH (CTR1 CATALOG_RETURNS NATURAL, CTR1 CUSTOMER_ADDRESS NATURAL), CTR1 DATE_DIM NATURAL), CUSTOMER INDEX (CUSTOMER_PK), CUSTOMER_ADDRESS INDEX (CUSTOMER_ADDRESS_PK)))
+-- detailed plan (rows= are ESTIMATES; the text is cut at 8000 characters):
+Sub-query
+    -> Singularity Check (rows=1.00)
+        -> Aggregate (rows=1.00)
+            -> Filter (rows=105.44)
+                -> Hash Aggregate (keys: 2, key length: 16, group length: 80) (rows=1054.37)
+                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1054.37)
+                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=211016.00)
+                            -> Table "CATALOG_RETURNS" as "CTR2 CATALOG_RETURNS" Full Scan (rows=215301.00)
+                            -> Record Buffer (record length: 33) (rows=50000.00)
+                                -> Table "CUSTOMER_ADDRESS" as "CTR2 CUSTOMER_ADDRESS" Full Scan (rows=50000.00)
+                        -> Record Buffer (record length: 33) (rows=365.00)
+                            -> Filter (rows=365.00)
+                                -> Table "DATE_DIM" as "CTR2 DATE_DIM" Full Scan (rows=73049.00)
+Select Expression
+    -> First N Records (rows=2.64)
+        -> Refetch
+            -> Top N Sort (top: 100, record length: 1420, key length: 1344) (rows=2.64)
+                -> Nested Loop Join (inner) (rows=2.64)
+                    -> Filter (rows=527.19)
+                        -> Hash Aggregate (keys: 2, key length: 16, group length: 80) (rows=1054.37)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1054.37)
+                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=211016.00)
+                                    -> Table "CATALOG_RETURNS" as "CTR1 CATALOG_RETURNS" Full Scan (rows=215301.00)
+                                    -> Record Buffer (record length: 33) (rows=50000.00)
+                                        -> Table "CUSTOMER_ADDRESS" as "CTR1 CUSTOMER_ADDRESS" Full Scan (rows=50000.00)
+                                -> Record Buffer (record length: 33) (rows=365.00)
+                                    -> Filter (rows=365.00)
+                                        -> Table "DATE_DIM" as "CTR1 DATE_DIM" Full Scan (rows=73049.00)
+                    -> Filter (rows=1.00)
+                        -> Table "CUSTOMER" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "CUSTOMER_PK" Unique Scan
+                    -> Filter (rows=0.005000)
+                        -> Table "CUSTOMER_ADDRESS" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "CUSTOMER_ADDRESS_PK" Unique Scan

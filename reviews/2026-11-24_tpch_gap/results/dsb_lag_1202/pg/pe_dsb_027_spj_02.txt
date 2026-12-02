@@ -1,0 +1,13 @@
+Aggregate [Plain] est=1 act=1 x1 
+  Nested Loop [Inner] est=2 act=0 x1 
+    Nested Loop [Inner] est=181 act=0 x1 
+      Hash Join [Inner] est=1093 act=0 x1 Hash: (store_sales.ss_store_sk = store.s_store_sk)
+        Hash Join [Inner] est=13745 act=0 x0 Hash: (store_sales.ss_sold_date_sk = date_dim.d_date_sk)
+          Seq Scan [store_sales store_sales] est=2880404 act=0 x0 
+          Hash [] est=365 act=0 x0 
+            Seq Scan [date_dim date_dim] est=365 act=0 x0 Filter: (d_year = 1999)
+        Hash [] est=1 act=0 x1 
+          Seq Scan [store store] est=1 act=0 x1 removed=12 Filter: (s_state = 'KS'::bpchar)
+      Index Scan [item item item_pkey] est=1 act=0 x0 idx: (i_item_sk = store_sales.ss_item_sk) | Filter: (i_category = 'Shoes'::bpchar)
+    Index Scan [customer_demographics customer_demographics customer_demographics_pkey] est=1 act=0 x0 idx: (cd_demo_sk = store_sales.ss_cdemo_sk) | Filter: ((cd_gender = 'F'::bpchar) AND (cd_marital_status = 'S'::bpchar) AND (cd_education_status 
+Execution Time: 0.1 ms, Planning 4.9 ms

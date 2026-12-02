@@ -1,0 +1,34 @@
+Limit [] est=1 act=51 x1 
+  Aggregate [CTE all_sales InitPlan Sorted] est=3 act=2913 x1 
+    Unique [] est=3 act=7858 x1 
+      Sort [] est=3 act=8068 x1 
+        Append [] est=3 act=8068 x1 
+          Nested Loop [Inner Member] est=1 act=1630 x1 
+            Nested Loop [Inner] est=1 act=1639 x1 Join Filter: (catalog_sales.cs_item_sk = item.i_item_sk)
+              Hash Join [Inner] est=6369 act=9611 x1 Hash: (catalog_returns.cr_item_sk = item.i_item_sk)
+                Seq Scan [catalog_returns catalog_returns] est=31176 act=31270 x1 removed=184031 Filter: (cr_reason_sk = ANY ('{3,6,18,30,40}'::integer[]))
+                Hash [] est=3677 act=3677 x1 
+                  Seq Scan [item item] est=3677 act=3677 x1 removed=14323 Filter: (i_category = 'Electronics'::bpchar)
+              Index Scan [catalog_sales catalog_sales catalog_sales_pkey] est=1 act=0 x9611 removed=1 idx: ((cs_item_sk = catalog_returns.cr_item_sk) AND (cs_order_number = catalog_returns.cr_order | Filter: (((cs_sales_price / cs_list_price) >= 0.80) AND ((cs_sales_price / cs_list_price) <= 1.00)
+            Index Scan [date_dim date_dim date_dim_pkey] est=1 act=1 x1639 idx: (d_date_sk = catalog_sales.cs_sold_date_sk)
+          Nested Loop [Inner Member] est=1 act=5448 x1 
+            Nested Loop [Inner] est=1 act=5519 x1 Join Filter: (store_sales.ss_item_sk = item_1.i_item_sk)
+              Hash Join [Inner] est=21267 act=23607 x1 Hash: (store_returns.sr_item_sk = item_1.i_item_sk)
+                Seq Scan [store_returns store_returns] est=104106 act=103462 x1 removed=616577 Filter: (sr_reason_sk = ANY ('{3,6,18,30,40}'::integer[]))
+                Hash [] est=3677 act=3677 x1 
+                  Seq Scan [item item_1] est=3677 act=3677 x1 removed=14323 Filter: (i_category = 'Electronics'::bpchar)
+              Index Scan [store_sales store_sales store_sales_pkey] est=1 act=0 x23607 removed=1 idx: ((ss_item_sk = store_returns.sr_item_sk) AND (ss_ticket_number = store_returns.sr_ticket_n | Filter: (((ss_sales_price / ss_list_price) >= 0.80) AND ((ss_sales_price / ss_list_price) <= 1.00)
+            Index Scan [date_dim date_dim_1 date_dim_pkey] est=1 act=1 x5519 idx: (d_date_sk = store_sales.ss_sold_date_sk)
+          Nested Loop [Inner Member] est=1 act=990 x1 
+            Nested Loop [Inner] est=1 act=990 x1 Join Filter: (web_sales.ws_item_sk = item_2.i_item_sk)
+              Hash Join [Inner] est=4108 act=4314 x1 Hash: (web_returns.wr_item_sk = item_2.i_item_sk)
+                Seq Scan [web_returns web_returns] est=20108 act=20337 x1 removed=123705 Filter: (wr_reason_sk = ANY ('{3,6,18,30,40}'::integer[]))
+                Hash [] est=3677 act=3677 x1 
+                  Seq Scan [item item_2] est=3677 act=3677 x1 removed=14323 Filter: (i_category = 'Electronics'::bpchar)
+              Index Scan [web_sales web_sales web_sales_pkey] est=1 act=0 x4314 removed=1 idx: ((ws_item_sk = web_returns.wr_item_sk) AND (ws_order_number = web_returns.wr_order_number) | Filter: (((ws_sales_price / ws_list_price) >= 0.80) AND ((ws_sales_price / ws_list_price) <= 1.00)
+            Index Scan [date_dim date_dim_2 date_dim_pkey] est=1 act=1 x990 idx: (d_date_sk = web_sales.ws_sold_date_sk)
+  Sort [] est=1 act=51 x1 
+    Nested Loop [Inner] est=1 act=51 x1 Join Filter: ((curr_yr.i_brand_id = prev_yr.i_brand_id) AND (curr_yr.i_class_id = prev_yr.i_class_id) A
+      CTE Scan [curr_yr all_sales] est=1 act=592 x1 removed=2321 Filter: (d_year = 2000)
+      CTE Scan [prev_yr all_sales] est=1 act=491 x592 removed=2422 Filter: ((sales_cnt > 0) AND (d_year = 1999))
+Execution Time: 486.3 ms, Planning 8.2 ms

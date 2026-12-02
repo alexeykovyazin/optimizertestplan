@@ -1,0 +1,86 @@
+
+Select Expression
+    -> First N Records (rows=1.00)
+        -> Top N Sort (top: 100, record length: 52, key length: 12) (rows=1.00)
+            -> Aggregate (rows=1.00)
+                -> Hash Join (semi) (keys: 1, total key length: 4) (rows=2.92)
+                    -> Hash Join (anti) (keys: 1, total key length: 4) (rows=5.84)
+                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=6.84)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=8193.57)
+                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=58226.07)
+                                    -> Filter (rows=58241.12)
+                                        -> Table "WEB_SALES" as "WS1" Full Scan (rows=719384.00)
+                                    -> Record Buffer (record length: 33) (rows=30.00)
+                                        -> Filter (rows=30.00)
+                                            -> Table "WEB_SITE" Full Scan (rows=30.00)
+                                -> Record Buffer (record length: 33) (rows=7036.00)
+                                    -> Filter (rows=7036.00)
+                                        -> Table "CUSTOMER_ADDRESS" Full Scan (rows=50000.00)
+                            -> Record Buffer (record length: 33) (rows=61.00)
+                                -> Filter (rows=61.00)
+                                    -> Table "DATE_DIM" Full Scan (rows=73049.00)
+                        -> Record Buffer (record length: 33) (rows=8860.00)
+                            -> Filter (rows=8860.00)
+                                -> Table "WEB_RETURNS" as "WR1" Full Scan (rows=144042.00)
+                    -> Record Buffer (record length: 33) (rows=30159.50)
+                        -> Filter (rows=30159.50)
+                            -> Aggregate (rows=60319.00)
+                                -> Sort (record length: 36, key length: 8) (rows=719384.00)
+                                    -> Table "WEB_SALES" as "WS2" Full Scan (rows=719384.00)
+
+order count                     223
+total shipping cost             595932.17
+total net profit                151893.27
+
+
+Current memory = 2201576752
+Delta memory = 2137536
+Max memory = 2241752192
+Elapsed time = 1.035 sec
+Buffers = 131072
+Reads = 11270
+Writes = 0
+Fetches = 1786500
+
+Select Expression
+    -> First N Records (rows=1.00)
+        -> Top N Sort (top: 100, record length: 52, key length: 12) (rows=1.00)
+            -> Aggregate (rows=1.00)
+                -> Hash Join (semi) (keys: 1, total key length: 4) (rows=2.92)
+                    -> Hash Join (anti) (keys: 1, total key length: 4) (rows=5.84)
+                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=6.84)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=8193.57)
+                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=58226.07)
+                                    -> Filter (rows=58241.12)
+                                        -> Table "WEB_SALES" as "WS1" Full Scan (rows=719384.00)
+                                    -> Record Buffer (record length: 33) (rows=30.00)
+                                        -> Filter (rows=30.00)
+                                            -> Table "WEB_SITE" Full Scan (rows=30.00)
+                                -> Record Buffer (record length: 33) (rows=7036.00)
+                                    -> Filter (rows=7036.00)
+                                        -> Table "CUSTOMER_ADDRESS" Full Scan (rows=50000.00)
+                            -> Record Buffer (record length: 33) (rows=61.00)
+                                -> Filter (rows=61.00)
+                                    -> Table "DATE_DIM" Full Scan (rows=73049.00)
+                        -> Record Buffer (record length: 33) (rows=8860.00)
+                            -> Filter (rows=8860.00)
+                                -> Table "WEB_RETURNS" as "WR1" Full Scan (rows=144042.00)
+                    -> Record Buffer (record length: 33) (rows=30159.50)
+                        -> Filter (rows=30159.50)
+                            -> Aggregate (rows=60319.00)
+                                -> Sort (record length: 36, key length: 8) (rows=719384.00)
+                                    -> Table "WEB_SALES" as "WS2" Full Scan (rows=719384.00)
+
+order count                     223
+total shipping cost             595932.17
+total net profit                151893.27
+
+
+Current memory = 2201578000
+Delta memory = 1248
+Max memory = 2241754160
+Elapsed time = 0.680 sec
+Buffers = 131072
+Reads = 0
+Writes = 0
+Fetches = 1784243

@@ -1,0 +1,47 @@
+Sort [] est=1 act=0 x1 
+  Aggregate [CTE cross_sales InitPlan Sorted] est=1 act=0 x1 
+    Incremental Sort [] est=2 act=0 x1 
+      Nested Loop [Inner] est=1 act=0 x1 
+        Nested Loop [Inner] est=1 act=0 x1 
+          Nested Loop [Inner] est=1 act=0 x1 
+            Nested Loop [Inner] est=1 act=0 x1 
+              Nested Loop [Inner] est=1 act=0 x1 
+                Nested Loop [Inner] est=1 act=0 x1 Join Filter: (cd1.cd_marital_status <> cd2.cd_marital_status)
+                  Nested Loop [Inner] est=1 act=10 x1 
+                    Nested Loop [Inner] est=1 act=10 x1 
+                      Nested Loop [Inner] est=1 act=10 x1 
+                        Nested Loop [Inner] est=1 act=65 x1 
+                          Nested Loop [Inner] est=1 act=68 x1 
+                            Nested Loop [Inner] est=1 act=70 x1 
+                              Nested Loop [Inner] est=1 act=71 x1 
+                                Nested Loop [Inner] est=1 act=71 x1 
+                                  Nested Loop [Inner] est=1 act=431 x1 Join Filter: (store_sales.ss_item_sk = item.i_item_sk)
+                                    Nested Loop [Inner] est=1600 act=2665 x1 Join Filter: (store_returns.sr_item_sk = item.i_item_sk)
+                                      Merge Join [Inner] est=40 act=119 x1 Merge: (item.i_item_sk = catalog_sales.cs_item_sk)
+                                        Index Scan [item item item_pkey] est=216 act=209 x1 removed=17791 Filter: ((i_current_price >= '23'::numeric) AND (i_current_price <= '33'::numeric))
+                                        Aggregate [Sorted] est=3352 act=10358 x1 removed=1674 Filter: (sum(catalog_sales.cs_ext_list_price) > ('2'::numeric * sum(((catalog_returns.cr_refunded_
+                                          Sort [] est=10057 act=45555 x1 
+                                            Hash Join [Inner] est=10057 act=45707 x1 Hash: ((catalog_sales.cs_item_sk = catalog_returns.cr_item_sk) AND (catalog_sales.cs_order_numbe
+                                              Seq Scan [catalog_sales catalog_sales] est=304933 act=306272 x1 removed=1132543 Filter: ((cs_wholesale_cost >= '80'::numeric) AND (cs_wholesale_cost <= '100'::numeric))
+                                              Hash [] est=215301 act=215301 x1 
+                                                Seq Scan [catalog_returns catalog_returns] est=215301 act=215301 x1 
+                                      Index Only Scan [store_returns store_returns store_returns_pkey] est=63 act=22 x119 idx: (sr_item_sk = catalog_sales.cs_item_sk)
+                                    Index Scan [store_sales store_sales store_sales_pkey] est=1 act=0 x2665 removed=1 idx: ((ss_item_sk = store_returns.sr_item_sk) AND (ss_ticket_number = store_returns.sr_ticket_n | Filter: ((ss_wholesale_cost >= '80'::numeric) AND (ss_wholesale_cost <= '100'::numeric))
+                                  Index Scan [customer_demographics cd1 customer_demographics_pkey] est=1 act=0 x431 removed=1 idx: (cd_demo_sk = store_sales.ss_cdemo_sk) | Filter: ((cd_marital_status = ANY ('{M,M,W}'::bpchar[])) AND (cd_education_status = ANY ('{"4 yr D
+                                Index Scan [household_demographics hd1 household_demographics_pkey] est=1 act=1 x71 idx: (hd_demo_sk = store_sales.ss_hdemo_sk)
+                              Index Scan [customer customer customer_pkey] est=1 act=1 x71 idx: (c_customer_sk = store_sales.ss_customer_sk)
+                            Index Scan [date_dim d2 date_dim_pkey] est=1 act=1 x70 idx: (d_date_sk = customer.c_first_sales_date_sk)
+                          Index Scan [household_demographics hd2 household_demographics_pkey] est=1 act=1 x68 idx: (hd_demo_sk = customer.c_current_hdemo_sk)
+                        Index Scan [promotion promotion promotion_pkey] est=1 act=0 x65 removed=1 idx: (p_promo_sk = store_sales.ss_promo_sk) | Filter: ((p_channel_email = 'Y'::bpchar) AND (p_channel_radio = 'Y'::bpchar) AND (p_channel_tv = '
+                      Index Scan [customer_address ad1 customer_address_pkey] est=1 act=1 x10 idx: (ca_address_sk = store_sales.ss_addr_sk)
+                    Index Scan [store store store_pkey] est=1 act=1 x10 idx: (s_store_sk = store_sales.ss_store_sk)
+                  Index Scan [customer_demographics cd2 customer_demographics_pkey] est=1 act=0 x10 removed=1 idx: (cd_demo_sk = customer.c_current_cdemo_sk) | Filter: ((cd_marital_status = ANY ('{M,M,W}'::bpchar[])) AND (cd_education_status = ANY ('{"4 yr D
+                Index Only Scan [income_band ib2 income_band_pkey] est=1 act=0 x0 idx: (ib_income_band_sk = hd2.hd_income_band_sk)
+              Index Only Scan [income_band ib1 income_band_pkey] est=1 act=0 x0 idx: (ib_income_band_sk = hd1.hd_income_band_sk)
+            Index Scan [date_dim d3 date_dim_pkey] est=1 act=0 x0 idx: (d_date_sk = customer.c_first_shipto_date_sk)
+          Index Scan [date_dim d1 date_dim_pkey] est=1 act=0 x0 idx: (d_date_sk = store_sales.ss_sold_date_sk)
+        Index Scan [customer_address ad2 customer_address_pkey] est=1 act=0 x0 idx: (ca_address_sk = customer.c_current_addr_sk) | Filter: (ca_state = ANY ('{AL,IN,WV}'::bpchar[]))
+  Nested Loop [Inner] est=1 act=0 x1 Join Filter: ((cs2.cnt <= cs1.cnt) AND (cs1.item_sk = cs2.item_sk) AND ((cs1.store_name)::text = (cs2.s
+    CTE Scan [cs1 cross_sales] est=1 act=0 x1 Filter: (syear = 1998)
+    CTE Scan [cs2 cross_sales] est=1 act=0 x0 Filter: (syear = 1999)
+Execution Time: 589.4 ms, Planning 72.7 ms

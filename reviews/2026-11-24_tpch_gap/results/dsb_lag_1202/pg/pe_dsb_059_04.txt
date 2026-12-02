@@ -1,0 +1,24 @@
+Limit [] est=1 act=0 x1 
+  Aggregate [CTE wss InitPlan Sorted] est=13754 act=1 x1 
+    Sort [] est=13754 act=306 x1 
+      Nested Loop [Inner] est=13754 act=407920 x1 
+        Seq Scan [store_sales store_sales] est=14402 act=412892 x1 removed=2467512 Filter: (((ss_sales_price / ss_list_price) >= 0.51) AND ((ss_sales_price / ss_list_price) <= 0.71)
+        Memoize [] est=1 act=1 x412892 
+          Index Scan [date_dim date_dim date_dim_pkey] est=1 act=1 x2087 idx: (d_date_sk = store_sales.ss_sold_date_sk)
+  Sort [] est=1 act=0 x1 
+    Nested Loop [Inner] est=1 act=0 x1 Join Filter: (wss_1.d_week_seq = d_1.d_week_seq)
+      Hash Join [Inner] est=1 act=0 x1 Hash: ((d.d_week_seq = (wss_1.d_week_seq - 52)) AND (store.s_store_id = store_1.s_store_id))
+        Hash Join [Inner] est=18 act=0 x0 Hash: (d.d_week_seq = wss.d_week_seq)
+          Seq Scan [date_dim d] est=349 act=0 x0 Filter: ((d_month_seq >= 1210) AND (d_month_seq <= 1221))
+          Hash [] est=550 act=0 x0 
+            Hash Join [Inner] est=550 act=0 x0 Hash: (wss.ss_store_sk = store.s_store_sk)
+              CTE Scan [wss wss] est=13754 act=0 x0 
+              Hash [] est=8 act=0 x0 
+                Seq Scan [store store] est=8 act=0 x0 Filter: (s_state = ANY ('{CO,KY,MI,MN,MO,OK,WI,WV}'::bpchar[]))
+        Hash [] est=550 act=0 x1 
+          Hash Join [Inner] est=550 act=0 x1 Hash: (wss_1.ss_store_sk = store_1.s_store_sk)
+            CTE Scan [wss_1 wss] est=13754 act=1 x1 
+            Hash [] est=8 act=0 x1 
+              Seq Scan [store store_1] est=8 act=0 x1 removed=12 Filter: (s_state = ANY ('{CO,KY,MI,MN,MO,OK,WI,WV}'::bpchar[]))
+      Seq Scan [date_dim d_1] est=358 act=0 x0 Filter: ((d_month_seq >= 1222) AND (d_month_seq <= 1233))
+Execution Time: 1069.8 ms, Planning 4.3 ms

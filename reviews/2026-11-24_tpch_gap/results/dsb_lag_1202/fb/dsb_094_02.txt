@@ -1,0 +1,32 @@
+-- dsb_094_02: Firebird time 18.40 s, statuses ['ok'], rows 
+-- legacy plan:
+PLAN (WS2 NATURAL)
+PLAN SORT (HASH (JOIN (HASH (HASH (WS1 NATURAL, WEB_SITE NATURAL), CUSTOMER_ADDRESS NATURAL), DATE_DIM INDEX (DATE_DIM_PK)), WR1 NATURAL))
+-- detailed plan (rows= are ESTIMATES; the text is cut at 8000 characters):
+Sub-query
+    -> Filter (rows=22.04)
+        -> Table "WEB_SALES" as "WS2" Full Scan (rows=719384.00)
+Select Expression
+    -> First N Records (rows=1.00)
+        -> Top N Sort (top: 100, record length: 52, key length: 12) (rows=1.00)
+            -> Aggregate (rows=1.00)
+                -> Hash Join (anti) (keys: 1, total key length: 4) (rows=2.92)
+                    -> Filter (rows=3.42)
+                        -> Nested Loop Join (inner) (rows=6.84)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=8194.59)
+                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=58233.31)
+                                    -> Filter (rows=58248.37)
+                                        -> Table "WEB_SALES" as "WS1" Full Scan (rows=719384.00)
+                                    -> Record Buffer (record length: 33) (rows=30.00)
+                                        -> Filter (rows=30.00)
+                                            -> Table "WEB_SITE" Full Scan (rows=30.00)
+                                -> Record Buffer (record length: 33) (rows=7036.00)
+                                    -> Filter (rows=7036.00)
+                                        -> Table "CUSTOMER_ADDRESS" Full Scan (rows=50000.00)
+                            -> Filter (rows=0.000835)
+                                -> Table "DATE_DIM" Access By ID (rows=1.00)
+                                    -> Bitmap
+                                        -> Index "DATE_DIM_PK" Unique Scan
+                    -> Record Buffer (record length: 33) (rows=8860.00)
+                        -> Filter (rows=8860.00)
+                            -> Table "WEB_RETURNS" as "WR1" Full Scan (rows=144042.00)

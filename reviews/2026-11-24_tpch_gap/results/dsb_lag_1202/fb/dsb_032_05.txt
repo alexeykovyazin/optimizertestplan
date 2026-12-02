@@ -1,0 +1,32 @@
+-- dsb_032_05: Firebird time >120 (timeout) s, statuses ['timeout'], rows 
+-- legacy plan:
+PLAN JOIN (CATALOG_SALES INDEX (CATALOG_SALES_PK), DATE_DIM INDEX (DATE_DIM_PK))
+PLAN SORT (HASH (JOIN (ITEM NATURAL, CATALOG_SALES INDEX (CATALOG_SALES_PK)), DATE_DIM NATURAL))
+-- detailed plan (rows= are ESTIMATES; the text is cut at 8000 characters):
+Sub-query
+    -> Singularity Check (rows=1.00)
+        -> Aggregate (rows=1.00)
+            -> Nested Loop Join (inner) (rows=1.00)
+                -> Filter (rows=0.45)
+                    -> Table "CATALOG_SALES" Access By ID (rows=79.36)
+                        -> Bitmap
+                            -> Index "CATALOG_SALES_PK" Range Scan (partial match: 1/2)
+                -> Filter (rows=0.001246)
+                    -> Table "DATE_DIM" Access By ID (rows=1.00)
+                        -> Bitmap
+                            -> Index "DATE_DIM_PK" Unique Scan
+Select Expression
+    -> First N Records (rows=1.00)
+        -> Top N Sort (top: 100, record length: 36, key length: 12) (rows=1.00)
+            -> Aggregate (rows=1.00)
+                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=294.67)
+                    -> Nested Loop Join (inner) (rows=236536.43)
+                        -> Filter (rows=5961.35)
+                            -> Table "ITEM" Full Scan (rows=18000.00)
+                        -> Filter (rows=39.68)
+                            -> Table "CATALOG_SALES" Access By ID (rows=79.36)
+                                -> Bitmap
+                                    -> Index "CATALOG_SALES_PK" Range Scan (partial match: 1/2)
+                    -> Record Buffer (record length: 33) (rows=91.00)
+                        -> Filter (rows=91.00)
+                            -> Table "DATE_DIM" Full Scan (rows=73049.00)

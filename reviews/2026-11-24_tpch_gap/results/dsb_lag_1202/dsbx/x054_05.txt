@@ -1,0 +1,140 @@
+
+Sub-query (invariant)
+    -> Singularity Check (rows=1.00)
+        -> Hash Unique (record length: 52) (rows=106.63)
+            -> Filter (rows=106.63)
+                -> Table "DATE_DIM" as "SEGMENTS MY_REVENUE DATE_DIM" Full Scan (rows=73049.00)
+Sub-query (invariant)
+    -> Singularity Check (rows=1.00)
+        -> Hash Unique (record length: 52) (rows=106.63)
+            -> Filter (rows=106.63)
+                -> Table "DATE_DIM" as "SEGMENTS MY_REVENUE DATE_DIM" Full Scan (rows=73049.00)
+Select Expression
+    -> First N Records (rows=0.31)
+        -> Top N Sort (top: 100, record length: 44, key length: 20) (rows=0.31)
+            -> Aggregate (rows=0.31)
+                -> Sort (record length: 44, key length: 8) (rows=306.12)
+                    -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=306.12)
+                        -> Filter (rows=306.12)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=306.12)
+                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=306118.76)
+                                    -> Filter (rows=906789.61)
+                                        -> Table "STORE_SALES" as "SEGMENTS MY_REVENUE STORE_SALES" Full Scan (rows=2880404.00)
+                                    -> Record Buffer (record length: 33) (rows=25826.72)
+                                        -> Filter (rows=25826.72)
+                                            -> Table "DATE_DIM" as "SEGMENTS MY_REVENUE DATE_DIM" Full Scan (rows=73049.00)
+                                -> Record Buffer (record length: 397) (rows=1.00)
+                                    -> Filter (rows=1.00)
+                                        -> Hash Join (inner) (keys: 2, total key length: 128) (rows=1.00)
+                                            -> Filter (rows=2.31)
+                                                -> Table "STORE" as "SEGMENTS MY_REVENUE STORE" Full Scan (rows=12.00)
+                                            -> Record Buffer (record length: 252) (rows=1.00)
+                                                -> Nested Loop Join (inner) (rows=1.00)
+                                                    -> Hash Unique (record length: 144) (rows=1.00)
+                                                        -> Nested Loop Join (inner) (rows=1.00)
+                                                            -> Filter (rows=72.16)
+                                                                -> Union (rows=204.11)
+                                                                    -> Nested Loop Join (inner) (rows=128.19)
+                                                                        -> Filter (rows=5.62)
+                                                                            -> Table "ITEM" as "SEGMENTS MY_REVENUE MY_CUSTOMERS CS_OR_WS_SALES ITEM" Full Scan (rows=18000.00)
+                                                                        -> Filter (rows=22.79)
+                                                                            -> Table "CATALOG_SALES" as "SEGMENTS MY_REVENUE MY_CUSTOMERS CS_OR_WS_SALES CATALOG_SALES" Access By ID (rows=79.36)
+                                                                                -> Bitmap
+                                                                                    -> Index "CATALOG_SALES_PK" Range Scan (partial match: 1/2)
+                                                                    -> Nested Loop Join (inner) (rows=75.92)
+                                                                        -> Filter (rows=5.62)
+                                                                            -> Table "ITEM" as "SEGMENTS MY_REVENUE MY_CUSTOMERS CS_OR_WS_SALES ITEM" Full Scan (rows=18000.00)
+                                                                        -> Filter (rows=13.50)
+                                                                            -> Table "WEB_SALES" as "SEGMENTS MY_REVENUE MY_CUSTOMERS CS_OR_WS_SALES WEB_SALES" Access By ID (rows=39.68)
+                                                                                -> Bitmap
+                                                                                    -> Index "WEB_SALES_PK" Range Scan (partial match: 1/2)
+                                                            -> Filter (rows=0.001460)
+                                                                -> Table "DATE_DIM" as "SEGMENTS MY_REVENUE MY_CUSTOMERS DATE_DIM" Access By ID (rows=1.00)
+                                                                    -> Bitmap
+                                                                        -> Index "DATE_DIM_PK" Unique Scan
+                                                            -> Filter (rows=0.21)
+                                                                -> Table "CUSTOMER" as "SEGMENTS MY_REVENUE MY_CUSTOMERS CUSTOMER" Access By ID (rows=1.00)
+                                                                    -> Bitmap
+                                                                        -> Index "CUSTOMER_PK" Unique Scan
+                                                    -> Filter (rows=0.10)
+                                                        -> Table "CUSTOMER_ADDRESS" as "SEGMENTS MY_REVENUE CUSTOMER_ADDRESS" Access By ID (rows=1.00)
+                                                            -> Bitmap
+                                                                -> Index "CUSTOMER_ADDRESS_PK" Unique Scan
+Current memory = 2202792640
+Delta memory = 3353424
+Max memory = 2203371760
+Elapsed time = 1.314 sec
+Buffers = 131072
+Reads = 27557
+Writes = 0
+Fetches = 3255380
+
+Sub-query (invariant)
+    -> Singularity Check (rows=1.00)
+        -> Hash Unique (record length: 52) (rows=106.63)
+            -> Filter (rows=106.63)
+                -> Table "DATE_DIM" as "SEGMENTS MY_REVENUE DATE_DIM" Full Scan (rows=73049.00)
+Sub-query (invariant)
+    -> Singularity Check (rows=1.00)
+        -> Hash Unique (record length: 52) (rows=106.63)
+            -> Filter (rows=106.63)
+                -> Table "DATE_DIM" as "SEGMENTS MY_REVENUE DATE_DIM" Full Scan (rows=73049.00)
+Select Expression
+    -> First N Records (rows=0.31)
+        -> Top N Sort (top: 100, record length: 44, key length: 20) (rows=0.31)
+            -> Aggregate (rows=0.31)
+                -> Sort (record length: 44, key length: 8) (rows=306.12)
+                    -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=306.12)
+                        -> Filter (rows=306.12)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=306.12)
+                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=306118.76)
+                                    -> Filter (rows=906789.61)
+                                        -> Table "STORE_SALES" as "SEGMENTS MY_REVENUE STORE_SALES" Full Scan (rows=2880404.00)
+                                    -> Record Buffer (record length: 33) (rows=25826.72)
+                                        -> Filter (rows=25826.72)
+                                            -> Table "DATE_DIM" as "SEGMENTS MY_REVENUE DATE_DIM" Full Scan (rows=73049.00)
+                                -> Record Buffer (record length: 397) (rows=1.00)
+                                    -> Filter (rows=1.00)
+                                        -> Hash Join (inner) (keys: 2, total key length: 128) (rows=1.00)
+                                            -> Filter (rows=2.31)
+                                                -> Table "STORE" as "SEGMENTS MY_REVENUE STORE" Full Scan (rows=12.00)
+                                            -> Record Buffer (record length: 252) (rows=1.00)
+                                                -> Nested Loop Join (inner) (rows=1.00)
+                                                    -> Hash Unique (record length: 144) (rows=1.00)
+                                                        -> Nested Loop Join (inner) (rows=1.00)
+                                                            -> Filter (rows=72.16)
+                                                                -> Union (rows=204.11)
+                                                                    -> Nested Loop Join (inner) (rows=128.19)
+                                                                        -> Filter (rows=5.62)
+                                                                            -> Table "ITEM" as "SEGMENTS MY_REVENUE MY_CUSTOMERS CS_OR_WS_SALES ITEM" Full Scan (rows=18000.00)
+                                                                        -> Filter (rows=22.79)
+                                                                            -> Table "CATALOG_SALES" as "SEGMENTS MY_REVENUE MY_CUSTOMERS CS_OR_WS_SALES CATALOG_SALES" Access By ID (rows=79.36)
+                                                                                -> Bitmap
+                                                                                    -> Index "CATALOG_SALES_PK" Range Scan (partial match: 1/2)
+                                                                    -> Nested Loop Join (inner) (rows=75.92)
+                                                                        -> Filter (rows=5.62)
+                                                                            -> Table "ITEM" as "SEGMENTS MY_REVENUE MY_CUSTOMERS CS_OR_WS_SALES ITEM" Full Scan (rows=18000.00)
+                                                                        -> Filter (rows=13.50)
+                                                                            -> Table "WEB_SALES" as "SEGMENTS MY_REVENUE MY_CUSTOMERS CS_OR_WS_SALES WEB_SALES" Access By ID (rows=39.68)
+                                                                                -> Bitmap
+                                                                                    -> Index "WEB_SALES_PK" Range Scan (partial match: 1/2)
+                                                            -> Filter (rows=0.001460)
+                                                                -> Table "DATE_DIM" as "SEGMENTS MY_REVENUE MY_CUSTOMERS DATE_DIM" Access By ID (rows=1.00)
+                                                                    -> Bitmap
+                                                                        -> Index "DATE_DIM_PK" Unique Scan
+                                                            -> Filter (rows=0.21)
+                                                                -> Table "CUSTOMER" as "SEGMENTS MY_REVENUE MY_CUSTOMERS CUSTOMER" Access By ID (rows=1.00)
+                                                                    -> Bitmap
+                                                                        -> Index "CUSTOMER_PK" Unique Scan
+                                                    -> Filter (rows=0.10)
+                                                        -> Table "CUSTOMER_ADDRESS" as "SEGMENTS MY_REVENUE CUSTOMER_ADDRESS" Access By ID (rows=1.00)
+                                                            -> Bitmap
+                                                                -> Index "CUSTOMER_ADDRESS_PK" Unique Scan
+Current memory = 2202795040
+Delta memory = 2400
+Max memory = 2203371760
+Elapsed time = 1.416 sec
+Buffers = 131072
+Reads = 0
+Writes = 0
+Fetches = 3252014

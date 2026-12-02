@@ -1,0 +1,29 @@
+-- dsb_084_01: Firebird time 0.41 s, statuses ['ok'], rows 
+-- legacy plan:
+PLAN SORT (HASH (STORE_RETURNS NATURAL, JOIN (HASH (HASH (HASH (CUSTOMER NATURAL, HOUSEHOLD_DEMOGRAPHICS NATURAL), INCOME_BAND NATURAL), CUSTOMER_ADDRESS NATURAL), CUSTOMER_DEMOGRAPHICS INDEX (CUSTOMER_DEMOGRAPHICS_PK))))
+-- detailed plan (rows= are ESTIMATES; the text is cut at 8000 characters):
+Select Expression
+    -> First N Records (rows=100.00)
+        -> Refetch
+            -> Top N Sort (top: 100, record length: 176, key length: 68) (rows=100.00)
+                -> Filter (rows=19198.02)
+                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=19198.02)
+                        -> Table "STORE_RETURNS" Full Scan (rows=720039.00)
+                        -> Record Buffer (record length: 637) (rows=26.66)
+                            -> Nested Loop Join (inner) (rows=26.66)
+                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=26.66)
+                                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=31118.04)
+                                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=96435.00)
+                                            -> Table "CUSTOMER" Full Scan (rows=100000.00)
+                                            -> Record Buffer (record length: 33) (rows=7200.00)
+                                                -> Table "HOUSEHOLD_DEMOGRAPHICS" Full Scan (rows=7200.00)
+                                        -> Record Buffer (record length: 33) (rows=6.45)
+                                            -> Filter (rows=6.45)
+                                                -> Table "INCOME_BAND" Full Scan (rows=20.00)
+                                    -> Record Buffer (record length: 273) (rows=42.84)
+                                        -> Filter (rows=42.84)
+                                            -> Table "CUSTOMER_ADDRESS" Full Scan (rows=50000.00)
+                                -> Filter (rows=1.00)
+                                    -> Table "CUSTOMER_DEMOGRAPHICS" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index "CUSTOMER_DEMOGRAPHICS_PK" Unique Scan

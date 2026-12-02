@@ -1,0 +1,26 @@
+-- dsb_050_01: Firebird time 0.37 s, statuses ['ok'], rows 
+-- legacy plan:
+PLAN SORT (JOIN (HASH (JOIN (HASH (STORE_RETURNS NATURAL, D2 NATURAL), STORE_SALES INDEX (STORE_SALES_PK)), STORE NATURAL), D1 INDEX (DATE_DIM_PK)))
+-- detailed plan (rows= are ESTIMATES; the text is cut at 8000 characters):
+Select Expression
+    -> First N Records (rows=1.00)
+        -> Top N Sort (top: 100, record length: 1134, key length: 1052) (rows=1.00)
+            -> Hash Aggregate (keys: 10, key length: 1020, group length: 344) (rows=1.00)
+                -> Nested Loop Join (inner) (rows=1.00)
+                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1.00)
+                        -> Nested Loop Join (inner) (rows=1.00)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=995.13)
+                                -> Table "STORE_RETURNS" Full Scan (rows=720039.00)
+                                -> Record Buffer (record length: 41) (rows=104.61)
+                                    -> Filter (rows=104.61)
+                                        -> Table "DATE_DIM" as "D2" Full Scan (rows=73049.00)
+                            -> Filter (rows=0.000057)
+                                -> Table "STORE_SALES" Access By ID (rows=1.00)
+                                    -> Bitmap
+                                        -> Index "STORE_SALES_PK" Unique Scan
+                        -> Record Buffer (record length: 1033) (rows=12.00)
+                            -> Table "STORE" Full Scan (rows=12.00)
+                    -> Filter (rows=0.35)
+                        -> Table "DATE_DIM" as "D1" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "DATE_DIM_PK" Unique Scan

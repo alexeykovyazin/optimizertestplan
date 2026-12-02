@@ -1,0 +1,37 @@
+-- dsb_085_04: Firebird time 0.40 s, statuses ['ok'], rows 
+-- legacy plan:
+PLAN SORT (JOIN (HASH (HASH (JOIN (HASH (HASH (WEB_RETURNS NATURAL, REASON NATURAL), CUSTOMER_ADDRESS NATURAL), WEB_SALES INDEX (WEB_SALES_PK)), WEB_PAGE NATURAL), DATE_DIM NATURAL), CD1 INDEX (CUSTOMER_DEMOGRAPHICS_PK), CD2 INDEX (CUSTOMER_DEMOGRAPHICS_PK)))
+-- detailed plan (rows= are ESTIMATES; the text is cut at 8000 characters):
+Select Expression
+    -> First N Records (rows=1.00)
+        -> Top N Sort (top: 100, record length: 550, key length: 124) (rows=1.00)
+            -> Hash Aggregate (keys: 1, key length: 403, group length: 400) (rows=1.00)
+                -> Nested Loop Join (inner) (rows=1.00)
+                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=48.52)
+                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=9710.62)
+                            -> Nested Loop Join (inner) (rows=9710.62)
+                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=28551.96)
+                                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=137577.00)
+                                        -> Table "WEB_RETURNS" Full Scan (rows=144042.00)
+                                        -> Record Buffer (record length: 425) (rows=35.00)
+                                            -> Table "REASON" Full Scan (rows=35.00)
+                                    -> Record Buffer (record length: 121) (rows=10376.72)
+                                        -> Filter (rows=10376.72)
+                                            -> Table "CUSTOMER_ADDRESS" Full Scan (rows=50000.00)
+                                -> Filter (rows=0.34)
+                                    -> Table "WEB_SALES" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index "WEB_SALES_PK" Unique Scan
+                            -> Record Buffer (record length: 25) (rows=60.00)
+                                -> Table "WEB_PAGE" Full Scan (rows=60.00)
+                        -> Record Buffer (record length: 33) (rows=365.00)
+                            -> Filter (rows=365.00)
+                                -> Table "DATE_DIM" Full Scan (rows=73049.00)
+                    -> Filter (rows=0.13)
+                        -> Table "CUSTOMER_DEMOGRAPHICS" as "CD1" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "CUSTOMER_DEMOGRAPHICS_PK" Unique Scan
+                    -> Filter (rows=0.063890)
+                        -> Table "CUSTOMER_DEMOGRAPHICS" as "CD2" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "CUSTOMER_DEMOGRAPHICS_PK" Unique Scan

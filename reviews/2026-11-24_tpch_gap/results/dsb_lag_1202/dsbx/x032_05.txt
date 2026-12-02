@@ -1,0 +1,76 @@
+
+Select Expression
+    -> First N Records (rows=1.00)
+        -> Top N Sort (top: 100, record length: 36, key length: 12) (rows=1.00)
+            -> Aggregate (rows=1.00)
+                -> Nested Loop Join (inner) (rows=1.00)
+                    -> Hash Aggregate (keys: 1, key length: 5, group length: 144) (rows=10.10)
+                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=10.10)
+                            -> Filter (rows=8150.58)
+                                -> Table "CATALOG_SALES" as "A CATALOG_SALES" Full Scan (rows=1438815.00)
+                            -> Record Buffer (record length: 33) (rows=91.00)
+                                -> Filter (rows=91.00)
+                                    -> Table "DATE_DIM" as "A DATE_DIM" Full Scan (rows=73049.00)
+                    -> Nested Loop Join (inner) (rows=13.24)
+                        -> Filter (rows=0.33)
+                            -> Table "ITEM" Access By ID (rows=1.00)
+                                -> Bitmap
+                                    -> Index "ITEM_PK" Unique Scan
+                        -> Filter (rows=39.97)
+                            -> Table "CATALOG_SALES" Access By ID (rows=79.93)
+                                -> Bitmap
+                                    -> Index "CATALOG_SALES_PK" Range Scan (partial match: 1/2)
+                    -> Filter (rows=0.001246)
+                        -> Table "DATE_DIM" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "DATE_DIM_PK" Unique Scan
+
+excess discount amount          2782578.47
+
+
+Current memory = 2201065344
+Delta memory = 1626128
+Max memory = 2201652736
+Elapsed time = 0.573 sec
+Buffers = 131072
+Reads = 17958
+Writes = 0
+Fetches = 1728467
+
+Select Expression
+    -> First N Records (rows=1.00)
+        -> Top N Sort (top: 100, record length: 36, key length: 12) (rows=1.00)
+            -> Aggregate (rows=1.00)
+                -> Nested Loop Join (inner) (rows=1.00)
+                    -> Hash Aggregate (keys: 1, key length: 5, group length: 144) (rows=10.10)
+                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=10.10)
+                            -> Filter (rows=8150.58)
+                                -> Table "CATALOG_SALES" as "A CATALOG_SALES" Full Scan (rows=1438815.00)
+                            -> Record Buffer (record length: 33) (rows=91.00)
+                                -> Filter (rows=91.00)
+                                    -> Table "DATE_DIM" as "A DATE_DIM" Full Scan (rows=73049.00)
+                    -> Nested Loop Join (inner) (rows=13.24)
+                        -> Filter (rows=0.33)
+                            -> Table "ITEM" Access By ID (rows=1.00)
+                                -> Bitmap
+                                    -> Index "ITEM_PK" Unique Scan
+                        -> Filter (rows=39.97)
+                            -> Table "CATALOG_SALES" Access By ID (rows=79.93)
+                                -> Bitmap
+                                    -> Index "CATALOG_SALES_PK" Range Scan (partial match: 1/2)
+                    -> Filter (rows=0.001246)
+                        -> Table "DATE_DIM" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "DATE_DIM_PK" Unique Scan
+
+excess discount amount          2782578.47
+
+
+Current memory = 2201066384
+Delta memory = 1040
+Max memory = 2201652736
+Elapsed time = 0.361 sec
+Buffers = 131072
+Reads = 0
+Writes = 0
+Fetches = 1726766

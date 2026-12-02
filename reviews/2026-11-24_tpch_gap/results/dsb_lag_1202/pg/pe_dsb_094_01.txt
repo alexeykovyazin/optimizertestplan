@@ -1,0 +1,18 @@
+Limit [] est=1 act=1 x1 
+  Sort [] est=1 act=1 x1 
+    Aggregate [Plain] est=1 act=1 x1 
+      Sort [] est=1 act=13 x1 
+        Nested Loop [Anti] est=1 act=13 x1 
+          Nested Loop [Semi] est=1 act=17 x1 
+            Nested Loop [Inner] est=1 act=17 x1 
+              Nested Loop [Inner] est=8 act=120 x1 
+                Hash Join [Inner] est=9794 act=5078 x1 Hash: (ws1.ws_web_site_sk = web_site.web_site_sk)
+                  Seq Scan [web_sales ws1] est=29393 act=30214 x1 removed=689170 Filter: ((ws_list_price >= '226'::numeric) AND (ws_list_price <= '255'::numeric))
+                  Hash [] est=10 act=10 x1 
+                    Seq Scan [web_site web_site] est=10 act=10 x1 removed=20 Filter: (web_gmt_offset >= '-5'::numeric)
+                Memoize [] est=1 act=0 x5078 
+                  Index Scan [date_dim date_dim date_dim_pkey] est=1 act=0 x1905 removed=1 idx: (d_date_sk = ws1.ws_ship_date_sk) | Filter: ((d_date >= '2002-06-01'::date) AND (d_date <= '2002-07-31 00:00:00'::timestamp without ti
+              Index Scan [customer_address customer_address customer_address_pkey] est=1 act=0 x120 removed=1 idx: (ca_address_sk = ws1.ws_ship_addr_sk) | Filter: (ca_state = ANY ('{DC,MO,OH,OK,PA,SD}'::bpchar[]))
+            Index Scan [web_sales ws2 web_sales_pkey] est=10 act=1 x17 removed=1 idx: (ws_order_number = ws1.ws_order_number) | Filter: (ws1.ws_warehouse_sk <> ws_warehouse_sk)
+          Index Scan [web_returns wr1 web_returns_pkey] est=1 act=0 x17 removed=2 idx: (wr_order_number = ws1.ws_order_number) | Filter: (wr_reason_sk = ANY ('{3,6,18,30,40}'::integer[]))
+Execution Time: 217.2 ms, Planning 5.2 ms

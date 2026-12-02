@@ -1,0 +1,94 @@
+
+Select Expression
+    -> First N Records (rows=1.00)
+        -> Refetch
+            -> Top N Sort (top: 100, record length: 200, key length: 68) (rows=1.00)
+                -> Nested Loop Join (inner) (rows=1.00)
+                    -> Filter (rows=1.00)
+                        -> Filter (rows=1.00)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1.00)
+                                -> Filter (rows=146.70)
+                                    -> Hash Aggregate (keys: 3, key length: 15, group length: 96) (rows=414.93)
+                                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=414.93)
+                                            -> Filter (rows=86043.84)
+                                                -> Table "STORE_RETURNS" as "CTR1 STORE_RETURNS" Full Scan (rows=720039.00)
+                                            -> Record Buffer (record length: 33) (rows=365.00)
+                                                -> Filter (rows=365.00)
+                                                    -> Table "DATE_DIM" as "CTR1 DATE_DIM" Full Scan (rows=73049.00)
+                                -> Record Buffer (record length: 33) (rows=1.23)
+                                    -> Aggregate (rows=1.23)
+                                        -> Sort (record length: 52, key length: 8) (rows=1227.63)
+                                            -> Hash Aggregate (keys: 3, key length: 15, group length: 96) (rows=1227.63)
+                                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1227.63)
+                                                    -> Filter (rows=254572.23)
+                                                        -> Table "STORE_RETURNS" as "SA CUSTOMER_TOTAL_RETURN STORE_RETURNS" Full Scan (rows=720039.00)
+                                                    -> Record Buffer (record length: 33) (rows=365.00)
+                                                        -> Filter (rows=365.00)
+                                                            -> Table "DATE_DIM" as "SA CUSTOMER_TOTAL_RETURN DATE_DIM" Full Scan (rows=73049.00)
+                    -> Filter (rows=0.25)
+                        -> Table "STORE" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "STORE_PK" Unique Scan
+                    -> Filter (rows=0.032048)
+                        -> Table "CUSTOMER" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "CUSTOMER_PK" Unique Scan
+                    -> Filter (rows=0.15)
+                        -> Table "CUSTOMER_DEMOGRAPHICS" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "CUSTOMER_DEMOGRAPHICS_PK" Unique Scan
+Current memory = 2200940928
+Delta memory = 1501712
+Max memory = 2201434336
+Elapsed time = 0.621 sec
+Buffers = 131072
+Reads = 6623
+Writes = 0
+Fetches = 1640516
+
+Select Expression
+    -> First N Records (rows=1.00)
+        -> Refetch
+            -> Top N Sort (top: 100, record length: 200, key length: 68) (rows=1.00)
+                -> Nested Loop Join (inner) (rows=1.00)
+                    -> Filter (rows=1.00)
+                        -> Filter (rows=1.00)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1.00)
+                                -> Filter (rows=146.70)
+                                    -> Hash Aggregate (keys: 3, key length: 15, group length: 96) (rows=414.93)
+                                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=414.93)
+                                            -> Filter (rows=86043.84)
+                                                -> Table "STORE_RETURNS" as "CTR1 STORE_RETURNS" Full Scan (rows=720039.00)
+                                            -> Record Buffer (record length: 33) (rows=365.00)
+                                                -> Filter (rows=365.00)
+                                                    -> Table "DATE_DIM" as "CTR1 DATE_DIM" Full Scan (rows=73049.00)
+                                -> Record Buffer (record length: 33) (rows=1.23)
+                                    -> Aggregate (rows=1.23)
+                                        -> Sort (record length: 52, key length: 8) (rows=1227.63)
+                                            -> Hash Aggregate (keys: 3, key length: 15, group length: 96) (rows=1227.63)
+                                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1227.63)
+                                                    -> Filter (rows=254572.23)
+                                                        -> Table "STORE_RETURNS" as "SA CUSTOMER_TOTAL_RETURN STORE_RETURNS" Full Scan (rows=720039.00)
+                                                    -> Record Buffer (record length: 33) (rows=365.00)
+                                                        -> Filter (rows=365.00)
+                                                            -> Table "DATE_DIM" as "SA CUSTOMER_TOTAL_RETURN DATE_DIM" Full Scan (rows=73049.00)
+                    -> Filter (rows=0.25)
+                        -> Table "STORE" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "STORE_PK" Unique Scan
+                    -> Filter (rows=0.032048)
+                        -> Table "CUSTOMER" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "CUSTOMER_PK" Unique Scan
+                    -> Filter (rows=0.15)
+                        -> Table "CUSTOMER_DEMOGRAPHICS" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "CUSTOMER_DEMOGRAPHICS_PK" Unique Scan
+Current memory = 2200942176
+Delta memory = 1248
+Max memory = 2201440080
+Elapsed time = 0.427 sec
+Buffers = 131072
+Reads = 0
+Writes = 0
+Fetches = 1638440

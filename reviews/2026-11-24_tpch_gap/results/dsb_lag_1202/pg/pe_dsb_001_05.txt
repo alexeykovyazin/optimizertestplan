@@ -1,0 +1,18 @@
+Limit [] est=1 act=0 x1 
+  Aggregate [CTE customer_total_return InitPlan Sorted] est=17 act=1670 x1 
+    Sort [] est=17 act=1672 x1 
+      Hash Join [Inner] est=17 act=1672 x1 Hash: (store_returns.sr_returned_date_sk = date_dim.d_date_sk)
+        Seq Scan [store_returns store_returns] est=3599 act=10046 x1 removed=709993 Filter: (((sr_return_amt / (sr_return_quantity)::numeric) >= '195'::numeric) AND ((sr_return_amt /
+        Hash [] est=365 act=365 x1 
+          Seq Scan [date_dim date_dim] est=365 act=365 x1 removed=72684 Filter: (d_year = 1999)
+  Sort [] est=1 act=0 x1 
+    Nested Loop [Inner] est=1 act=0 x1 
+      Nested Loop [Inner] est=1 act=1 x1 
+        Nested Loop [Inner] est=1 act=24 x1 Join Filter: (store.s_store_sk = ctr1.ctr_store_sk)
+          CTE Scan [ctr1 customer_total_return] est=1 act=138 x1 removed=1532 Filter: ((ctr_reason_sk >= 4) AND (ctr_reason_sk <= 7) AND (ctr_total_return > (SubPlan 2)))
+            Aggregate [SubPlan 2 SubPlan Plain] est=1 act=1 x335 
+              CTE Scan [ctr2 customer_total_return] est=1 act=359 x335 removed=1311 Filter: (ctr1.ctr_store_sk = ctr_store_sk)
+          Seq Scan [store store] est=5 act=3 x138 removed=8 Filter: (s_state = ANY ('{IL,MN,TN}'::bpchar[]))
+        Index Scan [customer customer customer_pkey] est=1 act=0 x24 removed=1 idx: (c_customer_sk = ctr1.ctr_customer_sk) | Filter: ((c_birth_year >= 1987) AND (c_birth_year <= 1993) AND (c_birth_month = 4))
+      Index Scan [customer_demographics customer_demographics customer_demographics_pkey] est=1 act=0 x1 removed=1 idx: (cd_demo_sk = customer.c_current_cdemo_sk) | Filter: ((cd_marital_status = ANY ('{W,S}'::bpchar[])) AND (cd_education_status = ANY ('{Unknown,U
+Execution Time: 223.6 ms, Planning 5.2 ms
