@@ -1,0 +1,261 @@
+
+RDB$CONFIG_VALUE                                                                                                                                                                                                                                                
+=============================================================================================================================================================================================================================================================== 
+67108864                                                                                                                                                                                                                                                        
+
+
+Q                               MR00
+
+
+
+PLAN (D NATURAL)
+PLAN SORT (D NATURAL)
+PLAN (T NATURAL)
+
+Q                               M01         
+C                               126
+S                               120230
+
+
+
+Q                               MR01
+DSEQ                            160000
+D2IDX                           0
+
+
+
+PLAN (D NATURAL)
+PLAN SORT (D NATURAL)
+PLAN (T NATURAL)
+
+Q                               M02         
+C                               2000
+S                                                                     3138200
+X                               1700
+
+
+
+Q                               MR02
+DSEQ                            160000
+D2IDX                           0
+
+
+
+PLAN (D NATURAL)
+PLAN SORT (D NATURAL)
+PLAN (T NATURAL)
+
+Q                               M03         
+C                               1800
+S                               8500
+X                               N1779-N922
+
+
+
+Q                               MR03
+DSEQ                            160000
+D2IDX                           0
+
+
+
+PLAN (D NATURAL)
+PLAN SORT (D NATURAL)
+PLAN (T NATURAL)
+
+Q                               M04         
+C                               1700
+S                               1569100
+
+
+
+Q                               MR04
+DSEQ                            160000
+D2IDX                           0
+
+
+
+PLAN (D NATURAL)
+PLAN SORT (D NATURAL)
+PLAN (T NATURAL)
+
+Q                               M05         
+C                               485
+S                                                                      447662
+
+
+
+Q                               MR05
+DSEQ                            160000
+D2IDX                           0
+
+
+
+PLAN (D2 INDEX (RDB$PRIMARY2))
+PLAN (T3 NATURAL)
+
+Q                               M06         
+C                               70000
+S                                                                       70000
+
+
+
+Q                               MR06
+DSEQ                            0
+D2IDX                           51000
+
+
+
+PLAN (D4 NATURAL)
+PLAN SORT (D4 NATURAL)
+PLAN SORT (T4 NATURAL)
+
+Q                               M07         
+X                               1
+S                               11
+
+Q                               M07         
+X                               2
+S                               30
+
+Q                               M07         
+X                               3
+S                               30
+
+
+
+Q                               MR07
+DSEQ                            0
+D2IDX                           0
+
+
+
+RDB$CONFIG_VALUE                1048576
+
+
+
+Q                               LR00
+
+
+
+PLAN (D NATURAL)
+PLAN SORT (D NATURAL)
+PLAN (T NATURAL)
+
+Q                               L01         
+C                               126
+S                               120230
+
+
+
+Q                               LR01
+DSEQ                            1680000
+D2IDX                           0
+
+
+
+PLAN (D NATURAL)
+PLAN SORT (D NATURAL)
+PLAN (T NATURAL)
+
+Q                               L02         
+C                               2000
+S                                                                     3138200
+X                               1700
+
+
+
+Q                               LR02
+DSEQ                            1680000
+D2IDX                           0
+
+
+
+PLAN (D NATURAL)
+PLAN SORT (D NATURAL)
+PLAN (T NATURAL)
+
+Q                               L03         
+C                               1800
+S                               8500
+X                               N1779-N922
+
+
+
+Q                               LR03
+DSEQ                            1680000
+D2IDX                           0
+
+
+
+PLAN (D NATURAL)
+PLAN SORT (D NATURAL)
+PLAN (T NATURAL)
+
+Q                               L04         
+C                               1700
+S                               1569100
+
+
+
+Q                               LR04
+DSEQ                            1680000
+D2IDX                           0
+
+
+
+PLAN (D NATURAL)
+PLAN SORT (D NATURAL)
+PLAN (T NATURAL)
+
+Q                               L05         
+C                               485
+S                                                                      447662
+
+
+
+Q                               LR05
+DSEQ                            10800000
+D2IDX                           0
+
+
+
+PLAN (D2 INDEX (RDB$PRIMARY2))
+PLAN (T3 NATURAL)
+
+Q                               L06         
+C                               70000
+S                                                                       70000
+
+
+
+Q                               LR06
+DSEQ                            0
+D2IDX                           51000
+
+
+
+PLAN (D4 NATURAL)
+PLAN SORT (D4 NATURAL)
+PLAN SORT (T4 NATURAL)
+
+Q                               L07         
+X                               1
+S                               11
+
+Q                               L07         
+X                               2
+S                               30
+
+Q                               L07         
+X                               3
+S                               30
+
+
+
+Q                               LR07
+DSEQ                            0
+D2IDX                           0
+
+
+
+##### rc=0

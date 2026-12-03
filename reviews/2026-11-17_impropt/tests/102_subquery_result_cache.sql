@@ -18,8 +18,9 @@
 --   12: 4999 / 4999 - the keys do not repeat, the cache switches itself off;
 --   13: 800 / 600 000; 14: 800 800 / 13 504 000 (the outer sub-query holds a nested one and is not cached);
 --   15: 6000 / 296 000 (a CTE with two references: the main query, one execution, one grouped pass);
---   20: 2400 / 800 000 - the grouped pass fails with a division by zero in the group K = 25 no row asks for, the
---       groups read before it stay in the cache, the other keys run row by row;
+--   20: 8800 / 800 000 - the grouped pass fails with a division by zero in the group K = 25 no row asks for, its
+--       results are dropped (the note 4.87; 2400 before it, the groups read before the error stayed), the
+--       sub-query runs row by row with the cache: once for every value of the key;
 --   22: 800 / 119 600 - the keys do not repeat, the grouped pass serves all of them.
 -- 23: the detailed plan shows "Sub-query (cached, grouped on demand)" and "Sub-query (invariant) (grouped form)"
 -- with the cache and a plain "Sub-query" without it.
