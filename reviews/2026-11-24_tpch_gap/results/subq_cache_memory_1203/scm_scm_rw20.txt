@@ -1,0 +1,631 @@
+==== scm rw20 12:31:21,38 
+
+VER                             5.0.5
+TS                              2026-12-03 12:31:21.4690 Europe/Budapest
+
+
+
+PLAN HASH (SORT (HASH (SUPPLIER NATURAL, NATION NATURAL)), HASH (JOIN (T LINEITEM NATURAL, PARTSUPP INDEX (PARTSUPP_PK)), PART NATURAL))
+
+S_NAME                          Supplier#000000011                                                                                  
+S_ADDRESS                       JfwTs,LZrV, M,9C
+
+S_NAME                          Supplier#000000027                                                                                  
+S_ADDRESS                       lC4CjKwNHUr6L4xIpzOBK4NlHkFTg
+
+S_NAME                          Supplier#000000072                                                                                  
+S_ADDRESS                       mKpAJojtawk2alqV4 ZEbJ3PH3wfYqy AM8rGq1
+
+S_NAME                          Supplier#000000099                                                                                  
+S_ADDRESS                       4SxkTHG28nZrtT0,MnVF9H
+
+S_NAME                          Supplier#000000117                                                                                  
+S_ADDRESS                       ZnlLNC,8YN10T4mjI8eq5bJ
+
+S_NAME                          Supplier#000000137                                                                                  
+S_ADDRESS                       j81M1VQCvKcIVnpMnIUnBNVUOm0XYJuJY
+
+S_NAME                          Supplier#000000187                                                                                  
+S_ADDRESS                       oMtyTl6hTyLQhiBwrUaa42zKOjfNobEq
+
+S_NAME                          Supplier#000000191                                                                                  
+S_ADDRESS                       X dZg6Dtv17X7
+
+S_NAME                          Supplier#000000196                                                                                  
+S_ADDRESS                       TQX4fMwB5tXoz4Fi4CEhALhi6
+
+S_NAME                          Supplier#000000201                                                                                  
+S_ADDRESS                       e3lZO QY9QpCVdc0HXrqXB5uxXnOi r
+
+S_NAME                          Supplier#000000213                                                                                  
+S_ADDRESS                       1s7 4odatD2BWz1QjXR2 2SnFhc,Rvr2Icxh1m7f
+
+S_NAME                          Supplier#000000255                                                                                  
+S_ADDRESS                       qx16XyCEUh9OawVeQWOlGlhAU32iHFPNkO
+
+S_NAME                          Supplier#000000294                                                                                  
+S_ADDRESS                       20vnacv,dtZ0mr5kukNf
+
+S_NAME                          Supplier#000000302                                                                                  
+S_ADDRESS                       ow8Io1JHkPnIAGCQYCWC
+
+S_NAME                          Supplier#000000319                                                                                  
+S_ADDRESS                       tcES8Ay3zcHQER9K6gAKFWlDvcg nrbPl
+
+S_NAME                          Supplier#000000345                                                                                  
+S_ADDRESS                       ZYuibETx2zArwg
+
+S_NAME                          Supplier#000000385                                                                                  
+S_ADDRESS                       4RDwKCNc6 yBY
+
+S_NAME                          Supplier#000000395                                                                                  
+S_ADDRESS                       vYD9APwEz6R1BFWJ,GDJ7yCUZJm
+
+S_NAME                          Supplier#000000411                                                                                  
+S_ADDRESS                       G9H53XVrdbhRgvQwho1AS
+
+S_NAME                          Supplier#000000527                                                                                  
+S_ADDRESS                       udKczd6U1Bm79UVDkA8P2Xa1VY qv9mvsXo
+
+S_NAME                          Supplier#000000581                                                                                  
+S_ADDRESS                       X pNyEcNqxYwiP0gJ7FzkJ,haGkn
+
+S_NAME                          Supplier#000000584                                                                                  
+S_ADDRESS                       XvDYsHYpmY5AkX60fj0bZo4WW
+
+S_NAME                          Supplier#000000589                                                                                  
+S_ADDRESS                       3C4,WjUCjL59QhMSxyq1
+
+S_NAME                          Supplier#000000662                                                                                  
+S_ADDRESS                       geJEMlJvE3HdW96Rz3touARh
+
+S_NAME                          Supplier#000000663                                                                                  
+S_ADDRESS                       tPtpVTsSAQNw,4GgXR2Hxx5FyCxxgqmW,jE sRT
+
+S_NAME                          Supplier#000000724                                                                                  
+S_ADDRESS                       P92abZ6rWSfO2cm
+
+S_NAME                          Supplier#000000733                                                                                  
+S_ADDRESS                       mUdSdgmayvR
+
+S_NAME                          Supplier#000000798                                                                                  
+S_ADDRESS                       Q4atQnxS0XRmpP
+
+S_NAME                          Supplier#000000843                                                                                  
+S_ADDRESS                       iguHIr15YUL9RMmH7U3XsDfdyEg1441
+
+S_NAME                          Supplier#000000928                                                                                  
+S_ADDRESS                       VL,J8Fq0GI0BnVTaTU9Dcp9Z
+
+S_NAME                          Supplier#000000947                                                                                  
+S_ADDRESS                       6xS,tBAgcKGW,nXNhfm2Hv26uYicU3
+
+S_NAME                          Supplier#000000956                                                                                  
+S_ADDRESS                       dmmnYeCuIZB7b2pWTOQ9zrAdi6zxwIrj4aT446L
+
+S_NAME                          Supplier#000000962                                                                                  
+S_ADDRESS                       0udWpU30ecw3XMLiEVhaM7I,BhufyzF4i
+
+S_NAME                          Supplier#000000987                                                                                  
+S_ADDRESS                       DAWJ1lDhybbSO3mngqD28aX
+
+S_NAME                          Supplier#000000995                                                                                  
+S_ADDRESS                       CgVUX8DtNbtug2M,N
+
+S_NAME                          Supplier#000001006                                                                                  
+S_ADDRESS                       d0DSDuBcFCmu9jVJn,sVnyG
+
+S_NAME                          Supplier#000001045                                                                                  
+S_ADDRESS                        GYqHNiVWsfYm9U
+
+S_NAME                          Supplier#000001106                                                                                  
+S_ADDRESS                       s,fPdPCojkKGWBJZvp
+
+S_NAME                          Supplier#000001138                                                                                  
+S_ADDRESS                       cgnz432oKyPA0g7Y26bYorMwHFjbki pjALkt
+
+S_NAME                          Supplier#000001168                                                                                  
+S_ADDRESS                       SF8uvvbHRyOVTb8APmgFEL6
+
+S_NAME                          Supplier#000001179                                                                                  
+S_ADDRESS                       l9JHnPjgaxrY11cPiCE
+
+S_NAME                          Supplier#000001249                                                                                  
+S_ADDRESS                       aoY82cGgJZpmWsBQaPARId5
+
+S_NAME                          Supplier#000001378                                                                                  
+S_ADDRESS                       cyTlnVEoMOYxy1JjQ1jm2Wh6vr3ycFrSI21jiO
+
+S_NAME                          Supplier#000001557                                                                                  
+S_ADDRESS                       ZxA5pFdT2aBu6
+
+S_NAME                          Supplier#000001650                                                                                  
+S_ADDRESS                       0R0dQzwyoH6vgewbsib0u6wnkuj,JCdR
+
+S_NAME                          Supplier#000001686                                                                                  
+S_ADDRESS                       LotsVSpeE7V6C
+
+S_NAME                          Supplier#000001729                                                                                  
+S_ADDRESS                       t77dnGUN7PRN68GNkfLtegp8CemKvdDbLaaE3UNd
+
+S_NAME                          Supplier#000001732                                                                                  
+S_ADDRESS                       GbsJPNJVFf1BfA
+
+S_NAME                          Supplier#000001763                                                                                  
+S_ADDRESS                       jlElnSpkpQuxgYbev1Z35nETkj6DQCINaQOuJ8Af
+
+S_NAME                          Supplier#000001783                                                                                  
+S_ADDRESS                       ac5hhWNSEs9oqWSDfSbjsQBogoFpZI
+
+S_NAME                          Supplier#000001864                                                                                  
+S_ADDRESS                       ExiJvugY2QxsI r5goq5So mi NTI Zj
+
+S_NAME                          Supplier#000001928                                                                                  
+S_ADDRESS                       w5ksuneIutUKiRFmRt
+
+S_NAME                          Supplier#000001976                                                                                  
+S_ADDRESS                       lbnEmZyu58MhIomv5jqN1P4aoTwRQYqaM
+
+S_NAME                          Supplier#000002013                                                                                  
+S_ADDRESS                       DspSlENDW6CP6ln
+
+S_NAME                          Supplier#000002021                                                                                  
+S_ADDRESS                       t89NPGwaXrWJ6Hk7K
+
+S_NAME                          Supplier#000002098                                                                                  
+S_ADDRESS                       2MCSyt8XGXTLfXRzKGf7
+
+S_NAME                          Supplier#000002114                                                                                  
+S_ADDRESS                       oYrzEAWh3pExO
+
+S_NAME                          Supplier#000002175                                                                                  
+S_ADDRESS                       ieMsCCBs2PWKsAJfbHwHS SL
+
+S_NAME                          Supplier#000002195                                                                                  
+S_ADDRESS                       aDZzLrVyjTGTrQkFbZIsVRz HvhC4Qvd
+
+S_NAME                          Supplier#000002231                                                                                  
+S_ADDRESS                       WIQCMu3Jbl9wdGTa9MBrs
+
+S_NAME                          Supplier#000002247                                                                                  
+S_ADDRESS                       sBGZhF UGzdk6st1ryZYuv 1Nkv1mVi
+
+S_NAME                          Supplier#000002263                                                                                  
+S_ADDRESS                       eowPbcmPy9jRFwmavlktYOCm7FwTL58Z58DBN
+
+S_NAME                          Supplier#000002315                                                                                  
+S_ADDRESS                       A PIXxBK8AIEDcrDps7j0T9O7qhdBa,hiCSUyJM
+
+S_NAME                          Supplier#000002363                                                                                  
+S_ADDRESS                       Ei9HRUUYW2uFGY
+
+S_NAME                          Supplier#000002375                                                                                  
+S_ADDRESS                       pP4gyVgnxG22m 6pAIlNeHQQzujH
+
+S_NAME                          Supplier#000002390                                                                                  
+S_ADDRESS                       HGW9n1scoMDHgF8z7O6iTm,
+
+S_NAME                          Supplier#000002500                                                                                  
+S_ADDRESS                       3E6egPL3NCIN4Vawqt0pxUoH7ji Zp
+
+S_NAME                          Supplier#000002562                                                                                  
+S_ADDRESS                       8wONfGJQNBwFNWLjnPQAC5
+
+S_NAME                          Supplier#000002591                                                                                  
+S_ADDRESS                       RCENZsjugC0D,5n54w7C0aeQybazo6dl0UopQ
+
+S_NAME                          Supplier#000002650                                                                                  
+S_ADDRESS                       51iJSMOmYqTXNLB
+
+S_NAME                          Supplier#000002664                                                                                  
+S_ADDRESS                       Yubrd7VE sB
+
+S_NAME                          Supplier#000002687                                                                                  
+S_ADDRESS                       bfA0yTgLN6MHtwVjEknzyZA
+
+S_NAME                          Supplier#000002715                                                                                  
+S_ADDRESS                       Z5oAPo57q31ygVY2IibeIZGsSA6txe3UDxOXAq
+
+S_NAME                          Supplier#000002861                                                                                  
+S_ADDRESS                       0q6yjuni0wE5g
+
+S_NAME                          Supplier#000002903                                                                                  
+S_ADDRESS                       KDCfcaxRMpHV
+
+S_NAME                          Supplier#000002904                                                                                  
+S_ADDRESS                       3AVLyzSjCrHYuiLian1626bEfJgpw5J M
+
+S_NAME                          Supplier#000002967                                                                                  
+S_ADDRESS                       lIgtycEJeN4N1WUZG1hX8v1irzyj4qx7kCwrCZj
+
+S_NAME                          Supplier#000002994                                                                                  
+S_ADDRESS                       gMO5J1X9uSPlI3glDUSYsud,yzfOG5HTQ
+
+S_NAME                          Supplier#000003083                                                                                  
+S_ADDRESS                       1LKbnA,BDdWyZnzW
+
+S_NAME                          Supplier#000003257                                                                                  
+S_ADDRESS                       1eohH908K748ruDTuvA
+
+S_NAME                          Supplier#000003432                                                                                  
+S_ADDRESS                       z,Xuzy2hzllkHfwFld,TVRK7vUQVDGZxtP6uG
+
+S_NAME                          Supplier#000003460                                                                                  
+S_ADDRESS                       0iXLHfjoBD9oySRtdK
+
+S_NAME                          Supplier#000003523                                                                                  
+S_ADDRESS                       QliqObPv6XqEWceH4Q3Bj
+
+S_NAME                          Supplier#000003525                                                                                  
+S_ADDRESS                       o7P4WyAXhI1qxY3s1Qfha0bIjWzi W el
+
+S_NAME                          Supplier#000003530                                                                                  
+S_ADDRESS                       0t 0sStT pH7DD GWU,D1F 6BvSk4
+
+S_NAME                          Supplier#000003763                                                                                  
+S_ADDRESS                       pj1BzZfawlj8 zLBiX b
+
+S_NAME                          Supplier#000003869                                                                                  
+S_ADDRESS                       ,HZ,uHgmGOyUSyXE8A5FKm
+
+S_NAME                          Supplier#000003893                                                                                  
+S_ADDRESS                       czTNFPTvwoGe,lZxSzf00Q3kR9,i
+
+S_NAME                          Supplier#000003938                                                                                  
+S_ADDRESS                       lVx0lB8r9ZnKIPsSTJnnSsiqpnwnz6S
+
+S_NAME                          Supplier#000003953                                                                                  
+S_ADDRESS                       SjM LAIjh8Vp
+
+S_NAME                          Supplier#000003962                                                                                  
+S_ADDRESS                       oNM1okCwUVKFOzke0ol7iDviZa
+
+S_NAME                          Supplier#000003983                                                                                  
+S_ADDRESS                       51aAi CtErnk,wAHIVjVRJMv4QH2YPEW9
+
+S_NAME                          Supplier#000004042                                                                                  
+S_ADDRESS                       lDDnGbQOJb
+
+S_NAME                          Supplier#000004077                                                                                  
+S_ADDRESS                       q15WSZZMzWG2
+
+S_NAME                          Supplier#000004107                                                                                  
+S_ADDRESS                       a5szQnHbzIbBIjNk
+
+S_NAME                          Supplier#000004155                                                                                  
+S_ADDRESS                       1kFL1WiHShkArhTmnzyE2x4QLO
+
+S_NAME                          Supplier#000004173                                                                                  
+S_ADDRESS                       wA,sCR0eZJGZXhl RH tkxGZgJFSmX 
+
+S_NAME                          Supplier#000004193                                                                                  
+S_ADDRESS                       cYVyLCVpDyxrIIwXRjQ3Q7XM aPDzRrn
+
+S_NAME                          Supplier#000004271                                                                                  
+S_ADDRESS                       jDQ3KyKBTobR86UfM7YVOf
+
+S_NAME                          Supplier#000004330                                                                                  
+S_ADDRESS                       ocO7oPwQkD87
+
+S_NAME                          Supplier#000004365                                                                                  
+S_ADDRESS                       s3ZEDTVQBAGeQpWNPvEXjHr QTob
+
+S_NAME                          Supplier#000004431                                                                                  
+S_ADDRESS                       c7LwaiKGVuOoaP4F,OjuvEgW 
+
+S_NAME                          Supplier#000004525                                                                                  
+S_ADDRESS                       xQNjiof2bcjYhUA2jSqApTzKMHcGS
+
+S_NAME                          Supplier#000004558                                                                                  
+S_ADDRESS                       Thr0PyLNWrrzzeOgIFqOXFg5w6MVs5fzJc
+
+S_NAME                          Supplier#000004629                                                                                  
+S_ADDRESS                       g04u2eDpI gUdAe
+
+S_NAME                          Supplier#000004645                                                                                  
+S_ADDRESS                       F,lDH 3YCmLaKimHIJwiwwubh9gATstzL
+
+S_NAME                          Supplier#000004718                                                                                  
+S_ADDRESS                       t1YKEJQ52LiytbQubjUkSqCrjN2WcUe7lA
+
+S_NAME                          Supplier#000004724                                                                                  
+S_ADDRESS                       lljIGbk5L5dtN3mTFhSXIhi1o6GzBUyC9
+
+S_NAME                          Supplier#000004733                                                                                  
+S_ADDRESS                       I1QE,rcg 143Fon8X8aceGxMVxrq2 s
+
+S_NAME                          Supplier#000004990                                                                                  
+S_ADDRESS                       MgrvPgsfLD4Z2CkrORXppETrXWsYT
+
+S_NAME                          Supplier#000004999                                                                                  
+S_ADDRESS                       MZ GHfeuXCvgE
+
+S_NAME                          Supplier#000005008                                                                                  
+S_ADDRESS                       RxAVQWjolHk,kzy
+
+S_NAME                          Supplier#000005262                                                                                  
+S_ADDRESS                       FIF9QmqWKYv,0rQdgvx9SikmUAoyG
+
+S_NAME                          Supplier#000005424                                                                                  
+S_ADDRESS                       eJ44,Ds5P6Ljs2ohg5oEYMMbOAHN
+
+S_NAME                          Supplier#000005541                                                                                  
+S_ADDRESS                       Y0XWrU5rdpSD 5k8Byo3x28AxIEbysGvOx
+
+S_NAME                          Supplier#000005569                                                                                  
+S_ADDRESS                       Uxf0yd2cJI8WjqXeC9
+
+S_NAME                          Supplier#000005695                                                                                  
+S_ADDRESS                       YOkDgHOjMdM0E8gGx6adBSLSnQ9
+
+S_NAME                          Supplier#000005728                                                                                  
+S_ADDRESS                       89BeWN6 2R3wLnroAH1XvUazx8VV2rMWNWr OEXO
+
+S_NAME                          Supplier#000005729                                                                                  
+S_ADDRESS                       j9TX35udXCH1lQPVNI wTsiR92
+
+S_NAME                          Supplier#000005772                                                                                  
+S_ADDRESS                       yJVMEQMeQOmXZWvlLle
+
+S_NAME                          Supplier#000005829                                                                                  
+S_ADDRESS                       QMQ9k3TH9 pvKCKEXrDI0af
+
+S_NAME                          Supplier#000005832                                                                                  
+S_ADDRESS                       zd9aAhG3UaqglPdUP5VErS3gmwVbCjseJEnj8g
+
+S_NAME                          Supplier#000005854                                                                                  
+S_ADDRESS                       TrWjpM,jt0dnaJhGPfzM FggvMgo8CzYnr94,vM
+
+S_NAME                          Supplier#000005879                                                                                  
+S_ADDRESS                       rtkHSrcVLnC
+
+S_NAME                          Supplier#000005895                                                                                  
+S_ADDRESS                       03OgeZendt7MogwRw5oKwvMfuh76e0dWpCQDY9
+
+S_NAME                          Supplier#000005924                                                                                  
+S_ADDRESS                       EsAX2Kl2ePben8iCc9airPaQAuA9HIr0c9A4T,K
+
+S_NAME                          Supplier#000006015                                                                                  
+S_ADDRESS                       gD r5B94LbZJMhWOezrUjy01NUeJOB4C7NoHSvHh
+
+S_NAME                          Supplier#000006022                                                                                  
+S_ADDRESS                       LUbOrHuCVuEIDlOI
+
+S_NAME                          Supplier#000006050                                                                                  
+S_ADDRESS                       WAbDi 8gXQkhTLxSp79Grcl
+
+S_NAME                          Supplier#000006061                                                                                  
+S_ADDRESS                       xuzhMVdyWT
+
+S_NAME                          Supplier#000006133                                                                                  
+S_ADDRESS                       laVL18hHUi3
+
+S_NAME                          Supplier#000006249                                                                                  
+S_ADDRESS                       r6YQbtMv06I,MnHSmdapyNFU7DbV
+
+S_NAME                          Supplier#000006293                                                                                  
+S_ADDRESS                       G8Cl7YvkoXL4jKmC4
+
+S_NAME                          Supplier#000006309                                                                                  
+S_ADDRESS                       dwPuozxMI5LRuDS6BWZC5Ydk,
+
+S_NAME                          Supplier#000006341                                                                                  
+S_ADDRESS                       XtXSvFQoDs2wMiN7hi5wv080ce
+
+S_NAME                          Supplier#000006429                                                                                  
+S_ADDRESS                       25JSp02FAStUL02dHWDmMMhjnoCyx7toe9U
+
+S_NAME                          Supplier#000006438                                                                                  
+S_ADDRESS                       m3UcjwFrquBPPmK15v9j
+
+S_NAME                          Supplier#000006457                                                                                  
+S_ADDRESS                       L8ka6BZ3JZfCDmNRPk3mSV,h3
+
+S_NAME                          Supplier#000006571                                                                                  
+S_ADDRESS                       3r2brZx9EKf,R5vlQkGWDhZGJ
+
+S_NAME                          Supplier#000006604                                                                                  
+S_ADDRESS                       WpvmKwKdhWwK
+
+S_NAME                          Supplier#000006634                                                                                  
+S_ADDRESS                       IPNINbVIYnAc6zgUzdLLuJbU4JbkR4H
+
+S_NAME                          Supplier#000006656                                                                                  
+S_ADDRESS                       Bsqlxg0akZ0z5fvveCUNJgaHSHbFVIrCwr7
+
+S_NAME                          Supplier#000006751                                                                                  
+S_ADDRESS                       kLs225lhdhLLN1P
+
+S_NAME                          Supplier#000006752                                                                                  
+S_ADDRESS                       i8fWpSw62jh
+
+S_NAME                          Supplier#000006793                                                                                  
+S_ADDRESS                       mJ4F2 l ZR8boTDtN
+
+S_NAME                          Supplier#000006833                                                                                  
+S_ADDRESS                       x4IaVRBV1hzeI5eXy5DXmLn83y mmbI
+
+S_NAME                          Supplier#000006856                                                                                  
+S_ADDRESS                       P0TMrpdsH6oCXz0ba43wadaU4Q33CZtgyk
+
+S_NAME                          Supplier#000006895                                                                                  
+S_ADDRESS                       hIHfCilwAb
+
+S_NAME                          Supplier#000006941                                                                                  
+S_ADDRESS                       829 63db0Yo5dZTejZtn5GAj0oGhaoUpkDN
+
+S_NAME                          Supplier#000006992                                                                                  
+S_ADDRESS                       Wrosic29lr6isSctUf OShRaPgFbPcLB
+
+S_NAME                          Supplier#000007083                                                                                  
+S_ADDRESS                       mzBkq7paoo
+
+S_NAME                          Supplier#000007266                                                                                  
+S_ADDRESS                       tgSicj2ZHIKya
+
+S_NAME                          Supplier#000007320                                                                                  
+S_ADDRESS                       zwDCjiHUZck2qwqZ1ilPzA0N0E82T
+
+S_NAME                          Supplier#000007533                                                                                  
+S_ADDRESS                       ucjeK PHikh0uTVT
+
+S_NAME                          Supplier#000007539                                                                                  
+S_ADDRESS                       LkQVe  q9XKuQwc1voX2m2
+
+S_NAME                          Supplier#000007566                                                                                  
+S_ADDRESS                       SBuR3PRFvnBZuKYfA5L051M9k6JgCgs8SnRkt8f
+
+S_NAME                          Supplier#000007586                                                                                  
+S_ADDRESS                       Pq1 SpXCLkeIw9ISg2Hs5jo6L8ySmrInx
+
+S_NAME                          Supplier#000007604                                                                                  
+S_ADDRESS                       ,O,SnMfEmNTLFEo6J5tBgQa9xtY WJn
+
+S_NAME                          Supplier#000007648                                                                                  
+S_ADDRESS                       xijpSa3xolGv2fpo28oXUxABzv5B9FM
+
+S_NAME                          Supplier#000007680                                                                                  
+S_ADDRESS                       PfdxT3eMtorxsDMGoaqPsHkt2w
+
+S_NAME                          Supplier#000007750                                                                                  
+S_ADDRESS                       wtDhjsvnoWBD01XH7ydI
+
+S_NAME                          Supplier#000007770                                                                                  
+S_ADDRESS                        KYJF1DiojM,63gvVhywmy
+
+S_NAME                          Supplier#000007855                                                                                  
+S_ADDRESS                       u FDeIpb3pxD9ChYiIi0bb8QLijGQfbUiZo
+
+S_NAME                          Supplier#000007897                                                                                  
+S_ADDRESS                       5iEWbfP8msH2aAUFz7LcaZwgLwgw21l2bA
+
+S_NAME                          Supplier#000007930                                                                                  
+S_ADDRESS                       vofDxBRAvejcwdaWvU0wmYHWbiJt
+
+S_NAME                          Supplier#000007951                                                                                  
+S_ADDRESS                       t7 GQxWwp3vnEmxJbj929uDco
+
+S_NAME                          Supplier#000008012                                                                                  
+S_ADDRESS                       q RVLC5ggK7vJLk eF,73tkFu8SkxWH
+
+S_NAME                          Supplier#000008262                                                                                  
+S_ADDRESS                       L2I4wL9HgO82PVzZ5nRE3HtF2H6mq
+
+S_NAME                          Supplier#000008274                                                                                  
+S_ADDRESS                       Cp,iOqOr70NImmwz fCeIV
+
+S_NAME                          Supplier#000008601                                                                                  
+S_ADDRESS                       Tq2xNb9t22iA
+
+S_NAME                          Supplier#000008656                                                                                  
+S_ADDRESS                       sMvnqSyJogRS2Cdfrjz85bh2KgG
+
+S_NAME                          Supplier#000008667                                                                                  
+S_ADDRESS                       EG3BUReUgU6UDA3JqClhk6oy3RJtBT
+
+S_NAME                          Supplier#000008731                                                                                  
+S_ADDRESS                       RA7nbWrxa zBDi7,Xw JEwJ9SypWkrv HV
+
+S_NAME                          Supplier#000008743                                                                                  
+S_ADDRESS                       MGEbOhOxKTbzrl9 
+
+S_NAME                          Supplier#000008772                                                                                  
+S_ADDRESS                       8MSpT0p34itImmB3BUATEeRSD
+
+S_NAME                          Supplier#000008803                                                                                  
+S_ADDRESS                       pECh1zz 2V7LNdU3IQal
+
+S_NAME                          Supplier#000008806                                                                                  
+S_ADDRESS                       474Q,OCoa8ecS7v6IDJ91gm3RVu5
+
+S_NAME                          Supplier#000009003                                                                                  
+S_ADDRESS                       svHUXJGOij1uq2L PYP9OFPmPdvixluPXYody
+
+S_NAME                          Supplier#000009045                                                                                  
+S_ADDRESS                       XCXQUEIp36OKslCv7bLMnYnSxdAMPk3t
+
+S_NAME                          Supplier#000009230                                                                                  
+S_ADDRESS                       yxMHRmhq1DWOYpaIpaSDF5xcJML
+
+S_NAME                          Supplier#000009279                                                                                  
+S_ADDRESS                       dw IolA3dCDSXClsiNxJej7tF
+
+S_NAME                          Supplier#000009284                                                                                  
+S_ADDRESS                       JF5cmh0k 0WFd10
+
+S_NAME                          Supplier#000009382                                                                                  
+S_ADDRESS                       U635Ufh4OsWM8BBR8IbEOFFV0FQ
+
+S_NAME                          Supplier#000009411                                                                                  
+S_ADDRESS                       y 9HOu3o5fXmQKc7VmA
+
+S_NAME                          Supplier#000009522                                                                                  
+S_ADDRESS                       E6cXgsoyeJCXZBGE
+
+S_NAME                          Supplier#000009655                                                                                  
+S_ADDRESS                       ,ZpiRbWDArIS7
+
+S_NAME                          Supplier#000009672                                                                                  
+S_ADDRESS                       fupxQmsgDlv
+
+S_NAME                          Supplier#000009698                                                                                  
+S_ADDRESS                       vAXg7cTjmOnY7Z
+
+S_NAME                          Supplier#000009756                                                                                  
+S_ADDRESS                       WgIcZYJP2W1bmBy0Pz84TIDPzljBLjKhqq,
+
+S_NAME                          Supplier#000009775                                                                                  
+S_ADDRESS                       30kUV46mOw91fKbZOLgxrss2UT E
+
+S_NAME                          Supplier#000009808                                                                                  
+S_ADDRESS                       XuqqRVaNwiJ anv5EKpXolaJc8AKrJyL
+
+S_NAME                          Supplier#000009838                                                                                  
+S_ADDRESS                       PhI5kjhtQBYwDpwmN 
+
+S_NAME                          Supplier#000009902                                                                                  
+S_ADDRESS                       MM5vwVRcB4v, VbKSn84P
+
+S_NAME                          Supplier#000009977                                                                                  
+S_ADDRESS                       8MBpF ,IjFsqejw2J,IoEZfTmlE7HdivNbYUBNS
+
+S_NAME                          Supplier#000009983                                                                                  
+S_ADDRESS                       CQ1QB8x QKJqR8txuxa,6Cit a
+
+
+Current memory = 2200360144
+Delta memory = 931168
+Max memory = 2280327760
+Elapsed time = 3.922 sec
+Buffers = 131072
+Reads = 77749
+Writes = 0
+Fetches = 9198495
+Per table statistics:
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+ Table name                     | Natural | Index   | Insert  | Update  | Delete  | Backout | Purge   | Expunge |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+RDB$DATABASE                    |        7|         |         |         |         |         |         |         |
+RDB$FIELDS                      |         |      100|         |         |         |         |         |         |
+RDB$INDICES                     |         |       10|         |         |         |         |         |         |
+RDB$RELATION_FIELDS             |         |      202|         |         |         |         |         |         |
+RDB$RELATIONS                   |         |       42|         |         |         |         |         |         |
+RDB$FORMATS                     |         |        9|         |         |         |         |         |         |
+RDB$SECURITY_CLASSES            |         |       10|         |         |         |         |         |         |
+RDB$TRIGGERS                    |         |        3|         |         |         |         |         |         |
+NATION                          |       25|         |         |         |         |         |         |         |
+PART                            |   200000|         |         |         |         |         |         |         |
+SUPPLIER                        |    10000|         |         |         |         |         |         |         |
+PARTSUPP                        |         |   543808|         |         |         |         |         |         |
+LINEITEM                        |  6001215|         |         |         |         |         |         |         |
+STAT$SETTINGS                   |         |        5|         |         |         |         |         |         |
+STAT$TABLES                     |         |        5|         |         |         |         |         |         |
+STAT$COLUMNS                    |         |       41|         |         |         |         |         |         |
+STAT$MULTI_COLUMNS              |         |        2|         |         |         |         |         |         |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+MAX_USED                        81763920
+MAX_ALLOCATED                   100974592
+TS                              2026-12-03 12:31:25.3960 Europe/Budapest
+
+
