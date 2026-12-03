@@ -1,0 +1,16 @@
+conf8 made
+11 queries: dsb_013_spj_04 dsb_023_01 dsb_027_spj_02 dsb_054_01 dsb_054_02 dsb_054_03 dsb_054_04 dsb_054_05 dsb_084_02 dsb_094_02 dsb_101_01
+ab hes r1 done  2:29:48,32
+ab ujp r1 done  2:30:57,39
+ab ujp r2 done  2:32:08,10
+ab hes r2 done  2:33:50,85
+ab hes r3 done  2:35:35,31
+ab ujp r3 done  2:36:44,32
+AB PART DONE  2:36:44,32
+fb dsb-s1 done  2:47:35,28
+fb dsb-s2 done  2:56:46,42
+        STATE              : 1  STOPPED 
+RESTORED f2
+RESTORED conf
+23.11.2026  09:32    10ÿ125ÿ049ÿ856 imdb_fb5.fdb
+UJPDONE  2:57:07,83

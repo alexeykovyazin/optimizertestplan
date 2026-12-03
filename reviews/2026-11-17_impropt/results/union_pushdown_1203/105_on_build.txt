@@ -1,0 +1,631 @@
+
+RDB$CONFIG_VALUE                                                                                                                                                                                                                                                
+=============================================================================================================================================================================================================================================================== 
+true                                                                                                                                                                                                                                                            
+
+
+Q                               PR00
+
+
+
+PLAN JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K))
+
+Q                               P01         
+C                               298
+S                               3166
+
+
+
+Q                               PR01
+ASEQ                            0
+AIDX                            199
+BSEQ                            0
+BIDX                            99
+
+
+
+PLAN JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K), D INDEX (RDB$PRIMARY2), C INDEX (RDB$PRIMARY3))
+
+Q                               P02         
+C                               99
+S                                                                        2175
+
+
+
+Q                               PR02
+ASEQ                            0
+AIDX                            199
+BSEQ                            0
+BIDX                            99
+
+
+
+PLAN JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1))
+
+Q                               P03         
+C                               29803
+S                               680633
+
+
+
+Q                               PR03
+ASEQ                            20000
+AIDX                            0
+BSEQ                            10000
+BIDX                            0
+
+
+
+PLAN JOIN (U A NATURAL, U X NATURAL, T INDEX (RDB$PRIMARY1))
+
+Q                               P04         
+C                               202
+S                               1640
+
+
+
+Q                               PR04
+ASEQ                            20000
+AIDX                            0
+BSEQ                            0
+BIDX                            0
+
+
+
+PLAN HASH (JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1)), X NATURAL)
+
+Q                               P05         
+C                               0
+S                               <null>
+
+
+
+Q                               PR05
+ASEQ                            20000
+AIDX                            0
+BSEQ                            10000
+BIDX                            0
+
+
+
+PLAN JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K))
+
+Q                               P06         
+C                               99
+S                                                                        1673
+
+
+
+Q                               PR06
+ASEQ                            0
+AIDX                            199
+BSEQ                            0
+BIDX                            99
+
+
+
+PLAN JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K), U A INDEX (A_K))
+
+Q                               P07         
+C                               298
+S                               3166
+
+
+
+Q                               PR07
+ASEQ                            0
+AIDX                            398
+BSEQ                            0
+BIDX                            99
+
+
+
+PLAN JOIN (SORT (U A NATURAL, U B NATURAL), T INDEX (RDB$PRIMARY1))
+
+Q                               P08         
+C                               20
+S                               240
+
+
+
+Q                               PR08
+ASEQ                            20000
+AIDX                            0
+BSEQ                            10000
+BIDX                            0
+
+
+
+PLAN JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K))
+
+Q                               P10         
+C                               298
+S                               3166
+
+
+
+Q                               PR10
+ASEQ                            0
+AIDX                            199
+BSEQ                            0
+BIDX                            99
+
+
+
+PLAN JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1))
+
+Q                               P11         
+C                               298
+S                               3166
+
+
+
+Q                               PR11
+ASEQ                            20000
+AIDX                            0
+BSEQ                            10000
+BIDX                            0
+
+
+
+PLAN JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K))
+
+Q                               P12         
+C                               596
+S                               596
+
+
+
+Q                               PR12
+ASEQ                            0
+AIDX                            398
+BSEQ                            0
+BIDX                            198
+
+
+
+PLAN SORT (JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K)))
+
+Q                               P13         
+X                               7
+C                               298
+S                               3166
+
+Q                               P13         
+X                               8
+C                               298
+S                               2862
+
+
+
+Q                               PR13
+ASEQ                            0
+AIDX                            398
+BSEQ                            0
+BIDX                            198
+
+
+
+PLAN SORT (JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K), D INDEX (RDB$PRIMARY2), C INDEX (RDB$PRIMARY3)))
+
+Q                               P14         
+C                               10
+S                               4730
+
+
+
+Q                               PR14
+ASEQ                            0
+AIDX                            199
+BSEQ                            0
+BIDX                            99
+
+
+
+-- line 5, column 3
+PLAN JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K))
+
+Q                               P15
+C                               298
+S                               3166
+
+
+
+Q                               PR15
+ASEQ                            0
+AIDX                            199
+BSEQ                            0
+BIDX                            99
+
+
+
+PLAN JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K))
+
+Q                               P16         
+C                               298
+S                               3166
+
+
+
+Q                               PR16
+ASEQ                            0
+AIDX                            199
+BSEQ                            0
+BIDX                            99
+
+
+
+PLAN JOIN (HASH (U A NATURAL, U B NATURAL, W X NATURAL, W X NATURAL), T INDEX (RDB$PRIMARY1))
+
+Q                               P17         
+C                               178
+S                                                                        4714
+
+
+
+Q                               PR17
+ASEQ                            20000
+AIDX                            0
+BSEQ                            10000
+BIDX                            0
+
+
+
+PLAN SORT (JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K)))
+
+Q                               P18         
+X                               7
+C                               6
+S                               47
+
+Q                               P18         
+X                               7
+C                               6
+S                               47
+
+Q                               P18         
+X                               7
+C                               6
+S                               47
+
+
+
+Q                               PR18
+ASEQ                            0
+AIDX                            199
+BSEQ                            0
+BIDX                            99
+
+
+
+PLAN JOIN (U A INDEX (A_K), U B INDEX (B_K), T INDEX (RDB$PRIMARY1))
+
+Q                               P19         
+C                               178
+S                               4747
+
+
+
+Q                               PR19
+ASEQ                            0
+AIDX                            119
+BSEQ                            0
+BIDX                            59
+
+
+
+RDB$CONFIG_VALUE                false
+
+
+
+Q                               NR00
+
+
+
+PLAN JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1))
+
+Q                               N01         
+C                               298
+S                               3166
+
+
+
+Q                               NR01
+ASEQ                            20000
+AIDX                            0
+BSEQ                            10000
+BIDX                            0
+
+
+
+PLAN JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1), D INDEX (RDB$PRIMARY2), C INDEX (RDB$PRIMARY3))
+
+Q                               N02         
+C                               99
+S                                                                        2175
+
+
+
+Q                               NR02
+ASEQ                            20000
+AIDX                            0
+BSEQ                            10000
+BIDX                            0
+
+
+
+PLAN JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1))
+
+Q                               N03         
+C                               29803
+S                               680633
+
+
+
+Q                               NR03
+ASEQ                            20000
+AIDX                            0
+BSEQ                            10000
+BIDX                            0
+
+
+
+PLAN JOIN (U A NATURAL, U X NATURAL, T INDEX (RDB$PRIMARY1))
+
+Q                               N04         
+C                               202
+S                               1640
+
+
+
+Q                               NR04
+ASEQ                            20000
+AIDX                            0
+BSEQ                            0
+BIDX                            0
+
+
+
+PLAN HASH (JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1)), X NATURAL)
+
+Q                               N05         
+C                               0
+S                               <null>
+
+
+
+Q                               NR05
+ASEQ                            20000
+AIDX                            0
+BSEQ                            10000
+BIDX                            0
+
+
+
+PLAN JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1))
+
+Q                               N06         
+C                               99
+S                                                                        1673
+
+
+
+Q                               NR06
+ASEQ                            20000
+AIDX                            0
+BSEQ                            10000
+BIDX                            0
+
+
+
+PLAN JOIN (U A NATURAL, U B NATURAL, U A NATURAL, T INDEX (RDB$PRIMARY1))
+
+Q                               N07         
+C                               298
+S                               3166
+
+
+
+Q                               NR07
+ASEQ                            40000
+AIDX                            0
+BSEQ                            10000
+BIDX                            0
+
+
+
+PLAN JOIN (SORT (U A NATURAL, U B NATURAL), T INDEX (RDB$PRIMARY1))
+
+Q                               N08         
+C                               20
+S                               240
+
+
+
+Q                               NR08
+ASEQ                            20000
+AIDX                            0
+BSEQ                            10000
+BIDX                            0
+
+
+
+PLAN JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K))
+
+Q                               N10         
+C                               298
+S                               3166
+
+
+
+Q                               NR10
+ASEQ                            0
+AIDX                            199
+BSEQ                            0
+BIDX                            99
+
+
+
+PLAN JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1))
+
+Q                               N11         
+C                               298
+S                               3166
+
+
+
+Q                               NR11
+ASEQ                            20000
+AIDX                            0
+BSEQ                            10000
+BIDX                            0
+
+
+
+PLAN JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1))
+
+Q                               N12         
+C                               596
+S                               596
+
+
+
+Q                               NR12
+ASEQ                            20000
+AIDX                            0
+BSEQ                            10000
+BIDX                            0
+
+
+
+PLAN SORT (JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1)))
+
+Q                               N13         
+X                               7
+C                               298
+S                               3166
+
+Q                               N13         
+X                               8
+C                               298
+S                               2862
+
+
+
+Q                               NR13
+ASEQ                            20000
+AIDX                            0
+BSEQ                            10000
+BIDX                            0
+
+
+
+PLAN SORT (JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1), D INDEX (RDB$PRIMARY2), C INDEX (RDB$PRIMARY3)))
+
+Q                               N14         
+C                               10
+S                               4730
+
+
+
+Q                               NR14
+ASEQ                            20000
+AIDX                            0
+BSEQ                            10000
+BIDX                            0
+
+
+
+-- line 5, column 3
+PLAN JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1))
+
+Q                               N15
+C                               298
+S                               3166
+
+
+
+Q                               NR15
+ASEQ                            20000
+AIDX                            0
+BSEQ                            10000
+BIDX                            0
+
+
+
+PLAN JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1))
+
+Q                               N16         
+C                               298
+S                               3166
+
+
+
+Q                               NR16
+ASEQ                            20000
+AIDX                            0
+BSEQ                            10000
+BIDX                            0
+
+
+
+PLAN JOIN (HASH (U A NATURAL, U B NATURAL, W X NATURAL, W X NATURAL), T INDEX (RDB$PRIMARY1))
+
+Q                               N17         
+C                               178
+S                                                                        4714
+
+
+
+Q                               NR17
+ASEQ                            20000
+AIDX                            0
+BSEQ                            10000
+BIDX                            0
+
+
+
+PLAN SORT (JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1)))
+
+Q                               N18         
+X                               7
+C                               6
+S                               47
+
+Q                               N18         
+X                               7
+C                               6
+S                               47
+
+Q                               N18         
+X                               7
+C                               6
+S                               47
+
+
+
+Q                               NR18
+ASEQ                            20000
+AIDX                            0
+BSEQ                            10000
+BIDX                            0
+
+
+
+PLAN JOIN (U A INDEX (A_K), U B INDEX (B_K), T INDEX (RDB$PRIMARY1))
+
+Q                               N19         
+C                               178
+S                               4747
+
+
+
+Q                               NR19
+ASEQ                            0
+AIDX                            119
+BSEQ                            0
+BIDX                            59
+
+
+
+##### rc=0

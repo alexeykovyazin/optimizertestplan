@@ -41,6 +41,7 @@ ALIASES = {
     'tsthedge': [], 'tsthedgeoff': ['JoinOrderHashEdges = false'], 'tsthedgedp': ['JoinOrderDP = true'],
     'tstsqrc': ['SubQueryConversion = true'],
     'tstsqrcoff': ['SubQueryConversion = true', 'SubQueryResultCache = false'],
+    'tstujp': [], 'tstujpoff': ['UnionJoinPushdown = false'],
 }
 
 

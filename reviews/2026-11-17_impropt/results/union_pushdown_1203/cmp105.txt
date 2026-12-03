@@ -1,0 +1,65 @@
+01 ok   C=298 S=3166
+    reads A+B, full scan / index:  P 0+0 / 199+99   N 20000+10000 / 0+0
+    P plan: JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K))
+    N plan: JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1))
+02 ok   C=99 S=2175
+    reads A+B, full scan / index:  P 0+0 / 199+99   N 20000+10000 / 0+0
+    P plan: JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K), D INDEX (RDB$PRIMARY2), C INDEX (RDB$PRIMARY3))
+    N plan: JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1), D INDEX (RDB$PRIMARY2), C INDEX (RDB$PRIMARY3))
+03 ok   C=29803 S=680633
+    reads A+B, full scan / index:  P 20000+10000 / 0+0   N 20000+10000 / 0+0
+    P plan: JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1))
+04 ok   C=202 S=1640
+    reads A+B, full scan / index:  P 20000+0 / 0+0   N 20000+0 / 0+0
+    P plan: JOIN (U A NATURAL, U X NATURAL, T INDEX (RDB$PRIMARY1))
+05 ok   C=0 S=<null>
+    reads A+B, full scan / index:  P 20000+10000 / 0+0   N 20000+10000 / 0+0
+    P plan: HASH (JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1)), X NATURAL)
+06 ok   C=99 S=1673
+    reads A+B, full scan / index:  P 0+0 / 199+99   N 20000+10000 / 0+0
+    P plan: JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K))
+    N plan: JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1))
+07 ok   C=298 S=3166
+    reads A+B, full scan / index:  P 0+0 / 398+99   N 40000+10000 / 0+0
+    P plan: JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K), U A INDEX (A_K))
+    N plan: JOIN (U A NATURAL, U B NATURAL, U A NATURAL, T INDEX (RDB$PRIMARY1))
+08 ok   C=20 S=240
+    reads A+B, full scan / index:  P 20000+10000 / 0+0   N 20000+10000 / 0+0
+    P plan: JOIN (SORT (U A NATURAL, U B NATURAL), T INDEX (RDB$PRIMARY1))
+10 ok   C=298 S=3166
+    reads A+B, full scan / index:  P 0+0 / 199+99   N 0+0 / 199+99
+    P plan: JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K))
+11 ok   C=298 S=3166
+    reads A+B, full scan / index:  P 20000+10000 / 0+0   N 20000+10000 / 0+0
+    P plan: JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1))
+12 ok   C=596 S=596
+    reads A+B, full scan / index:  P 0+0 / 398+198   N 20000+10000 / 0+0
+    P plan: JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K))
+    N plan: JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1))
+13 ok   X=7 C=298 S=3166 X=8 C=298 S=2862
+    reads A+B, full scan / index:  P 0+0 / 398+198   N 20000+10000 / 0+0
+    P plan: SORT (JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K)))
+    N plan: SORT (JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1)))
+14 ok   C=10 S=4730
+    reads A+B, full scan / index:  P 0+0 / 199+99   N 20000+10000 / 0+0
+    P plan: SORT (JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K), D INDEX (RDB$PRIMARY2), C INDEX (RDB$PRIMARY3)))
+    N plan: SORT (JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1), D INDEX (RDB$PRIMARY2), C INDEX (RDB$PRIMARY3)))
+15 ok   C=298 S=3166
+    reads A+B, full scan / index:  P 0+0 / 199+99   N 20000+10000 / 0+0
+    P plan: JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K))
+    N plan: JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1))
+16 ok   C=298 S=3166
+    reads A+B, full scan / index:  P 0+0 / 199+99   N 20000+10000 / 0+0
+    P plan: JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K))
+    N plan: JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1))
+17 ok   C=178 S=4714
+    reads A+B, full scan / index:  P 20000+10000 / 0+0   N 20000+10000 / 0+0
+    P plan: JOIN (HASH (U A NATURAL, U B NATURAL, W X NATURAL, W X NATURAL), T INDEX (RDB$PRIMARY1))
+18 ok   X=7 C=6 S=47 X=7 C=6 S=47 X=7 C=6 S=47
+    reads A+B, full scan / index:  P 0+0 / 199+99   N 20000+10000 / 0+0
+    P plan: SORT (JOIN (T NATURAL, U A INDEX (A_K), U B INDEX (B_K)))
+    N plan: SORT (JOIN (U A NATURAL, U B NATURAL, T INDEX (RDB$PRIMARY1)))
+19 ok   C=178 S=4747
+    reads A+B, full scan / index:  P 0+0 / 119+59   N 0+0 / 119+59
+    P plan: JOIN (U A INDEX (A_K), U B INDEX (B_K), T INDEX (RDB$PRIMARY1))
+queries: 18, different: 0
