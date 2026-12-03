@@ -101,7 +101,7 @@ READS                           800000
 
 Statement failed, SQLSTATE = 21000
 multiple rows in singleton select
-After line 138 in file E:\Projects_Big\optimizertestplan\reviews\2026-11-17_impropt\tests\102_subquery_result_cache.sql
+After line 139 in file E:\Projects_Big\optimizertestplan\reviews\2026-11-17_impropt\tests\102_subquery_result_cache.sql
 
 Q                               C10
 READS                           1650
@@ -371,7 +371,7 @@ READS                           800000
 
 Statement failed, SQLSTATE = 21000
 multiple rows in singleton select
-After line 322 in file E:\Projects_Big\optimizertestplan\reviews\2026-11-17_impropt\tests\102_subquery_result_cache.sql
+After line 323 in file E:\Projects_Big\optimizertestplan\reviews\2026-11-17_impropt\tests\102_subquery_result_cache.sql
 
 Q                               N10
 READS                           1650

@@ -1,15 +1,21 @@
 01 ok   C=126 S=120230
-    D full scan / D2 index:  default 160000 / 0   1M 1680000 / 0
+    D full scan / D2 index:  default 160000 / 0   1M 1680000 / 0   2M 160000 / 0
 02 ok   C=2000 S=3138200 X=1700
-    D full scan / D2 index:  default 160000 / 0   1M 1680000 / 0
+    D full scan / D2 index:  default 160000 / 0   1M 1680000 / 0   2M 160000 / 0
 03 ok   C=1800 S=8500 X=N1779-N922
-    D full scan / D2 index:  default 160000 / 0   1M 1680000 / 0
+    D full scan / D2 index:  default 160000 / 0   1M 1680000 / 0   2M 160000 / 0
 04 ok   C=1700 S=1569100
-    D full scan / D2 index:  default 160000 / 0   1M 1680000 / 0
+    D full scan / D2 index:  default 160000 / 0   1M 1680000 / 0   2M 1680000 / 0
 05 ok   C=485 S=447662
-    D full scan / D2 index:  default 160000 / 0   1M 10800000 / 0
+    D full scan / D2 index:  default 160000 / 0   1M 10800000 / 0   2M 10800000 / 0
 06 ok   C=70000 S=70000
-    D full scan / D2 index:  default 0 / 51000   1M 0 / 51000
+    D full scan / D2 index:  default 0 / 51000   1M 0 / 51000   2M 0 / 51000
 07 ok   X=1 S=11 X=2 S=30 X=3 S=30
-    D full scan / D2 index:  default 0 / 0   1M 0 / 0
-queries: 7, different: 0
+    D full scan / D2 index:  default 0 / 0   1M 0 / 0   2M 0 / 0
+08 ok   C=2000 S=3138200 X=1569100
+    D full scan / D2 index:  default 320000 / 0   1M 3360000 / 0   2M 1840000 / 0
+09 ok   C=630 S=601150
+    D full scan / D2 index:  default 800000 / 0   1M 8400000 / 0   2M 800000 / 0
+10 ok   C=630 S=601150
+    D full scan / D2 index:  default 800000 / 0   1M 8400000 / 0   2M 800000 / 0
+queries: 10, different: 0

@@ -1,20 +1,24 @@
 """gen106.py <out file> - writes the test 106 (the memory of the cache of the results of a correlated scalar
-sub-query, the setting SubQueryCacheMemory). The same body runs on two databases: 'tstscm' (the default limit of
-64 MB, the queries Mnn) and 'tstscmlow' (SubQueryCacheMemory = 1M, the queries Lnn)."""
+sub-query, the setting SubQueryCacheMemory). The same body runs on three databases: 'tstscm' (the default limit
+of 64 MB, the queries Mnn), 'tstscmlow' (SubQueryCacheMemory = 1M, the queries Lnn) and 'tstscmmid'
+(SubQueryCacheMemory = 2M, the queries Snn)."""
 import io
 import sys
 
 HEAD = """-- Test 106: the memory of the cache of the results of a correlated scalar sub-query. The optimizer note 4.87,
 -- the setting SubQueryCacheMemory (64M by default; works with SubQueryConversion = true).
--- The aliases: "tstscm" (SubQueryConversion = true) and "tstscmlow" (SubQueryConversion = true,
--- SubQueryCacheMemory = 1M). Every alias gets a database of its own with the same data.
+-- The aliases: "tstscm" (SubQueryConversion = true), "tstscmlow" (SubQueryConversion = true,
+-- SubQueryCacheMemory = 1M) and "tstscmmid" (SubQueryConversion = true, SubQueryCacheMemory = 2M). Every alias
+-- gets a database of its own with the same data.
+-- The setting limits the memory of the stored results of all the sub-queries of a connection together.
 -- D has 80 000 rows and 40 000 values of K, no index. T has 2000 rows and 19 values of K (and NULL).
 -- D2 has 60 000 rows and a primary key. T3 has 70 000 rows: 1000 values of K that repeat, then 50 000 values
 -- that do not.
--- Every query Mnn must return the same values as the query Lnn.
+-- Every query Mnn must return the same values as the queries Lnn and Snn.
 -- The line READS after a query: the records of D the attachment has read by a full scan (DSEQ) and the records
 -- of D2 it has read by the index (D2IDX) since the previous READS line.
--- Expected DSEQ, the default limit / the limit of 1 MB:
+-- Expected DSEQ, the default limit / the limit of 1 MB (the limit of 2 MB: as the default one in 01-03, 09 and
+-- 10; as 1 MB in 04, where a VARCHAR key takes more room, and in 05):
 --   01, 02, 03, 04: 160 000 / 1 680 000. One execution row by row and one grouped pass of 40 000 groups by
 --       default. With 1 MB the results of the pass do not fit: the pass is abandoned, its results are dropped
 --       and the sub-query runs once for every value of K (the execution before the pass, the pass and 19
@@ -26,6 +30,12 @@ HEAD = """-- Test 106: the memory of the cache of the results of a correlated sc
 --       9007199254740993 of the column are equal as DOUBLE PRECISION: two groups have one key, the pass is
 --       abandoned, the sub-query runs row by row. S must be 30 (the rows of both values) in both databases.
 --       The build before the note 4.87 gives 20 for the rows 2 and 3: the result of one group.
+--   08: two sub-queries in one query, each has a grouped pass of 40 000 groups (about 1.3 MB of results).
+--       320 000 by default. With 2 MB the results of the first sub-query fit and the results of the second one
+--       do not, the limit is common: 1 840 000 (160 000 and 1 680 000). With 1 MB: 3 360 000.
+--   09: the query 01 is run 5 times by EXECUTE STATEMENT, 10: 5 times as a statement of a PSQL loop.
+--       800 000 / 8 400 000. The memory of a finished statement and of the previous open of a cursor is given
+--       back: with 2 MB every run has room for its results (800 000).
 set bail off;
 set names utf8;
 """
@@ -134,6 +144,43 @@ QUERIES = [
      "select '%(q)s' q, count(*) c, sum((select count(*) from d2 where d2.id = t3.k)) s from t3;"),
     ("two values of a BIGINT column are equal as DOUBLE PRECISION (three rows)",
      "select '%(q)s' q, t4.id x, (select sum(d4.x) from d4 where d4.kb = t4.kd) s from t4 order by t4.id;"),
+    ("two sub-queries in one query share the limit",
+     "select '%(q)s' q, count(*) c, sum(r1) s, sum(r2) x from\n"
+     "  (select (select sum(d.x) from d where d.k = t.k) r1,\n"
+     "          (select max(d.x) from d where d.k = t.k) r2 from t);"),
+    ("the query 01 five times by EXECUTE STATEMENT: the memory of a finished statement is given back",
+     "set term ^;\n"
+     "execute block returns (q varchar(10), c int, s bigint) as\n"
+     "  declare i int = 0;\n"
+     "  declare c1 int;\n"
+     "  declare s1 bigint;\n"
+     "begin\n"
+     "  q = '%(q)s'; c = 0; s = 0;\n"
+     "  while (i < 5) do\n"
+     "  begin\n"
+     "    execute statement 'select count(*), sum(t.v) from t where t.v > (select avg(d.x) from d where d.k = t.k)'\n"
+     "      into :c1, :s1;\n"
+     "    c = c + c1; s = s + s1; i = i + 1;\n"
+     "  end\n"
+     "  suspend;\n"
+     "end^\n"
+     "set term ;^"),
+    ("the query 01 five times as a statement of a PSQL loop: the memory of the previous open is given back",
+     "set term ^;\n"
+     "execute block returns (q varchar(10), c int, s bigint) as\n"
+     "  declare i int = 0;\n"
+     "  declare c1 int;\n"
+     "  declare s1 bigint;\n"
+     "begin\n"
+     "  q = '%(q)s'; c = 0; s = 0;\n"
+     "  while (i < 5) do\n"
+     "  begin\n"
+     "    select count(*), sum(t.v) from t where t.v > (select avg(d.x) from d where d.k = t.k) into :c1, :s1;\n"
+     "    c = c + c1; s = s + s1; i = i + 1;\n"
+     "  end\n"
+     "  suspend;\n"
+     "end^\n"
+     "set term ;^"),
 ]
 
 
@@ -148,7 +195,7 @@ def body(prefix, db):
 
 
 def main():
-    text = HEAD + body('M', 'tstscm') + body('L', 'tstscmlow')
+    text = HEAD + body('M', 'tstscm') + body('L', 'tstscmlow') + body('S', 'tstscmmid')
     io.open(sys.argv[1], 'w', encoding='utf-8', newline='\n').write(text)
 
 

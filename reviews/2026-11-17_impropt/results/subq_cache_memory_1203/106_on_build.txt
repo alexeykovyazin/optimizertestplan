@@ -129,6 +129,56 @@ D2IDX                           0
 
 
 
+PLAN (D NATURAL)
+PLAN SORT (D NATURAL)
+PLAN (D NATURAL)
+PLAN SORT (D NATURAL)
+PLAN (T NATURAL)
+
+Q                               M08         
+C                               2000
+S                                                                     3138200
+X                               1569100
+
+
+
+Q                               MR08
+DSEQ                            320000
+D2IDX                           0
+
+
+
+Q                               M09
+C                               630
+S                               601150
+
+
+
+Q                               MR09
+DSEQ                            800000
+D2IDX                           0
+
+
+
+-- line 9, column 51
+PLAN (D NATURAL)
+-- line 9, column 51
+PLAN SORT (D NATURAL)
+-- line 9, column 5
+PLAN (T NATURAL)
+
+Q                               M10
+C                               630
+S                               601150
+
+
+
+Q                               MR10
+DSEQ                            800000
+D2IDX                           0
+
+
+
 RDB$CONFIG_VALUE                1048576
 
 
@@ -254,6 +304,235 @@ S                               30
 
 Q                               LR07
 DSEQ                            0
+D2IDX                           0
+
+
+
+PLAN (D NATURAL)
+PLAN SORT (D NATURAL)
+PLAN (D NATURAL)
+PLAN SORT (D NATURAL)
+PLAN (T NATURAL)
+
+Q                               L08         
+C                               2000
+S                                                                     3138200
+X                               1569100
+
+
+
+Q                               LR08
+DSEQ                            3360000
+D2IDX                           0
+
+
+
+Q                               L09
+C                               630
+S                               601150
+
+
+
+Q                               LR09
+DSEQ                            8400000
+D2IDX                           0
+
+
+
+-- line 9, column 51
+PLAN (D NATURAL)
+-- line 9, column 51
+PLAN SORT (D NATURAL)
+-- line 9, column 5
+PLAN (T NATURAL)
+
+Q                               L10
+C                               630
+S                               601150
+
+
+
+Q                               LR10
+DSEQ                            8400000
+D2IDX                           0
+
+
+
+RDB$CONFIG_VALUE                2097152
+
+
+
+Q                               SR00
+
+
+
+PLAN (D NATURAL)
+PLAN SORT (D NATURAL)
+PLAN (T NATURAL)
+
+Q                               S01         
+C                               126
+S                               120230
+
+
+
+Q                               SR01
+DSEQ                            160000
+D2IDX                           0
+
+
+
+PLAN (D NATURAL)
+PLAN SORT (D NATURAL)
+PLAN (T NATURAL)
+
+Q                               S02         
+C                               2000
+S                                                                     3138200
+X                               1700
+
+
+
+Q                               SR02
+DSEQ                            160000
+D2IDX                           0
+
+
+
+PLAN (D NATURAL)
+PLAN SORT (D NATURAL)
+PLAN (T NATURAL)
+
+Q                               S03         
+C                               1800
+S                               8500
+X                               N1779-N922
+
+
+
+Q                               SR03
+DSEQ                            160000
+D2IDX                           0
+
+
+
+PLAN (D NATURAL)
+PLAN SORT (D NATURAL)
+PLAN (T NATURAL)
+
+Q                               S04         
+C                               1700
+S                               1569100
+
+
+
+Q                               SR04
+DSEQ                            1680000
+D2IDX                           0
+
+
+
+PLAN (D NATURAL)
+PLAN SORT (D NATURAL)
+PLAN (T NATURAL)
+
+Q                               S05         
+C                               485
+S                                                                      447662
+
+
+
+Q                               SR05
+DSEQ                            10800000
+D2IDX                           0
+
+
+
+PLAN (D2 INDEX (RDB$PRIMARY2))
+PLAN (T3 NATURAL)
+
+Q                               S06         
+C                               70000
+S                                                                       70000
+
+
+
+Q                               SR06
+DSEQ                            0
+D2IDX                           51000
+
+
+
+PLAN (D4 NATURAL)
+PLAN SORT (D4 NATURAL)
+PLAN SORT (T4 NATURAL)
+
+Q                               S07         
+X                               1
+S                               11
+
+Q                               S07         
+X                               2
+S                               30
+
+Q                               S07         
+X                               3
+S                               30
+
+
+
+Q                               SR07
+DSEQ                            0
+D2IDX                           0
+
+
+
+PLAN (D NATURAL)
+PLAN SORT (D NATURAL)
+PLAN (D NATURAL)
+PLAN SORT (D NATURAL)
+PLAN (T NATURAL)
+
+Q                               S08         
+C                               2000
+S                                                                     3138200
+X                               1569100
+
+
+
+Q                               SR08
+DSEQ                            1840000
+D2IDX                           0
+
+
+
+Q                               S09
+C                               630
+S                               601150
+
+
+
+Q                               SR09
+DSEQ                            800000
+D2IDX                           0
+
+
+
+-- line 9, column 51
+PLAN (D NATURAL)
+-- line 9, column 51
+PLAN SORT (D NATURAL)
+-- line 9, column 5
+PLAN (T NATURAL)
+
+Q                               S10
+C                               630
+S                               601150
+
+
+
+Q                               SR10
+DSEQ                            800000
 D2IDX                           0
 
 
