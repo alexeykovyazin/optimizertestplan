@@ -1,0 +1,94 @@
+==== cap q17 11:15:19,56 
+
+VER                             5.0.5
+TS                              2026-12-03 11:15:19.7470 Europe/Budapest
+
+
+
+PLAN (LINEITEM NATURAL)
+PLAN (LINEITEM NATURAL)
+PLAN HASH (LINEITEM NATURAL, PART NATURAL)
+
+AVG_YEARLY                                                         348270.958
+
+
+Current memory = 2200091696
+Delta memory = 645776
+Max memory = 2283915152
+Elapsed time = 5.633 sec
+Buffers = 131072
+Reads = 67249
+Writes = 0
+Fetches = 18991795
+Per table statistics:
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+ Table name                     | Natural | Index   | Insert  | Update  | Delete  | Backout | Purge   | Expunge |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+RDB$DATABASE                    |        4|         |         |         |         |         |         |         |
+RDB$FIELDS                      |         |       84|         |         |         |         |         |         |
+RDB$INDICES                     |         |        9|         |         |         |         |         |         |
+RDB$RELATION_FIELDS             |         |      170|         |         |         |         |         |         |
+RDB$RELATIONS                   |         |       30|         |         |         |         |         |         |
+RDB$FORMATS                     |         |        6|         |         |         |         |         |         |
+RDB$SECURITY_CLASSES            |         |        4|         |         |         |         |         |         |
+RDB$TRIGGERS                    |         |        3|         |         |         |         |         |         |
+PART                            |   200000|         |         |         |         |         |         |         |
+LINEITEM                        | 18003645|         |         |         |         |         |         |         |
+STAT$SETTINGS                   |         |        2|         |         |         |         |         |         |
+STAT$TABLES                     |         |        2|         |         |         |         |         |         |
+STAT$COLUMNS                    |         |       25|         |         |         |         |         |         |
+STAT$MULTI_COLUMNS              |         |        1|         |         |         |         |         |         |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+MAX_USED                        85351312
+MAX_ALLOCATED                   107798528
+TS                              2026-12-03 11:15:25.3900 Europe/Budapest
+
+
+==== cap q17 11:15:41,75 
+
+VER                             5.0.5
+TS                              2026-12-03 11:15:41.8250 Europe/Budapest
+
+
+
+PLAN (LINEITEM NATURAL)
+PLAN (LINEITEM NATURAL)
+PLAN HASH (LINEITEM NATURAL, PART NATURAL)
+
+AVG_YEARLY                                                         348270.958
+
+
+Current memory = 2200074992
+Delta memory = 646016
+Max memory = 2283898448
+Elapsed time = 6.210 sec
+Buffers = 131072
+Reads = 67249
+Writes = 0
+Fetches = 18991795
+Per table statistics:
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+ Table name                     | Natural | Index   | Insert  | Update  | Delete  | Backout | Purge   | Expunge |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+RDB$DATABASE                    |        4|         |         |         |         |         |         |         |
+RDB$FIELDS                      |         |       84|         |         |         |         |         |         |
+RDB$INDICES                     |         |        9|         |         |         |         |         |         |
+RDB$RELATION_FIELDS             |         |      170|         |         |         |         |         |         |
+RDB$RELATIONS                   |         |       30|         |         |         |         |         |         |
+RDB$FORMATS                     |         |        6|         |         |         |         |         |         |
+RDB$SECURITY_CLASSES            |         |        4|         |         |         |         |         |         |
+RDB$TRIGGERS                    |         |        3|         |         |         |         |         |         |
+PART                            |   200000|         |         |         |         |         |         |         |
+LINEITEM                        | 18003645|         |         |         |         |         |         |         |
+STAT$SETTINGS                   |         |        2|         |         |         |         |         |         |
+STAT$TABLES                     |         |        2|         |         |         |         |         |         |
+STAT$COLUMNS                    |         |       25|         |         |         |         |         |         |
+STAT$MULTI_COLUMNS              |         |        1|         |         |         |         |         |         |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+MAX_USED                        85334608
+MAX_ALLOCATED                   107798528
+TS                              2026-12-03 11:15:48.0730 Europe/Budapest
+
+

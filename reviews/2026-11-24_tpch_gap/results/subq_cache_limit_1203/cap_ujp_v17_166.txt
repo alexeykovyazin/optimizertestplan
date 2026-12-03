@@ -1,0 +1,47 @@
+==== ujp v17_166 11:18:50,27 
+
+VER                             5.0.5
+TS                              2026-12-03 11:18:50.3480 Europe/Budapest
+
+
+
+PLAN (LINEITEM NATURAL)
+PLAN (LINEITEM NATURAL)
+PLAN HASH (LINEITEM NATURAL, PART NATURAL)
+
+AVG_YEARLY                                                         292906.922
+
+
+Current memory = 2200077616
+Delta memory = 648640
+Max memory = 2270346384
+Elapsed time = 5.983 sec
+Buffers = 131072
+Reads = 67249
+Writes = 0
+Fetches = 18991796
+Per table statistics:
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+ Table name                     | Natural | Index   | Insert  | Update  | Delete  | Backout | Purge   | Expunge |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+RDB$DATABASE                    |        4|         |         |         |         |         |         |         |
+RDB$FIELDS                      |         |       84|         |         |         |         |         |         |
+RDB$INDICES                     |         |        9|         |         |         |         |         |         |
+RDB$RELATION_FIELDS             |         |      170|         |         |         |         |         |         |
+RDB$RELATIONS                   |         |       30|         |         |         |         |         |         |
+RDB$FORMATS                     |         |        6|         |         |         |         |         |         |
+RDB$SECURITY_CLASSES            |         |        4|         |         |         |         |         |         |
+RDB$TRIGGERS                    |         |        3|         |         |         |         |         |         |
+PART                            |   200000|         |         |         |         |         |         |         |
+LINEITEM                        | 18003645|         |         |         |         |         |         |         |
+STAT$SETTINGS                   |         |        2|         |         |         |         |         |         |
+STAT$TABLES                     |         |        2|         |         |         |         |         |         |
+STAT$COLUMNS                    |         |       25|         |         |         |         |         |         |
+STAT$MULTI_COLUMNS              |         |        1|         |         |         |         |         |         |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+MAX_USED                        71782544
+MAX_ALLOCATED                   90542080
+TS                              2026-12-03 11:18:56.3410 Europe/Budapest
+
+

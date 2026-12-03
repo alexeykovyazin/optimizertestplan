@@ -1,0 +1,17 @@
+conf8 made
+Не удается найти указанную метку пакетного файла - swap
+ujp v17_160 done 10:44:24,30
+ujp v17_172 done 10:59:24,61
+ujp v17_190 done 11:14:24,92
+cap q17 done 11:15:25,59
+cap rw17 done 11:15:30,79
+cap q20 done 11:15:37,47
+cap rw20 done 11:15:41,75
+cap q17 done 11:15:48,26
+cap q20 done 11:15:54,44
+runner done 11:16:10,22
+        STATE              : 1  STOPPED 
+RESTORED f2
+RESTORED conf
+23.11.2026  09:32    10 125 049 856 imdb_fb5.fdb
+CAPDONE 11:16:31,67

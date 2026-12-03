@@ -1,0 +1,56 @@
+==== ujp v17_167 11:18:56,53 
+
+VER                             5.0.5
+TS                              2026-12-03 11:18:56.6020 Europe/Budapest
+
+
+
+PLAN (LINEITEM NATURAL)
+PLAN (LINEITEM NATURAL)
+PLAN HASH (LINEITEM NATURAL, PART NATURAL)
+
+Statement failed, SQLSTATE = HY008
+operation was cancelled
+-Attachment level timeout expired.
+After line 6 in file E:\fbdata\cap_v17_167.sql
+Current memory = 2200077696
+Delta memory = 648720
+Max memory = 2270518928
+Elapsed time = 600.006 sec
+Buffers = 131072
+Reads = 67249
+Writes = 0
+Fetches = 2580077537
+Per table statistics:
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+ Table name                     | Natural | Index   | Insert  | Update  | Delete  | Backout | Purge   | Expunge |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+RDB$PAGES                       1712848896|         |         |         |         |         |         |         |
+RDB$DATABASE                    |        4|         |         |         |         |         |         |         |
+RDB$FIELDS                      |         |         |         |         |         |         |         |         |
+RDB$INDICES                     |         |       57|         |         |         |         |         |         |
+RDB$RELATIONS                   |         |       14|         |         |         |         |         |         |
+RDB$SECURITY_CLASSES            |         |        2|         |         |         |         |         |         |
+RDB$TYPES                       |         |        2|         |         |         |         |         |         |
+RDB$TRIGGERS                    |         |       21|         |         |         |         |         |         |
+RDB$USER_PRIVILEGES             |         |     1190|         |         |         |         |         |         |
+RDB$GENERATORS                  |         |        5|         |         |         |         |         |         |
+RDB$CHECK_CONSTRAINTS           |         |         |         |         |         |         |         |         |
+RDB$CHARACTER_SETS              |         |        2|         |         |         |         |         |         |
+RDB$COLLATIONS                  |         |        2|         |         |         |         |         |         |
+RDB$ROLES                       |         |        1|         |         |         |         |         |         |
+84                              |         |         |         |         |         |         |         |         |
+PART                            |   200000|         |         |         |         |         |         |         |
+LINEITEM              18446744071887620992|         |         |         |         |         |         |         |
+170                             |         |         |         |         |         |         |         |         |
+1190                            |         |         |         |         |         |         |         |         |
+6656                            |         |         |         |         |         |         |         |         |
+7168                            |         |         |         |         |         |         |         |         |
+7680                            |         |         |         |         |         |         |         |         |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+MAX_USED                        71955088
+MAX_ALLOCATED                   90804224
+TS                              2026-12-03 11:28:56.6470 Europe/Budapest
+
+

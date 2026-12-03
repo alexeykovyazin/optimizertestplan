@@ -1,0 +1,9 @@
+keeper connection is open
+=== hash_imdb_ab db=E:/fbdata/impropt_work/TPCH_SF1_FB5.FDB warmup=1 reps=1 watchdog=300s корпус=3
+[tpch_17] prepare: ok 29.3ms
+[tpch_17] rep1: ok 7683.3ms rows=1 FINISHED-WAS-TIMEOUT
+[tpch_20] prepare: ok 33.5ms
+[tpch_20] rep1: ok 5606.5ms rows=195 FINISHED-WAS-TIMEOUT
+[tpch_22] prepare: ok 23.3ms
+[tpch_22] rep1: ok 1959.1ms rows=5 FINISHED-WAS-TIMEOUT
+=== done

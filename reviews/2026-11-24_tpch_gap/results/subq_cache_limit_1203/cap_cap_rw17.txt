@@ -1,0 +1,45 @@
+==== cap rw17 11:15:25,59 
+
+VER                             5.0.5
+TS                              2026-12-03 11:15:25.6740 Europe/Budapest
+
+
+
+PLAN HASH (LINEITEM NATURAL, JOIN (T LINEITEM NATURAL, PART INDEX (PART_PK)))
+
+AVG_YEARLY                                                         348270.958
+
+
+Current memory = 2200069568
+Delta memory = 640592
+Max memory = 2236596976
+Elapsed time = 4.915 sec
+Buffers = 131072
+Reads = 67320
+Writes = 0
+Fetches = 13518054
+Per table statistics:
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+ Table name                     | Natural | Index   | Insert  | Update  | Delete  | Backout | Purge   | Expunge |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+RDB$DATABASE                    |        4|         |         |         |         |         |         |         |
+RDB$FIELDS                      |         |       84|         |         |         |         |         |         |
+RDB$INDICES                     |         |       10|         |         |         |         |         |         |
+RDB$RELATION_FIELDS             |         |      170|         |         |         |         |         |         |
+RDB$RELATIONS                   |         |       30|         |         |         |         |         |         |
+RDB$FORMATS                     |         |        6|         |         |         |         |         |         |
+RDB$SECURITY_CLASSES            |         |        4|         |         |         |         |         |         |
+RDB$TRIGGERS                    |         |        3|         |         |         |         |         |         |
+PART                            |         |   200000|         |         |         |         |         |         |
+LINEITEM                        | 12002430|         |         |         |         |         |         |         |
+STAT$SETTINGS                   |         |        2|         |         |         |         |         |         |
+STAT$TABLES                     |         |        2|         |         |         |         |         |         |
+STAT$COLUMNS                    |         |       25|         |         |         |         |         |         |
+STAT$MULTI_COLUMNS              |         |        1|         |         |         |         |         |         |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+MAX_USED                        38033136
+MAX_ALLOCATED                   59236352
+TS                              2026-12-03 11:15:30.5980 Europe/Budapest
+
+
