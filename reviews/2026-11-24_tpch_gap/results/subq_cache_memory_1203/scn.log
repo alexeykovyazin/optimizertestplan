@@ -1,0 +1,20 @@
+conf8 made
+31 queries: dsb_001_01 dsb_001_02 dsb_001_03 dsb_001_04 dsb_001_05 dsb_013_spj_04 dsb_023_01 dsb_030_01 dsb_030_02 dsb_030_03 dsb_030_04 dsb_030_05 dsb_032_01 dsb_032_02 dsb_032_03 dsb_032_04 dsb_032_05 dsb_054_01 dsb_081_01 dsb_081_02 dsb_081_03 dsb_081_04 dsb_081_05 dsb_084_02 dsb_092_01 dsb_092_02 dsb_092_03 dsb_092_04 dsb_092_05 dsb_094_02 dsb_101_01
+swapped to sc2 13:53:02,98
+sc2 q17 done 13:53:14,07
+sc2 q20 done 13:53:21,68
+PART 1 DONE 13:53:40,60
+swapped to sc2 13:54:35,09
+ab sc2 r1 done 13:56:15,53
+swapped to scm 13:57:10,10
+ab scm r1 done 13:58:20,05
+swapped to scm 13:59:14,66
+ab scm r2 done 14:00:16,72
+swapped to sc2 14:01:11,37
+ab sc2 r2 done 14:02:12,85
+AB PART DONE 14:02:12,85
+        STATE              : 1  STOPPED 
+RESTORED f2
+RESTORED conf
+23.11.2026  09:32    10 125 049 856 imdb_fb5.fdb
+SCNDONE 14:02:34,32
