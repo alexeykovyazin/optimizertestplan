@@ -1,0 +1,256 @@
+
+RDB$CONFIG_VALUE                                                                                                                                                                                                                                                
+=============================================================================================================================================================================================================================================================== 
+true                                                                                                                                                                                                                                                            
+
+
+Q                               R00
+
+
+
+PLAN HASH (F NATURAL, D1 NATURAL)
+
+Q                               Q01         
+C                               0
+
+
+
+Q                               R01
+F                               1
+D1                              100
+D2                              0
+G                               0
+
+
+
+PLAN HASH (HASH (F NATURAL, D2 NATURAL), D1 NATURAL)
+
+Q                               Q02         
+C                               0
+
+
+
+Q                               R02
+F                               1
+D1                              100
+D2                              200
+G                               0
+
+
+
+PLAN HASH (F NATURAL, D1 NATURAL)
+
+Q                               Q03         
+C                               0
+
+
+
+Q                               R03
+F                               1
+D1                              100
+D2                              0
+G                               0
+
+
+
+PLAN HASH (F NATURAL, D1 NATURAL)
+
+Q                               Q04         
+C                               0
+
+
+
+Q                               R04
+F                               1
+D1                              100
+D2                              0
+G                               0
+
+
+
+PLAN HASH (F NATURAL, D1 NATURAL)
+
+Q                               Q05         
+C                               20000
+
+
+
+Q                               R05
+F                               20000
+D1                              100
+D2                              0
+G                               0
+
+
+
+PLAN HASH (F NATURAL, D1 NATURAL)
+
+Q                               Q06         
+C                               20000
+
+
+
+Q                               R06
+F                               20000
+D1                              100
+D2                              0
+G                               0
+
+
+
+PLAN HASH (D1 NATURAL, SORT (A F NATURAL))
+
+Q                               Q07         
+C                               0
+
+
+
+Q                               R07
+F                               0
+D1                              100
+D2                              0
+G                               0
+
+
+
+PLAN HASH (SORT (A F NATURAL), D1 NATURAL)
+
+Q                               Q08         
+C                               0
+
+
+
+Q                               R08
+F                               0
+D1                              100
+D2                              0
+G                               0
+
+
+
+PLAN HASH (F NATURAL, D2 NATURAL)
+
+Q                               Q09         
+C                               0
+
+
+
+Q                               R09
+F                               20000
+D1                              0
+D2                              0
+G                               0
+
+
+
+PLAN HASH (D1 NATURAL, SORT (A F NATURAL))
+
+Q                               Q10         
+C                               20000
+S                                                                      990000
+
+
+
+Q                               R10
+F                               20000
+D1                              100
+D2                              0
+G                               0
+
+
+
+PLAN HASH (D1 NATURAL, SORT (A F NATURAL))
+
+Q                               Q11         
+C                               0
+
+
+
+Q                               R11
+F                               20000
+D1                              1
+D2                              0
+G                               0
+
+
+
+PLAN HASH (HASH (F NATURAL, D1 NATURAL), SORT (G NATURAL))
+
+Q                               Q12         
+C                               0
+
+
+
+Q                               R12
+F                               1
+D1                              100
+D2                              0
+G                               0
+
+
+
+PLAN HASH (HASH (F NATURAL, SORT (G NATURAL)), D1 NATURAL)
+
+Q                               Q13         
+C                               0
+
+
+
+Q                               R13
+F                               0
+D1                              100
+D2                              0
+G                               0
+
+
+
+PLAN HASH (F NATURAL, D1 NATURAL)
+PLAN (D2 NATURAL)
+
+Q                               Q14         
+C                               200
+
+
+
+Q                               R14
+F                               200
+D1                              20000
+D2                              200
+G                               0
+
+
+
+Q                               Q15
+RUN                             1
+C                               0
+
+Q                               Q15
+RUN                             2
+C                               200
+
+
+
+Q                               R15
+F                               20001
+D1                              500
+D2                              0
+G                               0
+
+
+
+PLAN HASH (F NATURAL, D1 NATURAL)
+
+Q                               Q16         
+C                               200000
+
+
+
+Q                               R16
+F                               20000
+D1                              100
+D2                              0
+G                               0
+
+
+
+##### rc=0

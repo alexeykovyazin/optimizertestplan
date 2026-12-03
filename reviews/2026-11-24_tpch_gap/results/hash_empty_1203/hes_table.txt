@@ -1,0 +1,31 @@
+queries 465, measured now 465
+measured on both (pg, fb now): 463; pg 5361.6 s, fb now 268.1 s
+median ratio fb/pg 1.14, geometric mean 0.78
+without 032, 081, 092: 435; pg 246.6 s, fb now 250.1 s
+measured in the three runs: 463; pg 5361.6, fb before 309.0, fb now 268.1
+   before: median ratio fb/pg 1.14, geometric mean 0.89
+| template | queries | postgresql, s | firebird before, s | firebird now, s |
+| 027_spj | 10 | 0.1 | 2.8 | 0.4 |
+| 023 | 10 | 8.5 | 40.9 | 17.7 |
+| 054 | 10 | 0.6 | 25.5 | 18.4 |
+| 059 | 10 | 22.5 | 27.6 | 29.8 |
+| 094 | 10 | 4.9 | 4.7 | 4.7 |
+| 001 | 10 | 2.3 | 4.0 | 3.8 |
+| 081 | 10 | 562.4 | 5.1 | 5.6 |
+| 032 | 10 | 3229.4 | 8.2 | 8.6 |
+| 092 | 10 | >1923.2 | 4.5 | 4.8 |
+| 064 | 10 | 5.5 | 17.3 | 7.5 |
+| 075 | 10 | 3.1 | 4.1 | 4.3 |
+| class | queries | postgresql, s | firebird, s |
+| fb faster 2 times or more | 93 | 5179 | 30 |
+| faster 1.25-2 times | 76 | 58 | 38 |
+| about equal (0.8-1.25) | 104 | 64 | 70 |
+| slower 1.25-2 times | 102 | 38 | 57 |
+| slower 2-5 times | 65 | 22 | 54 |
+| slower 5-20 times | 17 | 0 | 5 |
+| slower 20 times or more | 6 | 0 | 14 |
+slower than pg 5 times or more, by template (queries, pg s, fb s):
+   054        10     0.62    18.41
+   027_spj    10     0.06     0.43
+   031         1     0.02     0.10
+   050_spj     2     0.01     0.07
