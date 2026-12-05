@@ -1,0 +1,199 @@
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (anti, not in) (keys: 1, total key length: 4) (rows=53092.00)
+            -> Table "C" Full Scan (rows=106184.00)
+            -> Record Buffer (record length: 25) (rows=240.24)
+                -> Table "SI" Full Scan (rows=240.24)
+
+TAG                    COUNT 
+====== ===================== 
+A1                     97450 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (anti, not in) (keys: 1, total key length: 80) (rows=50000.00)
+            -> Table "C" Full Scan (rows=100000.00)
+            -> Record Buffer (record length: 105) (rows=153.00)
+                -> Table "SI" Full Scan (rows=153.00)
+
+TAG                    COUNT 
+====== ===================== 
+B1                     82966 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (anti) (keys: 1, total key length: 4) (rows=50000.00)
+            -> Table "C" Full Scan (rows=100000.00)
+            -> Record Buffer (record length: 33) (rows=1000.00)
+                -> Table "P" Full Scan (rows=1000.00)
+
+TAG                    COUNT 
+====== ===================== 
+B2                    100000 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (semi) (keys: 1, total key length: 4) (rows=50000.00)
+            -> Table "C" Full Scan (rows=100000.00)
+            -> Record Buffer (record length: 33) (rows=1000.00)
+                -> Table "P" Full Scan (rows=1000.00)
+
+TAG                    COUNT 
+====== ===================== 
+B3                         0 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (anti) (keys: 1, total key length: 4) (rows=50000.00)
+            -> Table "C" Full Scan (rows=100000.00)
+            -> Record Buffer (record length: 33) (rows=1000.00)
+                -> Table "P" Full Scan (rows=1000.00)
+
+TAG                    COUNT 
+====== ===================== 
+B4                    100000 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Nested Loop Join (anti) (rows=9.50)
+            -> Filter (rows=19.00)
+                -> Table "C" Access By ID (rows=19.00)
+                    -> Bitmap
+                        -> Index "RDB$PRIMARY2" Range Scan (lower bound: 1/1, upper bound: 1/1)
+            -> Filter (rows=0.50)
+                -> Table "P" Access By ID (rows=1.00)
+                    -> Bitmap
+                        -> Index "RDB$PRIMARY1" Unique Scan
+
+TAG                    COUNT 
+====== ===================== 
+B5                        19 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (anti) (keys: 1, total key length: 4) (rows=97450.00)
+            -> Table "C" Full Scan (rows=100000.00)
+            -> Record Buffer (record length: 25) (rows=153.00)
+                -> Table "SI" Full Scan (rows=153.00)
+
+TAG                    COUNT 
+====== ===================== 
+B6                     97450 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (outer) (keys: 1, total key length: 4) (rows=100000.00)
+            -> Nested Loop Join (inner) (rows=100000.00)
+                -> Table "P" Full Scan (rows=1000.00)
+                -> Filter (rows=100.00)
+                    -> Table "C" Access By ID (rows=100.00)
+                        -> Bitmap
+                            -> Index "RDB$FOREIGN3" Range Scan (full match)
+            -> Record Buffer (record length: 25) (rows=1000.00)
+                -> Table "P" as "P2" Full Scan (rows=1000.00)
+
+TAG                    COUNT 
+====== ===================== 
+B7                    100000 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (outer) (keys: 1, total key length: 4) (rows=200040.01)
+            -> Nested Loop Join (inner) (rows=100000.00)
+                -> Table "P" Full Scan (rows=1000.00)
+                -> Filter (rows=100.00)
+                    -> Table "C" Access By ID (rows=100.00)
+                        -> Bitmap
+                            -> Index "RDB$FOREIGN3" Range Scan (full match)
+            -> Record Buffer (record length: 25) (rows=153.00)
+                -> Table "SI" Full Scan (rows=153.00)
+
+TAG                    COUNT 
+====== ===================== 
+B8                    200040 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=90000.00)
+            -> Filter (rows=90000.00)
+                -> Table "TN" Access By ID (rows=90000.00)
+                    -> Bitmap
+                        -> Index "TN_DEP_MAN" Range Scan (partial match: 1/2)
+            -> Record Buffer (record length: 25) (rows=1000.00)
+                -> Table "MAN" as "M" Full Scan (rows=1000.00)
+
+TAG                    COUNT 
+====== ===================== 
+B9                     90000 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=100.12)
+            -> Table "T" Full Scan (rows=400464.00)
+
+TAG                    COUNT 
+====== ===================== 
+C1                       100 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (semi) (keys: 1, total key length: 4) (rows=108.31)
+            -> Table "O" Full Scan (rows=140000.00)
+            -> Record Buffer (record length: 25) (rows=4141.06)
+                -> Filter (rows=4141.06)
+                    -> Table "T" Full Scan (rows=400464.00)
+
+TAG                    COUNT 
+====== ===================== 
+C2                        30 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=50.42)
+            -> Table "T" Full Scan (rows=400464.00)
+
+TAG                    COUNT 
+====== ===================== 
+C3                        90 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (semi) (keys: 1, total key length: 4) (rows=1361.35)
+            -> Table "O" Full Scan (rows=140000.00)
+            -> Record Buffer (record length: 25) (rows=4086.95)
+                -> Filter (rows=4086.95)
+                    -> Table "T" Full Scan (rows=400000.00)
+
+TAG                    COUNT 
+====== ===================== 
+C4                        30 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (semi) (keys: 1, total key length: 4) (rows=1.00)
+            -> Table "O" Full Scan (rows=140000.00)
+            -> Record Buffer (record length: 25) (rows=3997.00)
+                -> Filter (rows=3997.00)
+                    -> Table "T" Full Scan (rows=400000.00)
+
+TAG                    COUNT 
+====== ===================== 
+C5                         0 
+
+
+##### rc=0

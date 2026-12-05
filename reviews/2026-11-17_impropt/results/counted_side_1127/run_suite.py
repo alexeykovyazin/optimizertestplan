@@ -45,6 +45,9 @@ ALIASES = {
     'tstscm': ['SubQueryConversion = true'],
     'tstscmlow': ['SubQueryConversion = true', 'SubQueryCacheMemory = 1M'],
     'tstscmmid': ['SubQueryConversion = true', 'SubQueryCacheMemory = 2M'],
+    'tstrv8no': SEC + ['SubQueryConversion = true'],
+    'tstrv8': ES + ['UseIntegrityConstraints = true', 'SubQueryConversion = true'],
+    'tstrv8s': ES + ['SubQueryConversion = true'],
 }
 
 
