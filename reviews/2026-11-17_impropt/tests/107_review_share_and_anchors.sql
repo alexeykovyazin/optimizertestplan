@@ -12,6 +12,8 @@
 --   B6 LEFT JOIN ... IS NULL by the keys alone: 97450 (97450, a control).
 --   B7 the lifted left join by a primary key: 100000 (150000). B8 the lifted left join by SI.K: 200040 (a control).
 --   B9 IS NOT DISTINCT FROM NULL on a segment of a composite index: the join 90000 (1000, one row of TN per probe).
+--   B10 NOT EXISTS by SI.K = C.D (2.55% of C match) and SI.ID <> C.E: 98725 (50000 before the note 4.95).
+--   B11 the same EXISTS: 1275 (50000). B12 the same LEFT JOIN ... IS NULL: 98725 (50000).
 --   C1 ID > 399899 with sampled statistics: 100 (1 to 6: the last data page was not found).
 --   C2 semi-join with V > 133303, sampled: about 105 (1, the fact 30). C3 V < 30, sampled: 30 to 130 (90 to 1000, the fact 90).
 --   C4 the same semi-join with FULL statistics: about 1360. C5 V >= 133500 (no rows), FULL statistics: 1.
@@ -91,6 +93,9 @@ select 'B6' as tag, count(*) from c left join si on si.k = c.d where si.k is nul
 select 'B7' as tag, count(*) from c join p on p.id = c.pid left join p p2 on p2.id = c.d;
 select 'B8' as tag, count(*) from c join p on p.id = c.pid left join si on si.k = c.e;
 select 'B9' as tag, count(*) from man m join tn on tn.code_man = m.code_man where tn.dep is not distinct from null;
+select 'B10' as tag, count(*) from c where not exists (select 1 from si where si.k = c.d and si.id <> c.e);
+select 'B11' as tag, count(*) from c where exists (select 1 from si where si.k = c.d and si.id <> c.e);
+select 'B12' as tag, count(*) from c left join si on si.k = c.d and si.id <> c.e where si.k is null;
 set explain off;
 commit;
 
