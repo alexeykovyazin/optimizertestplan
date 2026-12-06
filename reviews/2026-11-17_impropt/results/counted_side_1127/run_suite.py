@@ -48,6 +48,7 @@ ALIASES = {
     'tstrv8no': SEC + ['SubQueryConversion = true'],
     'tstrv8': ES + ['UseIntegrityConstraints = true', 'SubQueryConversion = true'],
     'tstrv8s': ES + ['SubQueryConversion = true'],
+    'tstrv9': ES + ['SubQueryConversion = true'],
 }
 
 

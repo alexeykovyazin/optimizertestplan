@@ -1,0 +1,166 @@
+
+TAG                    COUNT     EXPECTED 
+====== ===================== ============ 
+D1                         2            2 
+
+
+TAG                    COUNT     EXPECTED 
+====== ===================== ============ 
+D1r                        2            2 
+
+
+TAG                    COUNT     EXPECTED 
+====== ===================== ============ 
+D2                         0            0 
+
+
+TAG                    COUNT     EXPECTED 
+====== ===================== ============ 
+D3                         2            2 
+
+
+TAG                    COUNT     EXPECTED 
+====== ===================== ============ 
+D3r                        2            2 
+
+
+TAG                    COUNT     EXPECTED 
+====== ===================== ============ 
+D4                         3            3 
+
+
+TAG                    COUNT     EXPECTED 
+====== ===================== ============ 
+D5                         2            2 
+
+
+TAG                    COUNT     EXPECTED 
+====== ===================== ============ 
+D6                         1            1 
+
+
+TAG                    COUNT     EXPECTED 
+====== ===================== ============ 
+D7                         1            1 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (semi) (keys: 1, total key length: 4) (rows=2.00)
+            -> Table "DFI" Full Scan (rows=3.00)
+            -> Record Buffer (record length: 25) (rows=2.00)
+                -> Hash Unique (record length: 28) (rows=2.00)
+                    -> Table "DI" Full Scan (rows=3.00)
+
+TAG                    COUNT 
+====== ===================== 
+D5p                        2 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (semi) (keys: 1, total key length: 4) (rows=1.00)
+            -> Table "DF" Full Scan (rows=2.00)
+            -> Record Buffer (record length: 65) (rows=2.00)
+                -> Table "DT" Full Scan (rows=2.00)
+
+TAG                    COUNT 
+====== ===================== 
+D1p                        2 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (semi) (keys: 2, total key length: 8) (rows=2000.00)
+            -> Table "L2" Full Scan (rows=2000.00)
+            -> Record Buffer (record length: 33) (rows=50000.00)
+                -> Table "T2" Full Scan (rows=50000.00)
+
+TAG                    COUNT     EXPECTED 
+====== ===================== ============ 
+M1                      2000         2000 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (anti) (keys: 2, total key length: 8) (rows=1.00)
+            -> Table "L2" Full Scan (rows=2000.00)
+            -> Record Buffer (record length: 33) (rows=50000.00)
+                -> Table "T2" Full Scan (rows=50000.00)
+
+TAG                    COUNT     EXPECTED 
+====== ===================== ============ 
+M2                         0            0 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (semi) (keys: 1, total key length: 4) (rows=18000.00)
+            -> Table "C" Full Scan (rows=18000.00)
+            -> Record Buffer (record length: 25) (rows=20000.00)
+                -> Table "P" Full Scan (rows=20000.00)
+
+TAG                    COUNT     EXPECTED 
+====== ===================== ============ 
+M3                     18000        18000 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (inner) (keys: 2, total key length: 8, counted streams: 1) (rows=9524.64)
+            -> Table "H2" Full Scan (rows=20000.00)
+            -> Record Buffer (record length: 33) (rows=1000.05)
+                -> Filter (rows=1000.05)
+                    -> Table "H1" Full Scan (rows=20000.00)
+
+TAG                    COUNT     EXPECTED 
+====== ===================== ============ 
+H1                     10000        10000 
+
+
+Select Expression
+    -> Nested Loop Join (semi) (rows=18000.00)
+        -> Table "C" Full Scan (rows=18000.00)
+        -> Filter (rows=1.00)
+            -> Table "P" Access By ID (rows=1.00)
+                -> Bitmap
+                    -> Index "RDB$PRIMARY3" Unique Scan
+
+Select Expression
+    -> Table "T0" Access By ID (rows=1.00) (cost=9.80..9.80)
+        -> Index "T0_A" Full Scan
+
+Select Expression
+    -> Filter (rows=1.00) (cost=8.80..8.80)
+        -> Table "T0" Access By ID (rows=1.00) (cost=8.80..8.80)
+            -> Index "T0_A" Range Scan (lower bound: 1/1)
+
+Select Expression
+    -> Filter (rows=1.00) (cost=2.79..2.79)
+        -> Condition (rows=1.00) (cost=2.50..2.79)
+            -> Table "T1" Full Scan (rows=1.00) (cost=2.00..2.00)
+            -> Table "T1" Access By ID (rows=1.00) (cost=3.00..3.58)
+                -> Bitmap
+                    -> Index "T1_A" Range Scan (full match)
+
+Select Expression
+    -> Sort (record length: 44, key length: 8) (rows=52.61) (cost=452.50..452.50)
+        -> Filter (rows=52.61) (cost=17.90..317.21)
+            -> Table "T" Access By ID (rows=52.61) (cost=12.10..317.21)
+                -> Bitmap
+                    -> Index "T_A" Range Scan (full match)
+
+Select Expression
+    -> Filter (rows=52.61) (cost=17.90..317.21)
+        -> Table "T" Access By ID (rows=52.61) (cost=12.10..317.21)
+            -> Bitmap
+                -> Index "T_A" Range Scan (full match)
+
+Select Expression
+    -> Filter (rows=100000.00) (cost=21.80..10.4K)
+        -> Table "T" Access By ID (rows=100000.00) (cost=21.70..10.4K)
+            -> Index "T_B" Full Scan
+                -> Bitmap
+                    -> Index "T_A" Range Scan (full match)
+
+##### rc=0
