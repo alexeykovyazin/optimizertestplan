@@ -1,0 +1,85 @@
+suite            queries not ok | before -> tip          | tip -> fixed          
+                                |  shape  legacy    text |  shape  legacy    text
+ceb-imdb-regen       121      0 |      0       0       0 |      0       0       0
+dsb-s1               230      0 |      0       0       0 |      0       0       0
+dsb-s2               235      0 |      0       0       0 |      0       0       0
+jcch-norm             22      0 |      0       0       0 |      1       0       1
+jcch-skew             22      0 |      0       0       0 |      1       0       1
+job                  113      0 |      0       0       0 |      0       0       0
+job-light             70      0 |      0       0       0 |      0       0       0
+changed: jcch-norm jcch_norm_05 rv9h -> rv9f
+    --- 
+    +++ 
+    @@ -4,3 +4,3 @@
+    -            -> Filter 
+    -                -> Hash Join (inner) (keys: 1, total key length: 4) 
+    -                    -> Nested Loop Join (inner) 
+    +            -> Hash Join (inner) (keys: 2, total key length: 8) 
+    +                -> Nested Loop Join (inner) 
+    +                    -> Hash Join (inner) (keys: 1, total key length: 4) 
+    @@ -9,7 +9,4 @@
+    -                                -> Hash Join (inner) (keys: 1, total key length: 4) 
+    -                                    -> Filter 
+    -                                        -> Table "ORDERS" Full Scan 
+    -                                    -> Record Buffer (record length: 33) 
+    -                                        -> Table "CUSTOMER" Full Scan 
+    -                                -> Record Buffer (record length: 129) 
+    -                                    -> Table "NATION" Full Scan 
+    +                                -> Filter 
+    +                                    -> Table "ORDERS" Full Scan 
+    +                                -> Record Buffer (record length: 33) 
+    +                                    -> Table "CUSTOMER" Full Scan 
+    @@ -17,8 +14,10 @@
+    -                                -> Filter 
+    -                                    -> Table "REGION" Full Scan 
+    -                        -> Filter 
+    -                            -> Table "LINEITEM" Access By ID 
+    -                                -> Bitmap
+    -                                    -> Index "LINEITEM_PK" Range Scan (partial match: 1/2)
+    -                    -> Record Buffer (record length: 33) 
+    -                        -> Table "SUPPLIER" Full Scan 
+    +                                -> Table "NATION" Full Scan 
+    +                        -> Record Buffer (record length: 129) 
+    +                            -> Filter 
+    +                                -> Table "REGION" Full Scan 
+    +                    -> Filter 
+    +                        -> Table "LINEITEM" Access By ID 
+    +                            -> Bitmap
+    +                                -> Index "LINEITEM_PK" Range Scan (partial match: 1/2)
+    +                -> Record Buffer (record length: 33) 
+    +                    -> Table "SUPPLIER" Full Scan 
+changed: jcch-skew jcch_skew_05 rv9h -> rv9f
+    --- 
+    +++ 
+    @@ -4,3 +4,3 @@
+    -            -> Filter 
+    -                -> Hash Join (inner) (keys: 1, total key length: 4) 
+    -                    -> Nested Loop Join (inner) 
+    +            -> Hash Join (inner) (keys: 2, total key length: 8) 
+    +                -> Nested Loop Join (inner) 
+    +                    -> Hash Join (inner) (keys: 1, total key length: 4) 
+    @@ -9,7 +9,4 @@
+    -                                -> Hash Join (inner) (keys: 1, total key length: 4) 
+    -                                    -> Filter 
+    -                                        -> Table "ORDERS" Full Scan 
+    -                                    -> Record Buffer (record length: 33) 
+    -                                        -> Table "CUSTOMER" Full Scan 
+    -                                -> Record Buffer (record length: 129) 
+    -                                    -> Table "NATION" Full Scan 
+    +                                -> Filter 
+    +                                    -> Table "ORDERS" Full Scan 
+    +                                -> Record Buffer (record length: 33) 
+    +                                    -> Table "CUSTOMER" Full Scan 
+    @@ -17,8 +14,10 @@
+    -                                -> Filter 
+    -                                    -> Table "REGION" Full Scan 
+    -                        -> Filter 
+    -                            -> Table "LINEITEM" Access By ID 
+    -                                -> Bitmap
+    -                                    -> Index "LINEITEM_PK" Range Scan (partial match: 1/2)
+    -                    -> Record Buffer (record length: 33) 
+    -                        -> Table "SUPPLIER" Full Scan 
+    +                                -> Table "NATION" Full Scan 
+    +                        -> Record Buffer (record length: 129) 
+    +                            -> Filter 
+    +                

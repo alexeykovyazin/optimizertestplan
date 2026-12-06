@@ -8,4 +8,8 @@
   (seconds, the median of the round medians), `rv9_cmp.py` makes it from `csv/`, `rv9.cmd` is the job,
   `q05_explain_tip_fixed.txt` is the only plan that changed.
 
+- `plans_sweep/` - the jobs `rv9d1` and `rv9d2` on the stand: the plans of DSB (465 queries), JCC-H (44) and the
+  IMDb suites (304) on the same three builds, prepare only. `rv9d_table.txt` is the comparison made by
+  `rv9d_cmp.py` from the `*.csv.gz` files: only the query 5 of JCC-H changes.
+
 The report: `../../REVIEW-commits-2026-12-06.md`.
