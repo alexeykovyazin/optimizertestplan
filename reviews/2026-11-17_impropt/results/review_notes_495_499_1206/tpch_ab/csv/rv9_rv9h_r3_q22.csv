@@ -1,0 +1,18 @@
+qid,suite,kind,status,exec_ms,rows,check,checksum,prepare_ms,plan_hash,plan,dplan,error
+tpch_22,tpch,prepare,ok,,,n/a,,26.1,md5:f43ed68e9300a1a190695dcefa18b2b5,"PLAN (CUSTSALE CUSTOMER NATURAL)
+PLAN SORT (HASH (CUSTSALE CUSTOMER NATURAL, CUSTSALE ORDERS NATURAL))","Sub-query (invariant)
+    -> Singularity Check (rows=1.00)
+        -> Aggregate (rows=1.00)
+            -> Filter (rows=71885.05)
+                -> Table ""CUSTOMER"" as ""CUSTSALE CUSTOMER"" Full Scan (rows=150000.00)
+Select Expression
+    -> Sort (record length: 70, key length: 16) (rows=150000.00)
+        -> Hash Aggregate (keys: 1, key length: 11, group length: 144) (rows=150000.00)
+            -> Hash Join (anti) (keys: 1, total key length: 4) (rows=17706.31)
+                -> Filter (rows=53033.01)
+                    -> Table ""CUSTOMER"" as ""CUSTSALE CUSTOMER"" Full Scan (rows=150000.00)
+                -> Record Buffer (record length: 25) (rows=1500000.00)
+                    -> Table ""ORDERS"" as ""CUSTSALE ORDERS"" Full Scan (rows=1500000.00)",
+tpch_22,tpch,measured,ok,579.9,5,MISMATCH,sha1:2599f376fbef6ec675aac37842768bb78b6cbf29,,md5:f43ed68e9300a1a190695dcefa18b2b5,,,
+tpch_22,tpch,measured,ok,546.5,5,MISMATCH,sha1:2599f376fbef6ec675aac37842768bb78b6cbf29,,md5:f43ed68e9300a1a190695dcefa18b2b5,,,
+tpch_22,tpch,measured,ok,549.2,5,MISMATCH,sha1:2599f376fbef6ec675aac37842768bb78b6cbf29,,md5:f43ed68e9300a1a190695dcefa18b2b5,,,

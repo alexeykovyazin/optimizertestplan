@@ -1,0 +1,31 @@
+conf8 made
+exp rv9 made
+swapped to rv9p 22:58:46,63
+rv9p r1 done 23:02:37,59
+swapped to rv9h 23:02:51,93
+rv9h r1 done 23:06:23,16
+swapped to rv9f 23:06:37,40
+rv9f r1 done 23:10:05,97
+swapped to rv9f 23:10:20,18
+rv9f r2 done 23:13:45,07
+swapped to rv9p 23:13:59,34
+rv9p r2 done 23:17:29,65
+swapped to rv9h 23:17:43,88
+rv9h r2 done 23:21:12,99
+swapped to rv9h 23:21:27,22
+rv9h r3 done 23:24:57,96
+swapped to rv9f 23:25:12,15
+rv9f r3 done 23:28:37,17
+swapped to rv9p 23:28:51,40
+rv9p r3 done 23:32:21,52
+swapped to rv9h 23:32:35,75
+rv9h slow done 23:33:25,43
+swapped to rv9f 23:33:39,61
+rv9f slow done 23:34:28,97
+swapped to rv9p 23:34:43,16
+rv9p slow done 23:35:33,11
+        STATE              : 1  STOPPED 
+RESTORED f2
+RESTORED conf
+23.11.2026  09:32    10ÿ125ÿ049ÿ856 imdb_fb5.fdb
+RV9DONE 23:35:54,53
