@@ -1,0 +1,127 @@
+
+A1                        1970 
+
+
+A2                        1959 
+
+
+A3                        4882 
+
+
+A4                          30 
+
+
+A5                          67 
+
+
+N1                        1500 
+
+
+P1                      1470 
+P2                      1470 
+
+
+P3                        1470 
+
+
+Select Expression
+    -> Table "RDB$DATABASE" Full Scan (cost=1.00..1.00)
+
+Select Expression
+    -> First N Records (cost=7.00..7.00)
+        -> Skip N Records (cost=7.00..3.06K)
+            -> Table "T1" Full Scan (cost=3.00..3.06K)
+
+Select Expression
+    -> Table "RDB$DATABASE" Full Scan (cost=1.00..1.00)
+
+Sub-query
+    -> First N Records (cost=17.90..17.90)
+        -> Filter (cost=17.90..36.47)
+            -> Table "T2" Access By ID (cost=12.10..36.47)
+                -> Bitmap
+                    -> Index "T2_T1" Range Scan (full match)
+Select Expression
+    -> Filter (cost=5.00..3.06K)
+        -> Table "T1" Full Scan (cost=3.00..3.06K)
+
+Select Expression
+    -> Table "RDB$DATABASE" Full Scan (cost=1.00..1.00)
+
+Select Expression
+    -> Skip N Records (cost=12.7K..12.7K)
+        -> Sort (record length: 44, key length: 8) (cost=12.7K..12.7K)
+            -> Table "T1" Full Scan (cost=3.00..3.06K)
+
+Select Expression
+    -> Table "RDB$DATABASE" Full Scan (cost=1.00..1.00)
+
+Select Expression
+    -> Aggregate (cost=9.91K..9.91K)
+        -> First N Records (cost=9.90K..9.90K)
+            -> Top N Sort (top: 5, record length: 28, key length: 8) (cost=9.90K..9.90K)
+                -> Table "T1" Full Scan (cost=3.00..3.06K)
+
+W1                           0 
+
+Current memory = 20915920
+Delta memory = 25040
+Max memory = 33904480
+Elapsed time = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 84
+
+W2                           0 
+
+Current memory = 20942736
+Delta memory = 26816
+Max memory = 33904480
+Elapsed time = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 60
+
+A1                        1970 
+
+
+A2                        1959 
+
+
+A3                        4882 
+
+
+A4                          30 
+
+
+A5                          67 
+
+
+A1                        1970 
+
+
+A2                        1959 
+
+
+A3                        4882 
+
+
+A4                          30 
+
+
+A5                          67 
+
+
+N1                        1500 
+
+
+P1                      1470 
+P2                      1470 
+
+
+P3                        1470 
+
+
+##### rc=0

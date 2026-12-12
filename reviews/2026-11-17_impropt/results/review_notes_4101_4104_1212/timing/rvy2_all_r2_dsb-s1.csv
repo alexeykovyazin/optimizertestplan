@@ -1,0 +1,533 @@
+qid,suite,kind,status,exec_ms,rows,check,checksum,prepare_ms,plan_hash,plan,dplan,error
+dsb_010_01,dsb-s1,prepare,ok,,,n/a,,61.6,md5:30d42c93bf1ad270c01dd2faf8c3e2aa,"PLAN JOIN (ITEM NATURAL, WEB_SALES INDEX (WEB_SALES_PK), DATE_DIM INDEX (DATE_DIM_PK))
+PLAN JOIN (ITEM NATURAL, CATALOG_SALES INDEX (CATALOG_SALES_PK), DATE_DIM INDEX (DATE_DIM_PK))
+PLAN SORT (JOIN (HASH (HASH (C NATURAL, CA NATURAL), HASH (JOIN (ITEM NATURAL, STORE_SALES INDEX (STORE_SALES_PK)), DATE_DIM NATURAL)), CUSTOMER_DEMOGRAPHICS INDEX (CUSTOMER_DEMOGRAPHICS_PK)))","Sub-query
+    -> Nested Loop Join (inner) (rows=1.00)
+        -> Filter (rows=1167.73)
+            -> Table ""ITEM"" Full Scan (rows=18000.00)
+        -> Filter (rows=0.000236)
+            -> Table ""WEB_SALES"" Access By ID (rows=39.68)
+                -> Bitmap
+                    -> Index ""WEB_SALES_PK"" Range Scan (partial match: 1/2)
+        -> Filter (rows=0.002888)
+            -> Table ""DATE_DIM"" Access By ID (rows=1.00)
+                -> Bitmap
+                    -> Index ""DATE_DIM_PK"" Unique Scan
+Sub-query
+    -> Nested Loop Join (inner) (rows=1.00)
+        -> Filter (rows=1167.73)
+            -> Table ""ITEM"" Full Scan (rows=18000.00)
+        -> Filter (rows=0.000470)
+            -> Table ""CATALOG_SALES"" Access By ID (rows=79.36)
+                -> Bitmap
+                    -> Index ""CATALOG_SALES_PK"" Range Scan (partial match: 1/2)
+        -> Filter (rows=0.002888)
+            -> Table ""DATE_DIM"" Access By ID (rows=1.00)
+                -> Bitmap
+                    -> Index ""DATE_DIM_PK"" Unique Scan
+Select Expression
+    -> First N Records (rows=1.00)
+        -> Top N Sort (top: 100, record length: 212, key length: 176) (rows=1.00)
+            -> Hash Aggregate (keys: 8, key length: 160, group length: 112) (rows=1.00)
+                -> Nested Loop Join (inner) (rows=1.00)
+                    -> Hash Join (semi) (keys: 1, total key length: 4) (rows=1.00)
+                        -> Filter (rows=53.80)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=71.74)
+                                -> Filter (rows=12897.00)
+                                    -> Table ""CUSTOMER"" as ""C"" Full Scan (rows=100000.00)
+                                -> Record Buffer (record length: 153) (rows=278.11)
+                                    -> Filter (rows=278.11)
+                                        -> Table ""CUSTOMER_ADDRESS"" as ""CA"" Full Scan (rows=50000.00)
+                        -> Record Buffer (record length: 299) (rows=189.41)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=189.41)
+                                -> Nested Loop Join (inner) (rows=65588.62)
+                                    -> Filter (rows=1167.73)
+                                        -> Table ""ITEM"" Full Scan (rows=18000.00)
+                                    -> Filter (rows=56.17)
+                                        -> Table ""STORE_SALES"" Access By ID (rows=158.87)
+                                            -> Bitmap
+                                                -> Index ""STORE_SALES_PK"" Range Scan (partial match: 1/2)
+                                -> Record Buffer (record length: 33) (rows=210.95)
+                                    -> Filter (rows=210.95)
+                                        -> Table ""DATE_DIM"" Full Scan (rows=73049.00)
+                    -> Filter (rows=0.27)
+                        -> Table ""CUSTOMER_DEMOGRAPHICS"" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index ""CUSTOMER_DEMOGRAPHICS_PK"" Unique Scan",
+dsb_010_01,dsb-s1,measured,ok,4362.1,0,MISMATCH,sha1:da39a3ee5e6b4b0d3255bfef95601890afd80709,,md5:30d42c93bf1ad270c01dd2faf8c3e2aa,,,
+dsb_010_01,dsb-s1,measured,ok,4371.0,0,MISMATCH,sha1:da39a3ee5e6b4b0d3255bfef95601890afd80709,,md5:30d42c93bf1ad270c01dd2faf8c3e2aa,,,
+dsb_010_01,dsb-s1,measured,ok,4333.9,0,MISMATCH,sha1:da39a3ee5e6b4b0d3255bfef95601890afd80709,,md5:30d42c93bf1ad270c01dd2faf8c3e2aa,,,
+dsb_010_03,dsb-s1,prepare,ok,,,n/a,,56.9,md5:30d42c93bf1ad270c01dd2faf8c3e2aa,"PLAN JOIN (ITEM NATURAL, WEB_SALES INDEX (WEB_SALES_PK), DATE_DIM INDEX (DATE_DIM_PK))
+PLAN JOIN (ITEM NATURAL, CATALOG_SALES INDEX (CATALOG_SALES_PK), DATE_DIM INDEX (DATE_DIM_PK))
+PLAN SORT (JOIN (HASH (HASH (C NATURAL, CA NATURAL), HASH (JOIN (ITEM NATURAL, STORE_SALES INDEX (STORE_SALES_PK)), DATE_DIM NATURAL)), CUSTOMER_DEMOGRAPHICS INDEX (CUSTOMER_DEMOGRAPHICS_PK)))","Sub-query
+    -> Nested Loop Join (inner) (rows=1.00)
+        -> Filter (rows=1088.29)
+            -> Table ""ITEM"" Full Scan (rows=18000.00)
+        -> Filter (rows=0.000236)
+            -> Table ""WEB_SALES"" Access By ID (rows=39.68)
+                -> Bitmap
+                    -> Index ""WEB_SALES_PK"" Range Scan (partial match: 1/2)
+        -> Filter (rows=0.002896)
+            -> Table ""DATE_DIM"" Access By ID (rows=1.00)
+                -> Bitmap
+                    -> Index ""DATE_DIM_PK"" Unique Scan
+Sub-query
+    -> Nested Loop Join (inner) (rows=1.00)
+        -> Filter (rows=1088.29)
+            -> Table ""ITEM"" Full Scan (rows=18000.00)
+        -> Filter (rows=0.000470)
+            -> Table ""CATALOG_SALES"" Access By ID (rows=79.36)
+                -> Bitmap
+                    -> Index ""CATALOG_SALES_PK"" Range Scan (partial match: 1/2)
+        -> Filter (rows=0.002896)
+            -> Table ""DATE_DIM"" Access By ID (rows=1.00)
+                -> Bitmap
+                    -> Index ""DATE_DIM_PK"" Unique Scan
+Select Expression
+    -> First N Records (rows=1.00)
+        -> Top N Sort (top: 100, record length: 212, key length: 176) (rows=1.00)
+            -> Hash Aggregate (keys: 8, key length: 160, group length: 112) (rows=1.00)
+                -> Nested Loop Join (inner) (rows=1.00)
+                    -> Hash Join (semi) (keys: 1, total key length: 4) (rows=1.00)
+                        -> Filter (rows=41.70)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=55.60)
+                                -> Filter (rows=28702.00)
+                                    -> Table ""CUSTOMER"" as ""C"" Full Scan (rows=100000.00)
+                                -> Record Buffer (record length: 153) (rows=96.85)
+                                    -> Filter (rows=96.85)
+                                        -> Table ""CUSTOMER_ADDRESS"" as ""CA"" Full Scan (rows=50000.00)
+                        -> Record Buffer (record length: 299) (rows=177.01)
+                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=177.01)
+                                -> Nested Loop Join (inner) (rows=61127.00)
+                                    -> Filter (rows=1088.29)
+                                        -> Table ""ITEM"" Full Scan (rows=18000.00)
+                                    -> Filter (rows=56.17)
+                                        -> Table ""STORE_SALES"" Access By ID (rows=158.87)
+                                            -> Bitmap
+                                                -> Index ""STORE_SALES_PK"" Range Scan (partial match: 1/2)
+                                -> Record Buffer (record length: 33) (rows=211.53)
+                                    -> Filter (rows=211.53)
+                                        -> Table ""DATE_DIM"" Full Scan (rows=73049.00)
+                    -> Filter (rows=0.27)
+                        -> Table ""CUSTOMER_DEMOGRAPHICS"" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index ""CUSTOMER_DEMOGRAPHICS_PK"" Unique Scan",
+dsb_010_03,dsb-s1,measured,ok,3083.4,0,MISMATCH,sha1:da39a3ee5e6b4b0d3255bfef95601890afd80709,,md5:30d42c93bf1ad270c01dd2faf8c3e2aa,,,
+dsb_010_03,dsb-s1,measured,ok,2952.1,0,MISMATCH,sha1:da39a3ee5e6b4b0d3255bfef95601890afd80709,,md5:30d42c93bf1ad270c01dd2faf8c3e2aa,,,
+dsb_010_03,dsb-s1,measured,ok,2986.3,0,MISMATCH,sha1:da39a3ee5e6b4b0d3255bfef95601890afd80709,,md5:30d42c93bf1ad270c01dd2faf8c3e2aa,,,
+dsb_023_01,dsb-s1,prepare,ok,,,n/a,,50.3,md5:df22a85fa78b1c8f6fc45f0d66de9f7d,"PLAN JOIN (HASH (TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 STORE_SALES NATURAL, TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 DATE_DIM NATURAL), TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 CUSTOMER INDEX (CUSTOMER_PK))
+PLAN JOIN (HASH (TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 STORE_SALES NATURAL, TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 DATE_DIM NATURAL), TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 CUSTOMER INDEX (CUSTOMER_PK))
+PLAN (JOIN (HASH (HASH (TMP2 CATALOG_SALES NATURAL, TMP2 DATE_DIM NATURAL), HASH (TMP2 BEST_SS_CUSTOMER STORE_SALES NATURAL, TMP2 BEST_SS_CUSTOMER CUSTOMER NATURAL)), JOIN (JOIN (TMP2 FREQUENT_SS_ITEMS ITEM INDEX (ITEM_PK), TMP2 FREQUENT_SS_ITEMS STORE_SALES INDEX (STORE_SALES_PK)), TMP2 FREQUENT_SS_ITEMS DATE_DIM INDEX (DATE_DIM_PK))), JOIN (HASH (HASH (TMP2 WEB_SALES NATURAL, TMP2 DATE_DIM NATURAL), HASH (TMP2 BEST_SS_CUSTOMER STORE_SALES NATURAL, TMP2 BEST_SS_CUSTOMER CUSTOMER NATURAL)), JOIN (JOIN (TMP2 FREQUENT_SS_ITEMS ITEM INDEX (ITEM_PK), TMP2 FREQUENT_SS_ITEMS STORE_SALES INDEX (STORE_SALES_PK)), TMP2 FREQUENT_SS_ITEMS DATE_DIM INDEX (DATE_DIM_PK))))","Sub-query (invariant)
+    -> Singularity Check (rows=1.00)
+        -> Aggregate (rows=1.00)
+            -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=959.31)
+                -> Nested Loop Join (inner) (rows=959.31)
+                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=959.31)
+                        -> Filter (rows=201071.99)
+                            -> Table ""STORE_SALES"" as ""TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 STORE_SALES"" Full Scan (rows=2880404.00)
+                        -> Record Buffer (record length: 33) (rows=365.00)
+                            -> Filter (rows=365.00)
+                                -> Table ""DATE_DIM"" as ""TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 DATE_DIM"" Full Scan (rows=73049.00)
+                    -> Filter (rows=1.00)
+                        -> Table ""CUSTOMER"" as ""TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 CUSTOMER"" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index ""CUSTOMER_PK"" Unique Scan
+Sub-query (invariant)
+    -> Singularity Check (rows=1.00)
+        -> Aggregate (rows=1.00)
+            -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=959.31)
+                -> Nested Loop Join (inner) (rows=959.31)
+                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=959.31)
+                        -> Filter (rows=201071.99)
+                            -> Table ""STORE_SALES"" as ""TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 STORE_SALES"" Full Scan (rows=2880404.00)
+                        -> Record Buffer (record length: 33) (rows=365.00)
+                            -> Filter (rows=365.00)
+                                -> Table ""DATE_DIM"" as ""TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 DATE_DIM"" Full Scan (rows=73049.00)
+                    -> Filter (rows=1.00)
+                        -> Table ""CUSTOMER"" as ""TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 CUSTOMER"" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index ""CUSTOMER_PK"" Unique Scan
+Select Expression
+    -> First N Records (rows=1.00)
+        -> Aggregate (rows=1.00)
+            -> Union (rows=75.91)
+                -> Nested Loop Join (semi) (rows=61.26)
+                    -> Hash Join (semi) (keys: 1, total key length: 4) (rows=122.51)
+                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=245.03)
+                            -> Filter (rows=169174.75)
+                                -> Table ""CATALOG_SALES"" as ""TMP2 CATALOG_SALES"" Full Scan (rows=1438815.00)
+                            -> Record Buffer (record length: 33) (rows=106.34)
+                                -> Filter (rows=106.34)
+                                    -> Table ""DATE_DIM"" as ""TMP2 DATE_DIM"" Full Scan (rows=73049.00)
+                        -> Record Buffer (record length: 41) (rows=50000.00)
+                            -> Filter (rows=50000.00)
+                                -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=100000.00)
+                                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=250941.98)
+                                        -> Table ""STORE_SALES"" as ""TMP2 BEST_SS_CUSTOMER STORE_SALES"" Full Scan (rows=2880404.00)
+                                        -> Record Buffer (record length: 33) (rows=9123.00)
+                                            -> Filter (rows=9123.00)
+                                                -> Table ""CUSTOMER"" as ""TMP2 BEST_SS_CUSTOMER CUSTOMER"" Full Scan (rows=100000.00)
+                    -> Filter (rows=1.00)
+                        -> Filter (rows=1.00)
+                            -> Hash Aggregate (keys: 3, key length: 133, group length: 88) (rows=1.00)
+                                -> Nested Loop Join (inner) (rows=1.00)
+                                    -> Nested Loop Join (inner) (rows=18.12)
+                                        -> Filter (rows=0.11)
+                                            -> Table ""ITEM"" as ""TMP2 FREQUENT_SS_ITEMS ITEM"" Access By ID (rows=1.00)
+                                                -> Bitmap
+                                                    -> Index ""ITEM_PK"" Unique Scan
+                                        -> Filter (rows=158.87)
+                                            -> Table ""STORE_SALES"" as ""TMP2 FREQUENT_SS_ITEMS STORE_SALES"" Access By ID (rows=158.87)
+                                                -> Bitmap
+                                                    -> Index ""STORE_SALES_PK"" Range Scan (partial match: 1/2)
+                                    -> Filter (rows=0.004997)
+                                        -> Table ""DATE_DIM"" as ""TMP2 FREQUENT_SS_ITEMS DATE_DIM"" Access By ID (rows=1.00)
+                                            -> Bitmap
+                                                -> Index ""DATE_DIM_PK"" Unique Scan
+                -> Nested Loop Join (semi) (rows=14.65)
+                    -> Hash Join (semi) (keys: 1, total key length: 4) (rows=29.30)
+                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=58.59)
+                            -> Filter (rows=40262.58)
+                                -> Table ""WEB_SALES"" as ""TMP2 WEB_SALES"" Full Scan (rows=719384.00)
+                            -> Record Buffer (record length: 33) (rows=106.34)
+                                -> Filter (rows=106.34)
+                                    -> Table ""DATE_DIM"" as ""TMP2 DATE_DIM"" Full Scan (rows=73049.00)
+                        -> Record Buffer (record length: 41) (rows=50000.00)
+                            -> Filter (rows=50000.00)
+                                -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=100000.00)
+                                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=250941.98)
+                                        -> Table ""STORE_SALES"" as ""TMP2 BEST_SS_CUSTOMER STORE_SALES"" Full Scan (rows=2880404.00)
+                                        -> Record Buffer (record length: 33) (rows=9123.00)
+                                            -> Filter (rows=9123.00)
+                                                -> Table ""CUSTOMER"" as ""TMP2 BEST_SS_CUSTOMER CUSTOMER"" Full Scan (rows=100000.00)
+                    -> Filter (rows=1.00)
+                        -> Filter (rows=1.00)
+                            -> Hash Aggregate (keys: 3, key length: 133, group length: 88) (rows=1.00)
+                                -> Nested Loop Join (inner) (rows=1.00)
+                                    -> Nested Loop Join (inner) (rows=18.12)
+                                        -> Filter (rows=0.11)
+                                            -> Table ""ITEM"" as ""TMP2 FREQUENT_SS_ITEMS ITEM"" Access By ID (rows=1.00)
+                                                -> Bitmap
+                                                    -> Index ""ITEM_PK"" Unique Scan
+                                        -> Filter (rows=158.87)
+                                            -> Table ""STORE_SALES"" as ""TMP2 FREQUENT_SS_ITEMS STORE_SALES"" Access By ID (rows=158.87)
+                                                -> Bitmap
+                                                    -> Index ""STORE_SALES_PK"" Range Scan (partial match: 1/2)
+                                    -> Filter (rows=0.004997)
+                                        -> Table ""DATE_DIM"" as ""TMP2 FREQUENT_SS_ITEMS DATE_DIM"" Access By ID (rows=1.00)
+                                            -> Bitmap
+                                                -> Index ""DATE_DIM_PK"" Unique Scan",
+dsb_023_01,dsb-s1,measured,ok,2804.0,1,MISMATCH,sha1:1de3db31db2e8d9306cd069653740d89ef66bbfe,,md5:df22a85fa78b1c8f6fc45f0d66de9f7d,,,
+dsb_023_01,dsb-s1,measured,ok,2743.8,1,MISMATCH,sha1:1de3db31db2e8d9306cd069653740d89ef66bbfe,,md5:df22a85fa78b1c8f6fc45f0d66de9f7d,,,
+dsb_023_01,dsb-s1,measured,ok,2740.9,1,MISMATCH,sha1:1de3db31db2e8d9306cd069653740d89ef66bbfe,,md5:df22a85fa78b1c8f6fc45f0d66de9f7d,,,
+dsb_023_03,dsb-s1,prepare,ok,,,n/a,,50.3,md5:df22a85fa78b1c8f6fc45f0d66de9f7d,"PLAN JOIN (HASH (TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 STORE_SALES NATURAL, TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 DATE_DIM NATURAL), TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 CUSTOMER INDEX (CUSTOMER_PK))
+PLAN JOIN (HASH (TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 STORE_SALES NATURAL, TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 DATE_DIM NATURAL), TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 CUSTOMER INDEX (CUSTOMER_PK))
+PLAN (JOIN (HASH (HASH (TMP2 CATALOG_SALES NATURAL, TMP2 DATE_DIM NATURAL), HASH (TMP2 BEST_SS_CUSTOMER STORE_SALES NATURAL, TMP2 BEST_SS_CUSTOMER CUSTOMER NATURAL)), JOIN (JOIN (TMP2 FREQUENT_SS_ITEMS ITEM INDEX (ITEM_PK), TMP2 FREQUENT_SS_ITEMS STORE_SALES INDEX (STORE_SALES_PK)), TMP2 FREQUENT_SS_ITEMS DATE_DIM INDEX (DATE_DIM_PK))), JOIN (HASH (HASH (TMP2 WEB_SALES NATURAL, TMP2 DATE_DIM NATURAL), HASH (TMP2 BEST_SS_CUSTOMER STORE_SALES NATURAL, TMP2 BEST_SS_CUSTOMER CUSTOMER NATURAL)), JOIN (JOIN (TMP2 FREQUENT_SS_ITEMS ITEM INDEX (ITEM_PK), TMP2 FREQUENT_SS_ITEMS STORE_SALES INDEX (STORE_SALES_PK)), TMP2 FREQUENT_SS_ITEMS DATE_DIM INDEX (DATE_DIM_PK))))","Sub-query (invariant)
+    -> Singularity Check (rows=1.00)
+        -> Aggregate (rows=1.00)
+            -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=1343.41)
+                -> Nested Loop Join (inner) (rows=1343.41)
+                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1343.41)
+                        -> Filter (rows=284396.53)
+                            -> Table ""STORE_SALES"" as ""TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 STORE_SALES"" Full Scan (rows=2880404.00)
+                        -> Record Buffer (record length: 33) (rows=361.39)
+                            -> Filter (rows=361.39)
+                                -> Table ""DATE_DIM"" as ""TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 DATE_DIM"" Full Scan (rows=73049.00)
+                    -> Filter (rows=1.00)
+                        -> Table ""CUSTOMER"" as ""TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 CUSTOMER"" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index ""CUSTOMER_PK"" Unique Scan
+Sub-query (invariant)
+    -> Singularity Check (rows=1.00)
+        -> Aggregate (rows=1.00)
+            -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=1343.41)
+                -> Nested Loop Join (inner) (rows=1343.41)
+                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1343.41)
+                        -> Filter (rows=284396.53)
+                            -> Table ""STORE_SALES"" as ""TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 STORE_SALES"" Full Scan (rows=2880404.00)
+                        -> Record Buffer (record length: 33) (rows=361.39)
+                            -> Filter (rows=361.39)
+                                -> Table ""DATE_DIM"" as ""TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 DATE_DIM"" Full Scan (rows=73049.00)
+                    -> Filter (rows=1.00)
+                        -> Table ""CUSTOMER"" as ""TMP2 BEST_SS_CUSTOMER MAX_STORE_SALES TMP1 CUSTOMER"" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index ""CUSTOMER_PK"" Unique Scan
+Select Expression
+    -> First N Records (rows=1.00)
+        -> Aggregate (rows=1.00)
+            -> Union (rows=96.45)
+                -> Nested Loop Join (semi) (rows=55.35)
+                    -> Hash Join (semi) (keys: 1, total key length: 4) (rows=110.71)
+                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=221.42)
+                            -> Filter (rows=154401.34)
+                                -> Table ""CATALOG_SALES"" as ""TMP2 CATALOG_SALES"" Full Scan (rows=1438815.00)
+                            -> Record Buffer (record length: 33) (rows=105.28)
+                                -> Filter (rows=105.28)
+                                    -> Table ""DATE_DIM"" as ""TMP2 DATE_DIM"" Full Scan (rows=73049.00)
+                        -> Record Buffer (record length: 41) (rows=50000.00)
+                            -> Filter (rows=50000.00)
+                                -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=100000.00)
+                                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=213615.63)
+                                        -> Table ""STORE_SALES"" as ""TMP2 BEST_SS_CUSTOMER STORE_SALES"" Full Scan (rows=2880404.00)
+                                        -> Record Buffer (record length: 33) (rows=7766.00)
+                                            -> Filter (rows=7766.00)
+                                                -> Table ""CUSTOMER"" as ""TMP2 BEST_SS_CUSTOMER CUSTOMER"" Full Scan (rows=100000.00)
+                    -> Filter (rows=1.00)
+                        -> Filter (rows=1.00)
+                            -> Hash Aggregate (keys: 3, key length: 133, group length: 88) (rows=1.00)
+                                -> Nested Loop Join (inner) (rows=1.00)
+                                    -> Nested Loop Join (inner) (rows=17.67)
+                                        -> Filter (rows=0.11)
+                                            -> Table ""ITEM"" as ""TMP2 FREQUENT_SS_ITEMS ITEM"" Access By ID (rows=1.00)
+                                                -> Bitmap
+                                                    -> Index ""ITEM_PK"" Unique Scan
+                                        -> Filter (rows=158.87)
+                                            -> Table ""STORE_SALES"" as ""TMP2 FREQUENT_SS_ITEMS STORE_SALES"" Access By ID (rows=158.87)
+                                                -> Bitmap
+                                                    -> Index ""STORE_SALES_PK"" Range Scan (partial match: 1/2)
+                                    -> Filter (rows=0.004947)
+                                        -> Table ""DATE_DIM"" as ""TMP2 FREQUENT_SS_ITEMS DATE_DIM"" Access By ID (rows=1.00)
+                                            -> Bitmap
+                                                -> Index ""DATE_DIM_PK"" Unique Scan
+                -> Nested Loop Join (semi) (rows=41.09)
+                    -> Hash Join (semi) (keys: 1, total key length: 4) (rows=82.18)
+                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=164.37)
+                            -> Filter (rows=114073.31)
+                                -> Table ""WEB_SALES"" as ""TMP2 WEB_SALES"" Full Scan (rows=719384.00)
+                            -> Record Buffer (record length: 33) (rows=105.28)
+                                -> Filter (rows=105.28)
+                                    -> Table ""DATE_DIM"" as ""TMP2 DATE_DIM"" Full Scan (rows=73049.00)
+                        -> Record Buffer (record length: 41) (rows=50000.00)
+                            -> Filter (rows=50000.00)
+                                -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=100000.00)
+                                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=213615.63)
+                                        -> Table ""STORE_SALES"" as ""TMP2 BEST_SS_CUSTOMER STORE_SALES"" Full Scan (rows=2880404.00)
+                                        -> Record Buffer (record length: 33) (rows=7766.00)
+                                            -> Filter (rows=7766.00)
+                                                -> Table ""CUSTOMER"" as ""TMP2 BEST_SS_CUSTOMER CUSTOMER"" Full Scan (rows=100000.00)
+                    -> Filter (rows=1.00)
+                        -> Filter (rows=1.00)
+                            -> Hash Aggregate (keys: 3, key length: 133, group length: 88) (rows=1.00)
+                                -> Nested Loop Join (inner) (rows=1.00)
+                                    -> Nested Loop Join (inner) (rows=17.67)
+                                        -> Filter (rows=0.11)
+                                            -> Table ""ITEM"" as ""TMP2 FREQUENT_SS_ITEMS ITEM"" Access By ID (rows=1.00)
+                                                -> Bitmap
+                                                    -> Index ""ITEM_PK"" Unique Scan
+                                        -> Filter (rows=158.87)
+                                            -> Table ""STORE_SALES"" as ""TMP2 FREQUENT_SS_ITEMS STORE_SALES"" Access By ID (rows=158.87)
+                                                -> Bitmap
+                                                    -> Index ""STORE_SALES_PK"" Range Scan (partial match: 1/2)
+                                    -> Filter (rows=0.004947)
+                                        -> Table ""DATE_DIM"" as ""TMP2 FREQUENT_SS_ITEMS DATE_DIM"" Access By ID (rows=1.00)
+                                            -> Bitmap
+                                                -> Index ""DATE_DIM_PK"" Unique Scan",
+dsb_023_03,dsb-s1,measured,ok,2972.5,1,MISMATCH,sha1:1de3db31db2e8d9306cd069653740d89ef66bbfe,,md5:df22a85fa78b1c8f6fc45f0d66de9f7d,,,
+dsb_023_03,dsb-s1,measured,ok,2955.8,1,MISMATCH,sha1:1de3db31db2e8d9306cd069653740d89ef66bbfe,,md5:df22a85fa78b1c8f6fc45f0d66de9f7d,,,
+dsb_023_03,dsb-s1,measured,ok,2989.6,1,MISMATCH,sha1:1de3db31db2e8d9306cd069653740d89ef66bbfe,,md5:df22a85fa78b1c8f6fc45f0d66de9f7d,,,
+dsb_064_01,dsb-s1,prepare,ok,,,n/a,,71.7,md5:4dba99fb621ed8d4e1973b3b6a79416e,"PLAN SORT (HASH (JOIN (JOIN (HASH (JOIN (HASH (HASH (JOIN (CS1 ITEM NATURAL, CS1 STORE_RETURNS INDEX (STORE_RETURNS_PK), CS1 STORE_SALES INDEX (STORE_SALES_PK)), CS1 STORE NATURAL), CS1 PROMOTION NATURAL), CS1 HD1 INDEX (HOUSEHOLD_DEMOGRAPHICS_PK)), CS1 IB1 NATURAL), CS1 AD1 INDEX (CUSTOMER_ADDRESS_PK), CS1 D1 INDEX (DATE_DIM_PK), CS1 CUSTOMER INDEX (CUSTOMER_PK), CS1 HD2 INDEX (HOUSEHOLD_DEMOGRAPHICS_PK), CS1 IB2 INDEX (INCOME_BAND_PK), CS1 AD2 INDEX (CUSTOMER_ADDRESS_PK), CS1 D2 INDEX (DATE_DIM_PK), CS1 D3 INDEX (DATE_DIM_PK), CS1 CD1 INDEX (CUSTOMER_DEMOGRAPHICS_PK), CS1 CD2 INDEX (CUSTOMER_DEMOGRAPHICS_PK)), JOIN (CS1 CS_UI CATALOG_RETURNS ORDER CATALOG_RETURNS_PK, CS1 CS_UI CATALOG_SALES INDEX (CATALOG_SALES_PK))), JOIN (JOIN (HASH (JOIN (HASH (HASH (JOIN (CS2 ITEM NATURAL, CS2 STORE_RETURNS INDEX (STORE_RETURNS_PK), CS2 STORE_SALES INDEX (STORE_SALES_PK)), CS2 STORE NATURAL), CS2 PROMOTION NATURAL), CS2 HD1 INDEX (HOUSEHOLD_DEMOGRAPHICS_PK)), CS2 IB1 NATURAL), CS2 AD1 INDEX (CUSTOMER_ADDRESS_PK), CS2 D1 INDEX (DATE_DIM_PK), CS2 CUSTOMER INDEX (CUSTOMER_PK), CS2 HD2 INDEX (HOUSEHOLD_DEMOGRAPHICS_PK), CS2 IB2 INDEX (INCOME_BAND_PK), CS2 AD2 INDEX (CUSTOMER_ADDRESS_PK), CS2 D2 INDEX (DATE_DIM_PK), CS2 D3 INDEX (DATE_DIM_PK), CS2 CD1 INDEX (CUSTOMER_DEMOGRAPHICS_PK), CS2 CD2 INDEX (CUSTOMER_DEMOGRAPHICS_PK)), JOIN (CS2 CS_UI CATALOG_RETURNS ORDER CATALOG_RETURNS_PK, CS2 CS_UI CATALOG_SALES INDEX (CATALOG_SALES_PK)))))","Select Expression
+    -> Sort (record length: 3342, key length: 448) (rows=1.00)
+        -> Filter (rows=1.00)
+            -> Hash Join (inner) (keys: 3, total key length: 244) (rows=1.00)
+                -> Filter (rows=1.00)
+                    -> Hash Aggregate (keys: 14, key length: 1410, group length: 312) (rows=1.00)
+                        -> Nested Loop Join (inner) (rows=1.00)
+                            -> Nested Loop Join (inner) (rows=1.00)
+                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=502.66)
+                                    -> Nested Loop Join (inner) (rows=502.66)
+                                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=502.66)
+                                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1675.23)
+                                                -> Nested Loop Join (inner) (rows=1675.23)
+                                                    -> Filter (rows=195.27)
+                                                        -> Table ""ITEM"" as ""CS1 ITEM"" Full Scan (rows=18000.00)
+                                                    -> Filter (rows=39.72)
+                                                        -> Table ""STORE_RETURNS"" as ""CS1 STORE_RETURNS"" Access By ID (rows=39.72)
+                                                            -> Bitmap
+                                                                -> Index ""STORE_RETURNS_PK"" Range Scan (partial match: 1/2)
+                                                    -> Filter (rows=0.22)
+                                                        -> Table ""STORE_SALES"" as ""CS1 STORE_SALES"" Access By ID (rows=1.00)
+                                                            -> Bitmap
+                                                                -> Index ""STORE_SALES_PK"" Unique Scan
+                                                -> Record Buffer (record length: 273) (rows=12.00)
+                                                    -> Table ""STORE"" as ""CS1 STORE"" Full Scan (rows=12.00)
+                                            -> Record Buffer (record length: 41) (rows=90.02)
+                                                -> Filter (rows=90.02)
+                                                    -> Table ""PROMOTION"" as ""CS1 PROMOTION"" Full Scan (rows=300.00)
+                                        -> Filter (rows=1.00)
+                                            -> Table ""HOUSEHOLD_DEMOGRAPHICS"" as ""CS1 HD1"" Access By ID (rows=1.00)
+                                                -> Bitmap
+                                                    -> Index ""HOUSEHOLD_DEMOGRAPHICS_PK"" Unique Scan
+                                    -> Record Buffer (record length: 25) (rows=20.00)
+                                        -> Table ""INCOME_BAND"" as ""CS1 IB1"" Full Scan (rows=20.00)
+                                -> Filter (rows=1.00)
+                                    -> Table ""CUSTOMER_ADDRESS"" as ""CS1 AD1"" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index ""CUSTOMER_ADDRESS_PK"" Unique Scan
+                                -> Filter (rows=0.004997)
+                                    -> Table ""DATE_DIM"" as ""CS1 D1"" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index ""DATE_DIM_PK"" Unique Scan
+                                -> Filter (rows=1.00)
+                                    -> Table ""CUSTOMER"" as ""CS1 CUSTOMER"" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index ""CUSTOMER_PK"" Unique Scan
+                                -> Filter (rows=1.00)
+                                    -> Table ""HOUSEHOLD_DEMOGRAPHICS"" as ""CS1 HD2"" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index ""HOUSEHOLD_DEMOGRAPHICS_PK"" Unique Scan
+                                -> Filter (rows=1.00)
+                                    -> Table ""INCOME_BAND"" as ""CS1 IB2"" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index ""INCOME_BAND_PK"" Unique Scan
+                                -> Filter (rows=0.059720)
+                                    -> Table ""CUSTOMER_ADDRESS"" as ""CS1 AD2"" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index ""CUSTOMER_ADDRESS_PK"" Unique Scan
+                                -> Filter (rows=1.00)
+                                    -> Table ""DATE_DIM"" as ""CS1 D2"" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index ""DATE_DIM_PK"" Unique Scan
+                                -> Filter (rows=1.00)
+                                    -> Table ""DATE_DIM"" as ""CS1 D3"" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index ""DATE_DIM_PK"" Unique Scan
+                                -> Filter (rows=0.33)
+                                    -> Table ""CUSTOMER_DEMOGRAPHICS"" as ""CS1 CD1"" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index ""CUSTOMER_DEMOGRAPHICS_PK"" Unique Scan
+                                -> Filter (rows=0.27)
+                                    -> Table ""CUSTOMER_DEMOGRAPHICS"" as ""CS1 CD2"" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index ""CUSTOMER_DEMOGRAPHICS_PK"" Unique Scan
+                            -> Filter (rows=1.00)
+                                -> Filter (rows=1.49)
+                                    -> Aggregate (rows=2.98)
+                                        -> Nested Loop Join (inner) (rows=2.98)
+                                            -> Table ""CATALOG_RETURNS"" as ""CS1 CS_UI CATALOG_RETURNS"" Access By ID (rows=12.13)
+                                                -> Index ""CATALOG_RETURNS_PK"" Range Scan (partial match: 1/2)
+                                            -> Filter (rows=0.25)
+                                                -> Table ""CATALOG_SALES"" as ""CS1 CS_UI CATALOG_SALES"" Access By ID (rows=1.00)
+                                                    -> Bitmap
+                                                        -> Index ""CATALOG_SALES_PK"" Unique Scan
+                -> Record Buffer (record length: 1641) (rows=1.00)
+                    -> Filter (rows=1.00)
+                        -> Hash Aggregate (keys: 14, key length: 1410, group length: 312) (rows=1.00)
+                            -> Nested Loop Join (inner) (rows=1.00)
+                                -> Nested Loop Join (inner) (rows=1.00)
+                                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=502.66)
+                                        -> Nested Loop Join (inner) (rows=502.66)
+                                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=502.66)
+                                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1675.23)
+                                                    -> Nested Loop Join (inner) (rows=1675.23)
+                                                        -> Filter (rows=195.27)
+                                                            -> Table ""ITEM"" as ""CS2 ITEM"" Full Scan (rows=18000.00)
+                                                        -> Filter (rows=39.72)
+                                                            -> Table ""STORE_RETURNS"" as ""CS2 STORE_RETURNS"" Access By ID (rows=39.72)
+                                                                -> Bitmap
+                      ",
+dsb_064_01,dsb-s1,measured,ok,96.1,0,MISMATCH,sha1:da39a3ee5e6b4b0d3255bfef95601890afd80709,,md5:4dba99fb621ed8d4e1973b3b6a79416e,,,
+dsb_064_01,dsb-s1,measured,ok,90.7,0,MISMATCH,sha1:da39a3ee5e6b4b0d3255bfef95601890afd80709,,md5:4dba99fb621ed8d4e1973b3b6a79416e,,,
+dsb_064_01,dsb-s1,measured,ok,91.7,0,MISMATCH,sha1:da39a3ee5e6b4b0d3255bfef95601890afd80709,,md5:4dba99fb621ed8d4e1973b3b6a79416e,,,
+dsb_064_03,dsb-s1,prepare,ok,,,n/a,,69.1,md5:4dba99fb621ed8d4e1973b3b6a79416e,"PLAN SORT (HASH (JOIN (JOIN (HASH (JOIN (HASH (HASH (JOIN (CS1 ITEM NATURAL, CS1 STORE_RETURNS INDEX (STORE_RETURNS_PK), CS1 STORE_SALES INDEX (STORE_SALES_PK)), CS1 STORE NATURAL), CS1 PROMOTION NATURAL), CS1 HD1 INDEX (HOUSEHOLD_DEMOGRAPHICS_PK)), CS1 IB1 NATURAL), CS1 AD1 INDEX (CUSTOMER_ADDRESS_PK), CS1 D1 INDEX (DATE_DIM_PK), CS1 CUSTOMER INDEX (CUSTOMER_PK), CS1 HD2 INDEX (HOUSEHOLD_DEMOGRAPHICS_PK), CS1 IB2 INDEX (INCOME_BAND_PK), CS1 AD2 INDEX (CUSTOMER_ADDRESS_PK), CS1 D2 INDEX (DATE_DIM_PK), CS1 D3 INDEX (DATE_DIM_PK), CS1 CD1 INDEX (CUSTOMER_DEMOGRAPHICS_PK), CS1 CD2 INDEX (CUSTOMER_DEMOGRAPHICS_PK)), JOIN (CS1 CS_UI CATALOG_RETURNS ORDER CATALOG_RETURNS_PK, CS1 CS_UI CATALOG_SALES INDEX (CATALOG_SALES_PK))), JOIN (JOIN (HASH (JOIN (HASH (HASH (JOIN (CS2 ITEM NATURAL, CS2 STORE_RETURNS INDEX (STORE_RETURNS_PK), CS2 STORE_SALES INDEX (STORE_SALES_PK)), CS2 STORE NATURAL), CS2 PROMOTION NATURAL), CS2 HD1 INDEX (HOUSEHOLD_DEMOGRAPHICS_PK)), CS2 IB1 NATURAL), CS2 AD1 INDEX (CUSTOMER_ADDRESS_PK), CS2 D1 INDEX (DATE_DIM_PK), CS2 CUSTOMER INDEX (CUSTOMER_PK), CS2 HD2 INDEX (HOUSEHOLD_DEMOGRAPHICS_PK), CS2 IB2 INDEX (INCOME_BAND_PK), CS2 AD2 INDEX (CUSTOMER_ADDRESS_PK), CS2 D2 INDEX (DATE_DIM_PK), CS2 D3 INDEX (DATE_DIM_PK), CS2 CD1 INDEX (CUSTOMER_DEMOGRAPHICS_PK), CS2 CD2 INDEX (CUSTOMER_DEMOGRAPHICS_PK)), JOIN (CS2 CS_UI CATALOG_RETURNS ORDER CATALOG_RETURNS_PK, CS2 CS_UI CATALOG_SALES INDEX (CATALOG_SALES_PK)))))","Select Expression
+    -> Sort (record length: 3342, key length: 448) (rows=1.00)
+        -> Filter (rows=1.00)
+            -> Hash Join (inner) (keys: 3, total key length: 244) (rows=1.00)
+                -> Filter (rows=1.00)
+                    -> Hash Aggregate (keys: 14, key length: 1410, group length: 312) (rows=1.00)
+                        -> Nested Loop Join (inner) (rows=1.00)
+                            -> Nested Loop Join (inner) (rows=1.00)
+                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=330.07)
+                                    -> Nested Loop Join (inner) (rows=330.07)
+                                        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=330.07)
+                                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1262.37)
+                                                -> Nested Loop Join (inner) (rows=1262.37)
+                                                    -> Filter (rows=204.68)
+                                                        -> Table ""ITEM"" as ""CS1 ITEM"" Full Scan (rows=18000.00)
+                                                    -> Filter (rows=39.72)
+                                                        -> Table ""STORE_RETURNS"" as ""CS1 STORE_RETURNS"" Access By ID (rows=39.72)
+                                                            -> Bitmap
+                                                                -> Index ""STORE_RETURNS_PK"" Range Scan (partial match: 1/2)
+                                                    -> Filter (rows=0.16)
+                                                        -> Table ""STORE_SALES"" as ""CS1 STORE_SALES"" Access By ID (rows=1.00)
+                                                            -> Bitmap
+                                                                -> Index ""STORE_SALES_PK"" Unique Scan
+                                                -> Record Buffer (record length: 273) (rows=12.00)
+                                                    -> Table ""STORE"" as ""CS1 STORE"" Full Scan (rows=12.00)
+                                            -> Record Buffer (record length: 41) (rows=78.44)
+                                                -> Filter (rows=78.44)
+                                                    -> Table ""PROMOTION"" as ""CS1 PROMOTION"" Full Scan (rows=300.00)
+                                        -> Filter (rows=1.00)
+                                            -> Table ""HOUSEHOLD_DEMOGRAPHICS"" as ""CS1 HD1"" Access By ID (rows=1.00)
+                                                -> Bitmap
+                                                    -> Index ""HOUSEHOLD_DEMOGRAPHICS_PK"" Unique Scan
+                                    -> Record Buffer (record length: 25) (rows=20.00)
+                                        -> Table ""INCOME_BAND"" as ""CS1 IB1"" Full Scan (rows=20.00)
+                                -> Filter (rows=1.00)
+                                    -> Table ""CUSTOMER_ADDRESS"" as ""CS1 AD1"" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index ""CUSTOMER_ADDRESS_PK"" Unique Scan
+                                -> Filter (rows=0.004947)
+                                    -> Table ""DATE_DIM"" as ""CS1 D1"" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index ""DATE_DIM_PK"" Unique Scan
+                                -> Filter (rows=1.00)
+                                    -> Table ""CUSTOMER"" as ""CS1 CUSTOMER"" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index ""CUSTOMER_PK"" Unique Scan
+                                -> Filter (rows=1.00)
+                                    -> Table ""HOUSEHOLD_DEMOGRAPHICS"" as ""CS1 HD2"" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index ""HOUSEHOLD_DEMOGRAPHICS_PK"" Unique Scan
+                                -> Filter (rows=1.00)
+                                    -> Table ""INCOME_BAND"" as ""CS1 IB2"" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index ""INCOME_BAND_PK"" Unique Scan
+                                -> Filter (rows=0.064040)
+                                    -> Table ""CUSTOMER_ADDRESS"" as ""CS1 AD2"" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index ""CUSTOMER_ADDRESS_PK"" Unique Scan
+                                -> Filter (rows=1.00)
+                                    -> Table ""DATE_DIM"" as ""CS1 D2"" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index ""DATE_DIM_PK"" Unique Scan
+                                -> Filter (rows=1.00)
+                                    -> Table ""DATE_DIM"" as ""CS1 D3"" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index ""DATE_DIM_PK"" Unique Scan
+                                -> Filter (rows=0.33)
+                                    -> Table ""CUSTOMER_DEMOGRAPHICS"" as ""CS1 CD1"" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index ""CUSTOMER_DEMOGRAPHICS_PK"" Unique Scan
+                                -> Filter (rows=0.27)
+                                    -> Table ""CUSTOMER_DEMOGRAPHICS"" as ""CS1 CD2"" Access By ID (rows=1.00)
+                                        -> Bitmap
+                                            -> Index ""CUSTOMER_DEMOGRAPHICS_PK"" Unique Scan
+                            -> Filter (rows=1.00)
+                                -> Filter (rows=1.30)
+                                    -> Aggregate (rows=2.60)
+                                        -> Nested Loop Join (inner) (rows=2.60)
+                                            -> Table ""CATALOG_RETURNS"" as ""CS1 CS_UI CATALOG_RETURNS"" Access By ID (rows=12.13)
+                                                -> Index ""CATALOG_RETURNS_PK"" Range Scan (partial match: 1/2)
+                                            -> Filter (rows=0.21)
+                                                -> Table ""CATALOG_SALES"" as ""CS1 CS_UI CATALOG_SALES"" Access By ID (rows=1.00)
+                                                    -> Bitmap
+                                                        -> Index ""CATALOG_SALES_PK"" Unique Scan
+                -> Record Buffer (record length: 1641) (rows=1.00)
+                    -> Filter (rows=1.00)
+                        -> Hash Aggregate (keys: 14, key length: 1410, group length: 312) (rows=1.00)
+                            -> Nested Loop Join (inner) (rows=1.00)
+                                -> Nested Loop Join (inner) (rows=1.00)
+                                    -> Hash Join (inner) (keys: 1, total key length: 4) (rows=330.07)
+                                        -> Nested Loop Join (inner) (rows=330.07)
+                                            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=330.07)
+                                                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1262.37)
+                                                    -> Nested Loop Join (inner) (rows=1262.37)
+                                                        -> Filter (rows=204.68)
+                                                            -> Table ""ITEM"" as ""CS2 ITEM"" Full Scan (rows=18000.00)
+                                                        -> Filter (rows=39.72)
+                                                            -> Table ""STORE_RETURNS"" as ""CS2 STORE_RETURNS"" Access By ID (rows=39.72)
+                                                                -> Bitmap
+                      ",
+dsb_064_03,dsb-s1,measured,ok,103.1,0,MISMATCH,sha1:da39a3ee5e6b4b0d3255bfef95601890afd80709,,md5:4dba99fb621ed8d4e1973b3b6a79416e,,,
+dsb_064_03,dsb-s1,measured,ok,97.5,0,MISMATCH,sha1:da39a3ee5e6b4b0d3255bfef95601890afd80709,,md5:4dba99fb621ed8d4e1973b3b6a79416e,,,
+dsb_064_03,dsb-s1,measured,ok,96.1,0,MISMATCH,sha1:da39a3ee5e6b4b0d3255bfef95601890afd80709,,md5:4dba99fb621ed8d4e1973b3b6a79416e,,,

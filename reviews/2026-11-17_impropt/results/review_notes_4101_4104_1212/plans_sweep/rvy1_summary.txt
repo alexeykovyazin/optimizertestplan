@@ -1,0 +1,12 @@
+suite            queries |     te     sj    all | not ok (off/te/sj/all)
+ceb-imdb-regen       121 |      0      0      0 | 0/0/0/0
+dsb-s1               230 |     10      0     15 | 0/0/0/0
+dsb-s2               235 |     10      2     15 | 0/0/0/0
+jcch-norm             22 |      0      0      0 | 0/0/0/0
+jcch-skew             22 |      0      0      0 | 0/0/0/0
+job                  113 |      0      0      0 | 0/0/0/0
+job-light             70 |      0      0      0 | 0/0/0/0
+tpch                  22 |      0      0      0 | 0/0/0/0
+changed under te : dsb-s1/dsb_023_01 dsb-s1/dsb_023_02 dsb-s1/dsb_023_03 dsb-s1/dsb_023_04 dsb-s1/dsb_023_05 dsb-s1/dsb_064_01 dsb-s1/dsb_064_02 dsb-s1/dsb_064_03 dsb-s1/dsb_064_04 dsb-s1/dsb_064_05 dsb-s2/dsb_023_01 dsb-s2/dsb_023_02 dsb-s2/dsb_023_03 dsb-s2/dsb_023_04 dsb-s2/dsb_023_05 dsb-s2/dsb_064_01 dsb-s2/dsb_064_02 dsb-s2/dsb_064_03 dsb-s2/dsb_064_04 dsb-s2/dsb_064_05
+changed under sj : dsb-s2/dsb_058_01 dsb-s2/dsb_058_05
+changed under all : dsb-s1/dsb_010_01 dsb-s1/dsb_010_02 dsb-s1/dsb_010_03 dsb-s1/dsb_010_04 dsb-s1/dsb_010_05 dsb-s1/dsb_023_01 dsb-s1/dsb_023_02 dsb-s1/dsb_023_03 dsb-s1/dsb_023_04 dsb-s1/dsb_023_05 dsb-s1/dsb_064_01 dsb-s1/dsb_064_02 dsb-s1/dsb_064_03 dsb-s1/dsb_064_04 dsb-s1/dsb_064_05 dsb-s2/dsb_010_01 dsb-s2/dsb_010_02 dsb-s2/dsb_010_03 dsb-s2/dsb_010_04 dsb-s2/dsb_010_05 dsb-s2/dsb_023_01 dsb-s2/dsb_023_02 dsb-s2/dsb_023_03 dsb-s2/dsb_023_04 dsb-s2/dsb_023_05 dsb-s2/dsb_064_01 dsb-s2/dsb_064_02 dsb-s2/dsb_064_03 dsb-s2/dsb_064_04 dsb-s2/dsb_064_05

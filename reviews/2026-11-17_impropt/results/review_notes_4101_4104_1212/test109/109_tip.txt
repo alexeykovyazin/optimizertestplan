@@ -1,0 +1,120 @@
+
+A1                        1970 
+
+
+A2                        1959 
+
+
+A3                        4882 
+
+
+A4                          30 
+
+
+A5                          67 
+
+
+N1                        1500 
+
+
+P1                      1470 
+P2                      1470 
+
+
+P3                        1470 
+
+
+Select Expression
+    -> Table "RDB$DATABASE" Full Scan (cost=1.00..1.00)
+
+Select Expression
+    -> First N Records (cost=7.00..5.00)
+        -> Skip N Records (cost=7.00..3.06K)
+            -> Table "T1" Full Scan (cost=3.00..3.06K)
+
+Select Expression
+    -> Table "RDB$DATABASE" Full Scan (cost=1.00..1.00)
+
+Sub-query
+    -> First N Records (cost=17.90..13.48)
+        -> Filter (cost=17.90..36.47)
+            -> Table "T2" Access By ID (cost=12.10..36.47)
+                -> Bitmap
+                    -> Index "T2_T1" Range Scan (full match)
+Select Expression
+    -> Filter (cost=5.00..3.06K)
+        -> Table "T1" Full Scan (cost=3.00..3.06K)
+
+Select Expression
+    -> Table "RDB$DATABASE" Full Scan (cost=1.00..1.00)
+
+Select Expression
+    -> Skip N Records (cost=12.7K..12.7K)
+        -> Sort (record length: 44, key length: 8) (cost=12.7K..12.7K)
+            -> Table "T1" Full Scan (cost=3.00..3.06K)
+
+Select Expression
+    -> Table "RDB$DATABASE" Full Scan (cost=1.00..1.00)
+
+Select Expression
+    -> Aggregate (cost=9.91K..9.91K)
+        -> First N Records (cost=9.90K..9.90K)
+            -> Top N Sort (top: 5, record length: 28, key length: 8) (cost=9.90K..9.90K)
+                -> Table "T1" Full Scan (cost=3.00..3.06K)
+
+W1                           0 
+
+Current memory = 20916384
+Delta memory = 25504
+Max memory = 33904480
+Elapsed time = 0.002 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 6284
+
+W2                           0 
+
+Current memory = 20943632
+Delta memory = 27248
+Max memory = 33904480
+Elapsed time = 0.001 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 6265
+
+A1                          10 
+
+
+A2                           0 
+
+
+A3                          32 
+
+
+A4                          30 
+
+
+A5                          67 
+
+
+A1                        1970 
+
+
+A2                        1959 
+
+
+A3                        4882 
+
+
+A4                          30 
+
+
+A5                          67 
+
+Statement failed, SQLSTATE = 54001
+Too many Contexts of Relation/Procedure/Views. Maximum allowed is 256
+After line 198 in file E:\Projects_Big\optimizertestplan\reviews\2026-11-17_impropt\tests\109_review_trial_compile_place.sql
+
+##### rc=3

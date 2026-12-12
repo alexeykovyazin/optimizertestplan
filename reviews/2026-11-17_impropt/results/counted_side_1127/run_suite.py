@@ -49,6 +49,9 @@ ALIASES = {
     'tstrv8': ES + ['UseIntegrityConstraints = true', 'SubQueryConversion = true'],
     'tstrv8s': ES + ['SubQueryConversion = true'],
     'tstrv9': ES + ['SubQueryConversion = true'],
+    'tstrv10': ['SubQueryConversion = true'],
+    'tstrv10sj': ['SubQueryConversion = true', 'SpecialJoinOrderByCost = true'],
+    'tstrv10te': ['SubQueryConversion = true', 'TableExpressionJoinByCost = true'],
 }
 
 

@@ -1,0 +1,10 @@
+build of the tip c4d879e0a9:
+rx_plain vs rx_conv: queries 1099, plan differs 468, RESULT DIFFERS 0
+rx_plain vs rx_teonly: queries 1099, plan differs 341, RESULT DIFFERS 0
+rx_conv vs rx_te: queries 1099, plan differs 449, RESULT DIFFERS 0
+rx_conv vs rx_sj: queries 1099, plan differs 168, RESULT DIFFERS 0
+rx_conv vs rx_all: queries 1099, plan differs 611, RESULT DIFFERS 0
+build with the fixes:
+rx_conv vs rx_te: queries 1099, plan differs 449, RESULT DIFFERS 0
+rx_conv vs rx_sj: queries 1099, plan differs 137, RESULT DIFFERS 0
+rx_conv vs rx_all: queries 1099, plan differs 582, RESULT DIFFERS 0
