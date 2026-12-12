@@ -1,0 +1,508 @@
+
+Sub-query
+    -> Filter
+        -> Filter
+            -> Table "W" Full Scan
+Sub-query
+    -> Filter
+        -> Filter
+            -> Table "W2" Full Scan
+Select Expression
+    -> Aggregate
+        -> Hash Join (semi) (keys: 1, total key length: 4)
+            -> Filter
+                -> Nested Loop Join (inner)
+                    -> Hash Join (inner) (keys: 1, total key length: 4)
+                        -> Filter
+                            -> Table "C" Full Scan
+                        -> Record Buffer (record length: 33)
+                            -> Filter
+                                -> Table "CA" Access By ID
+                                    -> Bitmap
+                                        -> Index "CA_COUNTY" List Scan (full match)
+                    -> Filter
+                        -> Table "CD" Access By ID
+                            -> Bitmap
+                                -> Index "CD_PK" Unique Scan
+            -> Record Buffer (record length: 33)
+                -> Filter
+                    -> Table "S" Full Scan
+
+H1                           0 
+
+Per table statistics:
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+ Table name                     | Natural | Index   | Insert  | Update  | Delete  | Backout | Purge   | Expunge |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+RDB$FIELDS                      |         |       11|         |         |         |         |         |         |
+RDB$INDICES                     |         |        3|         |         |         |         |         |         |
+RDB$RELATION_FIELDS             |         |       22|         |         |         |         |         |         |
+RDB$RELATIONS                   |         |        8|         |         |         |         |         |         |
+C                               |    20000|         |         |         |         |         |         |         |
+CA                              |         |       40|         |         |         |         |         |         |
+CD                              |         |       29|         |         |         |         |         |         |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+Sub-query
+    -> Filter
+        -> Filter
+            -> Table "W" Full Scan
+Sub-query
+    -> Filter
+        -> Filter
+            -> Table "W2" Full Scan
+Select Expression
+    -> Aggregate
+        -> Hash Join (semi) (keys: 1, total key length: 4)
+            -> Filter
+                -> Nested Loop Join (inner)
+                    -> Hash Join (inner) (keys: 1, total key length: 4)
+                        -> Filter
+                            -> Table "C" Full Scan
+                        -> Record Buffer (record length: 33)
+                            -> Filter
+                                -> Table "CA" Access By ID
+                                    -> Bitmap
+                                        -> Index "CA_COUNTY" List Scan (full match)
+                    -> Filter
+                        -> Table "O" Access By ID
+                            -> Bitmap
+                                -> Index "O_C" Range Scan (full match)
+            -> Record Buffer (record length: 33)
+                -> Filter
+                    -> Table "S" Full Scan
+
+H2                           0 
+
+Per table statistics:
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+ Table name                     | Natural | Index   | Insert  | Update  | Delete  | Backout | Purge   | Expunge |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+RDB$INDICES                     |         |        3|         |         |         |         |         |         |
+C                               |    20000|         |         |         |         |         |         |         |
+CA                              |         |       40|         |         |         |         |         |         |
+W                               |   261000|         |         |         |         |         |         |         |
+W2                              |   261000|         |         |         |         |         |         |         |
+O                               |         |       87|         |         |         |         |         |         |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+Select Expression
+    -> Aggregate
+        -> Hash Join (semi) (keys: 1, total key length: 4)
+            -> Hash Join (semi) (keys: 1, total key length: 4)
+                -> Filter
+                    -> Table "F" Full Scan
+                -> Record Buffer (record length: 33)
+                    -> Filter
+                        -> Aggregate
+                            -> Sort (record length: 36, key length: 8)
+                                -> Table "BIG" as "H BIG" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Filter
+                    -> Aggregate
+                        -> Table "B" as "G B" Access By ID
+                            -> Index "B_K" Full Scan
+
+E1                           0 
+
+Per table statistics:
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+ Table name                     | Natural | Index   | Insert  | Update  | Delete  | Backout | Purge   | Expunge |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+RDB$FIELDS                      |         |       10|         |         |         |         |         |         |
+RDB$INDICES                     |         |        2|         |         |         |         |         |         |
+RDB$RELATION_FIELDS             |         |       20|         |         |         |         |         |         |
+RDB$RELATIONS                   |         |        6|         |         |         |         |         |         |
+B                               |         |    30000|         |         |         |         |         |         |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+Select Expression
+    -> Aggregate
+        -> Hash Join (semi) (keys: 1, total key length: 4)
+            -> Filter
+                -> Table "F" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Filter
+                    -> Aggregate
+                        -> Table "B" as "G B" Access By ID
+                            -> Index "B_K" Full Scan
+
+E2                         200 
+
+Per table statistics:
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+ Table name                     | Natural | Index   | Insert  | Update  | Delete  | Backout | Purge   | Expunge |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+RDB$INDICES                     |         |        2|         |         |         |         |         |         |
+F                               |    20000|         |         |         |         |         |         |         |
+B                               |         |    30000|         |         |         |         |         |         |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+Select Expression
+    -> Aggregate
+        -> Hash Join (anti) (keys: 1, total key length: 4)
+            -> Hash Join (semi) (keys: 1, total key length: 4)
+                -> Filter
+                    -> Table "F" Full Scan
+                -> Record Buffer (record length: 33)
+                    -> Filter
+                        -> Aggregate
+                            -> Sort (record length: 36, key length: 8)
+                                -> Table "BIG" as "H BIG" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Filter
+                    -> Aggregate
+                        -> Table "B" as "G B" Access By ID
+                            -> Index "B_K" Full Scan
+
+E3                         400 
+
+Per table statistics:
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+ Table name                     | Natural | Index   | Insert  | Update  | Delete  | Backout | Purge   | Expunge |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+RDB$INDICES                     |         |        2|         |         |         |         |         |         |
+F                               |    20000|         |         |         |         |         |         |         |
+B                               |         |    30000|         |         |         |         |         |         |
+BIG                             |   200000|         |         |         |         |         |         |         |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+Sub-query
+    -> Filter
+        -> Filter
+            -> Table "W" Full Scan
+Sub-query
+    -> Filter
+        -> Filter
+            -> Table "W2" Full Scan
+Select Expression
+    -> Aggregate
+        -> Filter
+            -> Nested Loop Join (inner)
+                -> Hash Join (semi) (keys: 1, total key length: 4)
+                    -> Hash Join (inner) (keys: 1, total key length: 4)
+                        -> Filter
+                            -> Table "C" Full Scan
+                        -> Record Buffer (record length: 33)
+                            -> Filter
+                                -> Table "CA" Access By ID
+                                    -> Bitmap
+                                        -> Index "CA_COUNTY" List Scan (full match)
+                    -> Record Buffer (record length: 33)
+                        -> Filter
+                            -> Table "S" Full Scan
+                -> Filter
+                    -> Table "CD" Access By ID
+                        -> Bitmap
+                            -> Index "CD_PK" Unique Scan
+
+H1                           0 
+
+Per table statistics:
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+ Table name                     | Natural | Index   | Insert  | Update  | Delete  | Backout | Purge   | Expunge |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+RDB$FIELDS                      |         |       11|         |         |         |         |         |         |
+RDB$INDICES                     |         |        3|         |         |         |         |         |         |
+RDB$RELATION_FIELDS             |         |       22|         |         |         |         |         |         |
+RDB$RELATIONS                   |         |        8|         |         |         |         |         |         |
+C                               |    20000|         |         |         |         |         |         |         |
+CA                              |         |       40|         |         |         |         |         |         |
+CD                              |         |        4|         |         |         |         |         |         |
+S                               |    60000|         |         |         |         |         |         |         |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+Sub-query
+    -> Filter
+        -> Filter
+            -> Table "W" Full Scan
+Sub-query
+    -> Filter
+        -> Filter
+            -> Table "W2" Full Scan
+Select Expression
+    -> Aggregate
+        -> Hash Join (semi) (keys: 1, total key length: 4)
+            -> Filter
+                -> Nested Loop Join (inner)
+                    -> Hash Join (inner) (keys: 1, total key length: 4)
+                        -> Filter
+                            -> Table "C" Full Scan
+                        -> Record Buffer (record length: 33)
+                            -> Filter
+                                -> Table "CA" Access By ID
+                                    -> Bitmap
+                                        -> Index "CA_COUNTY" List Scan (full match)
+                    -> Filter
+                        -> Table "O" Access By ID
+                            -> Bitmap
+                                -> Index "O_C" Range Scan (full match)
+            -> Record Buffer (record length: 33)
+                -> Filter
+                    -> Table "S" Full Scan
+
+H2                           0 
+
+Per table statistics:
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+ Table name                     | Natural | Index   | Insert  | Update  | Delete  | Backout | Purge   | Expunge |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+RDB$INDICES                     |         |        3|         |         |         |         |         |         |
+C                               |    20000|         |         |         |         |         |         |         |
+CA                              |         |       40|         |         |         |         |         |         |
+W                               |   261000|         |         |         |         |         |         |         |
+W2                              |   261000|         |         |         |         |         |         |         |
+O                               |         |       87|         |         |         |         |         |         |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+Select Expression
+    -> Aggregate
+        -> Hash Join (semi) (keys: 1, total key length: 4)
+            -> Hash Join (semi) (keys: 1, total key length: 4)
+                -> Filter
+                    -> Table "F" Full Scan
+                -> Record Buffer (record length: 33)
+                    -> Filter
+                        -> Aggregate
+                            -> Sort (record length: 36, key length: 8)
+                                -> Table "BIG" as "H BIG" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Filter
+                    -> Aggregate
+                        -> Table "B" as "G B" Access By ID
+                            -> Index "B_K" Full Scan
+
+E1                           0 
+
+Per table statistics:
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+ Table name                     | Natural | Index   | Insert  | Update  | Delete  | Backout | Purge   | Expunge |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+RDB$FIELDS                      |         |       10|         |         |         |         |         |         |
+RDB$INDICES                     |         |        2|         |         |         |         |         |         |
+RDB$RELATION_FIELDS             |         |       20|         |         |         |         |         |         |
+RDB$RELATIONS                   |         |        6|         |         |         |         |         |         |
+B                               |         |    30000|         |         |         |         |         |         |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+Select Expression
+    -> Aggregate
+        -> Hash Join (semi) (keys: 1, total key length: 4)
+            -> Filter
+                -> Table "F" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Filter
+                    -> Aggregate
+                        -> Table "B" as "G B" Access By ID
+                            -> Index "B_K" Full Scan
+
+E2                         200 
+
+Per table statistics:
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+ Table name                     | Natural | Index   | Insert  | Update  | Delete  | Backout | Purge   | Expunge |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+RDB$INDICES                     |         |        2|         |         |         |         |         |         |
+F                               |    20000|         |         |         |         |         |         |         |
+B                               |         |    30000|         |         |         |         |         |         |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+Select Expression
+    -> Aggregate
+        -> Hash Join (anti) (keys: 1, total key length: 4)
+            -> Hash Join (semi) (keys: 1, total key length: 4)
+                -> Filter
+                    -> Table "F" Full Scan
+                -> Record Buffer (record length: 33)
+                    -> Filter
+                        -> Aggregate
+                            -> Sort (record length: 36, key length: 8)
+                                -> Table "BIG" as "H BIG" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Filter
+                    -> Aggregate
+                        -> Table "B" as "G B" Access By ID
+                            -> Index "B_K" Full Scan
+
+E3                         400 
+
+Per table statistics:
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+ Table name                     | Natural | Index   | Insert  | Update  | Delete  | Backout | Purge   | Expunge |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+RDB$INDICES                     |         |        2|         |         |         |         |         |         |
+F                               |    20000|         |         |         |         |         |         |         |
+B                               |         |    30000|         |         |         |         |         |         |
+BIG                             |   200000|         |         |         |         |         |         |         |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+Sub-query
+    -> Filter
+        -> Filter
+            -> Table "W" Full Scan
+Sub-query
+    -> Filter
+        -> Filter
+            -> Table "W2" Full Scan
+Select Expression
+    -> Aggregate
+        -> Filter
+            -> Nested Loop Join (inner)
+                -> Hash Join (semi) (keys: 1, total key length: 4)
+                    -> Hash Join (inner) (keys: 1, total key length: 4)
+                        -> Filter
+                            -> Table "C" Full Scan
+                        -> Record Buffer (record length: 33)
+                            -> Filter
+                                -> Table "CA" Access By ID
+                                    -> Bitmap
+                                        -> Index "CA_COUNTY" List Scan (full match)
+                    -> Record Buffer (record length: 33)
+                        -> Filter
+                            -> Table "S" Full Scan
+                -> Filter
+                    -> Table "CD" Access By ID
+                        -> Bitmap
+                            -> Index "CD_PK" Unique Scan
+
+H1                           0 
+
+Per table statistics:
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+ Table name                     | Natural | Index   | Insert  | Update  | Delete  | Backout | Purge   | Expunge |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+RDB$FIELDS                      |         |       11|         |         |         |         |         |         |
+RDB$INDICES                     |         |        3|         |         |         |         |         |         |
+RDB$RELATION_FIELDS             |         |       22|         |         |         |         |         |         |
+RDB$RELATIONS                   |         |        8|         |         |         |         |         |         |
+C                               |    20000|         |         |         |         |         |         |         |
+CA                              |         |       40|         |         |         |         |         |         |
+CD                              |         |        4|         |         |         |         |         |         |
+S                               |    60000|         |         |         |         |         |         |         |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+Sub-query
+    -> Filter
+        -> Filter
+            -> Table "W" Full Scan
+Sub-query
+    -> Filter
+        -> Filter
+            -> Table "W2" Full Scan
+Select Expression
+    -> Aggregate
+        -> Hash Join (semi) (keys: 1, total key length: 4)
+            -> Filter
+                -> Nested Loop Join (inner)
+                    -> Hash Join (inner) (keys: 1, total key length: 4)
+                        -> Filter
+                            -> Table "C" Full Scan
+                        -> Record Buffer (record length: 33)
+                            -> Filter
+                                -> Table "CA" Access By ID
+                                    -> Bitmap
+                                        -> Index "CA_COUNTY" List Scan (full match)
+                    -> Filter
+                        -> Table "O" Access By ID
+                            -> Bitmap
+                                -> Index "O_C" Range Scan (full match)
+            -> Record Buffer (record length: 33)
+                -> Filter
+                    -> Table "S" Full Scan
+
+H2                           0 
+
+Per table statistics:
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+ Table name                     | Natural | Index   | Insert  | Update  | Delete  | Backout | Purge   | Expunge |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+RDB$INDICES                     |         |        3|         |         |         |         |         |         |
+C                               |    20000|         |         |         |         |         |         |         |
+CA                              |         |       40|         |         |         |         |         |         |
+W                               |   261000|         |         |         |         |         |         |         |
+W2                              |   261000|         |         |         |         |         |         |         |
+O                               |         |       87|         |         |         |         |         |         |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+Select Expression
+    -> Aggregate
+        -> Hash Join (semi) (keys: 1, total key length: 4)
+            -> Hash Join (semi) (keys: 1, total key length: 4)
+                -> Filter
+                    -> Table "F" Full Scan
+                -> Record Buffer (record length: 33)
+                    -> Filter
+                        -> Aggregate
+                            -> Sort (record length: 36, key length: 8)
+                                -> Table "BIG" as "H BIG" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Filter
+                    -> Aggregate
+                        -> Table "B" as "G B" Access By ID
+                            -> Index "B_K" Full Scan
+
+E1                           0 
+
+Per table statistics:
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+ Table name                     | Natural | Index   | Insert  | Update  | Delete  | Backout | Purge   | Expunge |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+RDB$FIELDS                      |         |       10|         |         |         |         |         |         |
+RDB$INDICES                     |         |        6|         |         |         |         |         |         |
+RDB$RELATION_FIELDS             |         |       20|         |         |         |         |         |         |
+RDB$RELATIONS                   |         |        6|         |         |         |         |         |         |
+B                               |         |    30000|         |         |         |         |         |         |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+Select Expression
+    -> Aggregate
+        -> Hash Join (semi) (keys: 1, total key length: 4)
+            -> Filter
+                -> Table "F" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Filter
+                    -> Aggregate
+                        -> Table "B" as "G B" Access By ID
+                            -> Index "B_K" Full Scan
+
+E2                         200 
+
+Per table statistics:
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+ Table name                     | Natural | Index   | Insert  | Update  | Delete  | Backout | Purge   | Expunge |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+RDB$INDICES                     |         |        6|         |         |         |         |         |         |
+F                               |    20000|         |         |         |         |         |         |         |
+B                               |         |    30000|         |         |         |         |         |         |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+Select Expression
+    -> Aggregate
+        -> Nested Loop Join (anti)
+            -> Hash Join (semi) (keys: 1, total key length: 4)
+                -> Filter
+                    -> Table "F" Full Scan
+                -> Record Buffer (record length: 33)
+                    -> Filter
+                        -> Aggregate
+                            -> Sort (record length: 36, key length: 8)
+                                -> Table "BIG" as "H BIG" Full Scan
+            -> Filter
+                -> Filter
+                    -> Aggregate
+                        -> Table "B" as "G B" Access By ID
+                            -> Index "B_K" Range Scan (full match)
+
+E3                         400 
+
+Per table statistics:
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+ Table name                     | Natural | Index   | Insert  | Update  | Delete  | Backout | Purge   | Expunge |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+RDB$INDICES                     |         |        6|         |         |         |         |         |         |
+F                               |    20000|         |         |         |         |         |         |         |
+B                               |         |     2000|         |         |         |         |         |         |
+BIG                             |   200000|         |         |         |         |         |         |         |
+--------------------------------+---------+---------+---------+---------+---------+---------+---------+---------+
+
+##### rc=0

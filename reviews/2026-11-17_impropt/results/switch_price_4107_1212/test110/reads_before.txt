@@ -1,0 +1,64 @@
+        -> Hash Join (semi) (keys: 1, total key length: 4)
+H1                           0 
+CD                              |         |       29|     
+        -> Hash Join (semi) (keys: 1, total key length: 4)
+H2                           0 
+W                               |   261000
+W2                              |   261000
+O                               |         |       87|     
+        -> Hash Join (semi) (keys: 1, total key length: 4)
+            -> Hash Join (semi) (keys: 1, total key length
+E1                           0 
+B                               |         |    30000|     
+        -> Hash Join (semi) (keys: 1, total key length: 4)
+E2                         200 
+B                               |         |    30000|     
+        -> Hash Join (anti) (keys: 1, total key length: 4)
+            -> Hash Join (semi) (keys: 1, total key length
+E3                         400 
+B                               |         |    30000|     
+BIG                             |   200000
+            -> Hash Join (semi) (keys: 1, total key length
+H1                           0 
+W                               |    87000
+W2                              |    87000
+        -> Hash Join (semi) (keys: 1, total key length: 4)
+H2                           0 
+W                               |   261000
+W2                              |   261000
+O                               |         |       87|     
+        -> Hash Join (semi) (keys: 1, total key length: 4)
+            -> Hash Join (semi) (keys: 1, total key length
+E1                           0 
+B                               |         |    30000|     
+        -> Hash Join (semi) (keys: 1, total key length: 4)
+E2                         200 
+B                               |         |    30000|     
+        -> Hash Join (anti) (keys: 1, total key length: 4)
+            -> Hash Join (semi) (keys: 1, total key length
+E3                         400 
+B                               |         |    30000|     
+BIG                             |   200000
+            -> Hash Join (semi) (keys: 1, total key length
+H1                           0 
+W                               |    87000
+W2                              |    87000
+        -> Hash Join (semi) (keys: 1, total key length: 4)
+H2                           0 
+W                               |   261000
+W2                              |   261000
+O                               |         |       87|     
+        -> Nested Loop Join (semi)
+            -> Hash Join (semi) (keys: 1, total key length
+E1                           0 
+B                               |         |     2000|     
+BIG                             |   200000
+        -> Hash Join (semi) (keys: 1, total key length: 4)
+E2                         200 
+B                               |         |    30000|     
+        -> Nested Loop Join (anti)
+            -> Hash Join (semi) (keys: 1, total key length
+E3                         400 
+B                               |         |     2000|     
+BIG                             |   200000
+##### rc=0

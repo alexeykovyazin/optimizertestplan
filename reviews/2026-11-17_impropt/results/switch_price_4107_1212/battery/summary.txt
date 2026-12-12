@@ -1,0 +1,7 @@
+rx_conv 1098 queries, 0 failed
+rx_te 1098 queries, 0 failed
+rx_sj 1098 queries, 0 failed
+rx_all 1098 queries, 0 failed
+rx_conv vs rx_te: queries 1099, plan differs 449, RESULT DIFFERS 0
+rx_conv vs rx_sj: queries 1099, plan differs 137, RESULT DIFFERS 0
+rx_conv vs rx_all: queries 1099, plan differs 582, RESULT DIFFERS 0
