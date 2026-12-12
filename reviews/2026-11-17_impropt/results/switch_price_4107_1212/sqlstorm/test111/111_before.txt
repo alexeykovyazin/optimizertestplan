@@ -1,0 +1,56 @@
+
+T1                          60                 64260 
+
+
+T2                         198                                           594 
+
+
+T3                          30                                            30 
+
+
+T4                          60                   330 
+
+
+T5                          10                                            30 
+
+
+T6                        1248               1326960 
+
+
+T7                          25                                            25                   235                                            75 
+
+
+T8                          60                 64260 
+
+
+T9                          10                                            30 
+
+Statement failed, SQLSTATE = HY000
+bad BLR -- invalid stream
+After line 110 in file E:\Projects_Big\optimizertestplan\reviews\2026-11-17_impropt\tests\111_table_expression_before_union_prepare.sql
+Statement failed, SQLSTATE = HY000
+bad BLR -- invalid stream
+After line 112 in file E:\Projects_Big\optimizertestplan\reviews\2026-11-17_impropt\tests\111_table_expression_before_union_prepare.sql
+Statement failed, SQLSTATE = HY000
+bad BLR -- invalid stream
+After line 114 in file E:\Projects_Big\optimizertestplan\reviews\2026-11-17_impropt\tests\111_table_expression_before_union_prepare.sql
+Statement failed, SQLSTATE = HY000
+bad BLR -- invalid stream
+After line 116 in file E:\Projects_Big\optimizertestplan\reviews\2026-11-17_impropt\tests\111_table_expression_before_union_prepare.sql
+Statement failed, SQLSTATE = HY000
+bad BLR -- invalid stream
+After line 119 in file E:\Projects_Big\optimizertestplan\reviews\2026-11-17_impropt\tests\111_table_expression_before_union_prepare.sql
+Statement failed, SQLSTATE = HY000
+bad BLR -- invalid stream
+After line 122 in file E:\Projects_Big\optimizertestplan\reviews\2026-11-17_impropt\tests\111_table_expression_before_union_prepare.sql
+Statement failed, SQLSTATE = HY000
+bad BLR -- invalid stream
+After line 125 in file E:\Projects_Big\optimizertestplan\reviews\2026-11-17_impropt\tests\111_table_expression_before_union_prepare.sql
+
+T8                          60                 64260 
+
+
+T9                          10                                            30 
+
+
+##### rc=1

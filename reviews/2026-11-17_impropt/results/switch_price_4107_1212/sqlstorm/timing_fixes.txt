@@ -1,0 +1,53 @@
+== B: scope fix (4 queries), te: m1 / n3, 1 round, timeout 60
+m1 te  7991.sql rows 10 8d31d342 times 27.00
+m1 te  20274.sql rows -1 operation was cancelled -Attachment level timeout expired. times 60.02
+m1 te  23175.sql rows 101 c0e299db times 41.30
+m1 te  23784.sql rows -1 operation was cancelled -Attachment level timeout expired. times 60.12
+n3 te  7991.sql rows 10 8d31d342 times 10.02
+n3 te  20274.sql rows 0 d7517139 times 0.36
+n3 te  23175.sql rows 101 c0e299db times 0.46
+n3 te  23784.sql rows 0 d7517139 times 1.33
+== C: 21 queries that failed before, n3: off / te, 1 round, timeout 60
+n3 off 215.sql rows -1 operation was cancelled -Attachment level timeout expired. times 60.12
+n3 off 1080.sql rows 0 d7517139 times 7.81
+n3 off 1199.sql rows 375 288835a2 times 0.27
+n3 off 1346.sql rows -1 operation was cancelled -Attachment level timeout expired. times 60.17
+n3 off 4648.sql rows -1 sort error -No free space found in temporary directories -op times 41.82
+n3 off 4858.sql rows 9 4b388cbf times 1.50
+n3 off 5110.sql rows -1 operation was cancelled -Attachment level timeout expired. times 60.01
+n3 off 7707.sql rows 20 41d43365 times 9.35
+n3 off 20137.sql rows 20 3dc0e276 times 5.98
+n3 off 21200.sql rows 10 15260da8 times 2.65
+n3 off 21320.sql rows -1 operation was cancelled -Attachment level timeout expired. times 60.01
+n3 off 21570.sql rows 5429 ee91938a times 1.39
+n3 off 23060.sql rows -1 operation was cancelled -Attachment level timeout expired. times 60.01
+n3 off 23950.sql rows -1 operation was cancelled -Attachment level timeout expired. times 60.03
+n3 off 24204.sql rows 0 d7517139 times 4.71
+n3 off 24870.sql rows -1 operation was cancelled -Attachment level timeout expired. times 60.00
+n3 off 27175.sql rows 10 184dad11 times 3.30
+n3 off 30355.sql rows 0 d7517139 times 0.56
+n3 off 32583.sql rows 10 f050c9ef times 6.17
+n3 off 33081.sql rows 0 d7517139 times 2.66
+n3 off 34974.sql rows 0 d7517139 times 1.20
+n3 te  215.sql rows -1 operation was cancelled -Attachment level timeout expired. times 60.17
+n3 te  1080.sql rows 0 d7517139 times 8.71
+n3 te  1199.sql rows 375 288835a2 times 0.38
+n3 te  1346.sql rows 10 3702e455 times 58.40
+n3 te  4648.sql rows 50 8c113cef times 29.46
+n3 te  4858.sql rows 9 4b388cbf times 0.59
+n3 te  5110.sql rows -1 operation was cancelled -Attachment level timeout expired. times 60.02
+n3 te  7707.sql rows 20 41d43365 times 7.65
+n3 te  20137.sql rows 20 3dc0e276 times 2.25
+n3 te  21200.sql rows 10 15260da8 times 3.12
+n3 te  21320.sql rows -1 operation was cancelled -Attachment level timeout expired. times 60.18
+n3 te  21570.sql rows 5429 ee91938a times 1.14
+n3 te  23060.sql rows -1 operation was cancelled -Attachment level timeout expired. times 60.01
+n3 te  23950.sql rows -1 operation was cancelled -Attachment level timeout expired. times 60.03
+n3 te  24204.sql rows 0 d7517139 times 3.55
+n3 te  24870.sql rows -1 operation was cancelled -Attachment level timeout expired. times 60.21
+n3 te  27175.sql rows 10 184dad11 times 2.24
+n3 te  30355.sql rows 0 d7517139 times 0.77
+n3 te  32583.sql rows 10 f050c9ef times 4.55
+n3 te  33081.sql rows 0 d7517139 times 1.43
+n3 te  34974.sql rows 0 d7517139 times 5.79
+TIMING_DONE

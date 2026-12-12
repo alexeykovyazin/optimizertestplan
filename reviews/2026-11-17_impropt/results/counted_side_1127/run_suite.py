@@ -55,6 +55,8 @@ ALIASES = {
     'tstrv11': ['SubQueryConversion = true'],
     'tstrv11sj': ['SubQueryConversion = true', 'SpecialJoinOrderByCost = true'],
     'tstrv11all': ['SubQueryConversion = true', 'SpecialJoinOrderByCost = true', 'TableExpressionJoinByCost = true'],
+    'tstrv12': ['SubQueryConversion = true'],
+    'tstrv12te': ['SubQueryConversion = true', 'TableExpressionJoinByCost = true'],
 }
 
 

@@ -1,0 +1,16 @@
+SQLStorm, 18251 queries, plans only (prepare), local machine, database with the FK indices.
+Builds: "before" = v5.0-impr-opt after PR 109; "rules" = before + the two rules of the note 4.107 (PR 110);
+"merged" = the tip after PR 110; "fixes" = merged + the two fixes of the trial copies (PR 111).
+Settings: off = SubQueryConversion; te = off + TableExpressionJoinByCost; sj = off + SpecialJoinOrderByCost; all = both.
+
+queries prepared            off     te     sj    all
+before                    17936  17750  17936  17750
+rules                         -  17750  17936  17750
+merged                    17936  17750  17936  17750
+fixes                         -  17936  17936  17936
+
+186 queries are prepared under off and not under te/all: "bad BLR -- invalid stream" (invalid_stream_186.json).
+plans changed by the rules (rules vs before):   te 4, sj 0, all 4   (changed_by_rules.json)
+plans changed by the merge (merged vs rules):   0
+plans changed by the fixes (fixes vs merged, queries prepared on both): te 4, sj 0, all 4 (changed_by_fixes.json)
+of the 186 queries, a plan under te other than under off: 21 (changed_by_fixes.json)

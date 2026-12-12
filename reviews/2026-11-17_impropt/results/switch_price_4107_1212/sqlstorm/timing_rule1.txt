@@ -1,0 +1,9 @@
+== A: rule 1 (4 queries), te: before (g2) / after (h2)
+g2 te  6607.sql rows -1 operation was cancelled -Attachment level timeout expired. times 120.03 120.01
+g2 te  13685.sql rows 520976 ca5b5a0d times 15.22 16.23
+g2 te  21215.sql rows -1 operation was cancelled -Attachment level timeout expired. times 120.21 120.30
+g2 te  33920.sql rows 73531 bb285eac times 8.65 8.36
+h2 te  6607.sql rows -1 operation was cancelled -Attachment level timeout expired. times 120.05 120.01
+h2 te  13685.sql rows 520976 ca5b5a0d times 11.02 11.10
+h2 te  21215.sql rows -1 operation was cancelled -Attachment level timeout expired. times 120.19 120.19
+h2 te  33920.sql rows 73531 bb285eac times 7.37 6.33
