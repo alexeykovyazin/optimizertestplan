@@ -1,0 +1,19 @@
+The plans of every suite of bench/queries, before and after the note 4.107 (PR 110) and the fixes of the trial
+copies (PR 111). Prepare only, four settings: off = SubQueryConversion; te = off + TableExpressionJoinByCost;
+sj = off + SpecialJoinOrderByCost; all = both. The adapted queries are checked; the folders "orig"/"original"
+(the source texts) are not.
+
+suite(s)                                  queries  where   plans changed (before -> after)
+tpch                                           22  stand   0
+jcch-norm, jcch-skew                           44  stand   0
+dsb-s1, dsb-s2                                465  stand   20: Q23 (10 queries, te and all), Q10 (10 queries, all)
+job, job-light, ceb-imdb-regen                304  stand   0
+job-complex                                    30  stand   0
+scale                                         500  stand   0
+synthetic                                    5000  stand   0
+stats-ceb, stats-ceb-single, -subplans       3381  local   0
+the closed suite                                8  stand   0
+total                                        9754          20
+
+In the last five rows no plan depends on a switch at all, but one query of the closed suite under te and all.
+Every query is prepared under every setting on both builds.
