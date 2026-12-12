@@ -1,0 +1,38 @@
+SET
+Limit  (cost=214060.93..214061.18 rows=100 width=120) (actual time=7178.625..7178.637 rows=100.00 loops=1)
+  ->  Sort  (cost=214060.93..215277.71 rows=486710 width=120) (actual time=7178.623..7178.631 rows=100.00 loops=1)
+        Sort Key: p.score DESC, p.viewcount DESC
+        Sort Method: top-N heapsort  Memory: 50kB
+        ->  HashAggregate  (cost=190592.13..195459.23 rows=486710 width=120) (actual time=7166.720..7169.764 rows=16313.00 loops=1)
+              Group Key: p.id, u.displayname
+              Batches: 1  Memory Usage: 12313kB
+              ->  Hash Right Join  (cost=96165.81..183291.48 rows=486710 width=108) (actual time=2472.096..4911.718 rows=18768194.00 loops=1)
+                    Hash Cond: (ph.postid = p.id)
+                    ->  Seq Scan on posthistory ph  (cost=0.00..70580.87 rows=849287 width=12) (actual time=1.137..125.663 rows=847593.00 loops=1)
+                    ->  Hash  (cost=94399.70..94399.70 rows=141289 width=100) (actual time=2405.141..2405.146 rows=6165024.00 loops=1)
+                          Buckets: 2097152 (originally 262144)  Batches: 2 (originally 1)  Memory Usage: 291393kB
+                          ->  Hash Right Join  (cost=73159.55..94399.70 rows=141289 width=100) (actual time=798.776..1696.058 rows=6165024.00 loops=1)
+                                Hash Cond: (v.postid = p.id)
+                                ->  Seq Scan on votes v  (cost=0.00..15196.84 rows=926084 width=8) (actual time=0.019..27.828 rows=926084.00 loops=1)
+                                ->  Hash  (cost=72689.37..72689.37 rows=37614 width=96) (actual time=702.168..702.171 rows=2093594.00 loops=1)
+                                      Buckets: 2097152 (originally 65536)  Batches: 2 (originally 1)  Memory Usage: 114689kB
+                                      ->  Hash Right Join  (cost=62653.14..72689.37 rows=37614 width=96) (actual time=208.417..425.149 rows=2093594.00 loops=1)
+                                            Hash Cond: (b.userid = u.id)
+                                            ->  Seq Scan on badges b  (cost=0.00..8012.52 rows=439352 width=8) (actual time=1.399..19.341 rows=439352.00 loops=1)
+                                            ->  Hash  (cost=62367.21..62367.21 rows=22875 width=96) (actual time=206.959..206.962 rows=31159.00 loops=1)
+                                                  Buckets: 32768  Batches: 1  Memory Usage: 3518kB
+                                                  ->  Hash Left Join  (cost=46270.22..62367.21 rows=22875 width=96) (actual time=179.165..202.955 rows=31159.00 loops=1)
+                                                        Hash Cond: (p.owneruserid = u.id)
+                                                        ->  Hash Right Join  (cost=34306.38..50343.32 rows=22875 width=85) (actual time=125.680..144.936 rows=31159.00 loops=1)
+                                                              Hash Cond: (c.postid = p.id)
+                                                              ->  Seq Scan on comments c  (cost=0.00..15114.40 rows=351440 width=8) (actual time=0.021..20.808 rows=351440.00 loops=1)
+                                                              ->  Hash  (cost=34105.79..34105.79 rows=16047 width=81) (actual time=84.215..84.216 rows=16313.00 loops=1)
+                                                                    Buckets: 16384  Batches: 1  Memory Usage: 1529kB
+                                                                    ->  Seq Scan on posts p  (cost=0.00..34105.79 rows=16047 width=81) (actual time=0.038..82.023 rows=16313.00 loops=1)
+                                                                          Filter: (creationdate >= '2023-01-01 00:00:00'::timestamp without time zone)
+                                                                          Rows Removed by Filter: 230360
+                                                        ->  Hash  (cost=8623.93..8623.93 rows=267193 width=15) (actual time=52.755..52.755 rows=267193.00 loops=1)
+                                                              Buckets: 524288  Batches: 1  Memory Usage: 16788kB
+                                                              ->  Seq Scan on users u  (cost=0.00..8623.93 rows=267193 width=15) (actual time=0.026..23.398 rows=267193.00 loops=1)
+Planning Time: 4.926 ms
+Execution Time: 7257.078 ms

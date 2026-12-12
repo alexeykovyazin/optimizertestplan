@@ -1,0 +1,37 @@
+SET
+Limit  (cost=83969.07..83969.32 rows=100 width=116) (actual time=266.716..266.727 rows=100.00 loops=1)
+  ->  Sort  (cost=83969.07..84009.19 rows=16047 width=116) (actual time=266.715..266.722 rows=100.00 loops=1)
+        Sort Key: p.viewcount DESC
+        Sort Method: top-N heapsort  Memory: 47kB
+        ->  Hash Left Join  (cost=49083.49..83355.77 rows=16047 width=116) (actual time=171.918..264.966 rows=16313.00 loops=1)
+              Hash Cond: (p.id = v.postid)
+              ->  Hash Left Join  (cost=31462.68..65652.71 rows=16047 width=108) (actual time=142.907..233.715 rows=16313.00 loops=1)
+                    Hash Cond: (p.id = c.postid)
+                    ->  Hash Left Join  (cost=11963.84..46111.75 rows=16047 width=100) (actual time=51.518..137.077 rows=16313.00 loops=1)
+                          Hash Cond: (p.owneruserid = u.id)
+                          ->  Seq Scan on posts p  (cost=0.00..34105.79 rows=16047 width=93) (actual time=0.033..80.606 rows=16313.00 loops=1)
+                                Filter: (creationdate >= '2023-01-01'::date)
+                                Rows Removed by Filter: 230360
+                          ->  Hash  (cost=8623.93..8623.93 rows=267193 width=15) (actual time=50.795..50.796 rows=267193.00 loops=1)
+                                Buckets: 524288  Batches: 1  Memory Usage: 16788kB
+                                ->  Seq Scan on users u  (cost=0.00..8623.93 rows=267193 width=15) (actual time=0.014..23.950 rows=267193.00 loops=1)
+                    ->  Hash  (cost=18488.36..18488.36 rows=80838 width=12) (actual time=91.193..91.195 rows=122542.00 loops=1)
+                          Buckets: 131072  Batches: 1  Memory Usage: 6290kB
+                          ->  Subquery Scan on c  (cost=16871.60..18488.36 rows=80838 width=12) (actual time=67.886..83.196 rows=122542.00 loops=1)
+                                ->  HashAggregate  (cost=16871.60..17679.98 rows=80838 width=12) (actual time=67.884..78.166 rows=122542.00 loops=1)
+                                      Group Key: comments.postid
+                                      Batches: 1  Memory Usage: 12313kB
+                                      ->  Seq Scan on comments  (cost=0.00..15114.40 rows=351440 width=4) (actual time=0.025..20.421 rows=351440.00 loops=1)
+              ->  Hash  (cost=17607.00..17607.00 rows=1105 width=20) (actual time=28.999..29.001 rows=1430.00 loops=1)
+                    Buckets: 2048  Batches: 1  Memory Usage: 89kB
+                    ->  Subquery Scan on v  (cost=17568.25..17607.00 rows=1105 width=20) (actual time=28.584..28.901 rows=1430.00 loops=1)
+                          ->  GroupAggregate  (cost=17568.25..17595.95 rows=1105 width=20) (actual time=28.584..28.842 rows=1430.00 loops=1)
+                                Group Key: votes.postid
+                                ->  Sort  (cost=17568.25..17571.03 rows=1111 width=8) (actual time=28.572..28.603 rows=1478.00 loops=1)
+                                      Sort Key: votes.postid
+                                      Sort Method: quicksort  Memory: 83kB
+                                      ->  Seq Scan on votes  (cost=0.00..17512.05 rows=1111 width=8) (actual time=0.158..28.438 rows=1478.00 loops=1)
+                                            Filter: (votetypeid = 8)
+                                            Rows Removed by Filter: 924606
+Planning Time: 3.051 ms
+Execution Time: 269.133 ms

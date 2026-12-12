@@ -1,0 +1,6 @@
+0 all prepared                                             all 17936 | fb timeout  8763 | fb timeout, pg ok  6005 | both ok  8188: fb 20374 s, pg 7365 s
+1 sorted aggregate over a sort                             all  9987 | fb timeout  5844 | fb timeout, pg ok  4566 | both ok  3671: fb 11670 s, pg 3460 s
+2 .. sort key of the groups >= 200 bytes                   all  7147 | fb timeout  4358 | fb timeout, pg ok  3549 | both ok  2465: fb 7152 s, pg 2072 s
+3 aggregate over 2+ outer joins                            all  9148 | fb timeout  5700 | fb timeout, pg ok  3450 | both ok  2923: fb 9073 s, pg 3626 s
+4 first N over the sort of an aggregate                    all  3514 | fb timeout  2432 | fb timeout, pg ok  2071 | both ok   897: fb 4297 s, pg 851 s
+5 .. one block, LEFT JOINs only, ORDER BY plain columns    all   220 | fb timeout   149 | fb timeout, pg ok   115 | both ok    69: fb 283 s, pg 74 s

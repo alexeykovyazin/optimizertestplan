@@ -1,0 +1,35 @@
+Limit  (cost=620751.37..620751.62 rows=100 width=120)
+  ->  Sort  (cost=620751.37..624849.14 rows=1639109 width=120)
+        Sort Key: p.score DESC, p.viewcount DESC
+        ->  Finalize GroupAggregate  (cost=423050.14..558105.80 rows=1639109 width=120)
+              Group Key: p.id, u.displayname
+              ->  Incremental Sort  (cost=423050.14..525323.62 rows=1639109 width=104)
+                    Sort Key: p.id, u.displayname
+                    Presorted Key: p.id
+                    ->  Merge Join  (cost=423045.06..449812.95 rows=1639109 width=104)
+                          Merge Cond: (p.id = v.postid)
+                          ->  Sort  (cost=316069.05..317159.99 rows=436374 width=112)
+                                Sort Key: p.id
+                                ->  Hash Join  (cost=240561.24..275191.27 rows=436374 width=112)
+                                      Hash Cond: (p.owneruserid = u.id)
+                                      ->  Hash Join  (cost=213939.66..248459.13 rows=5262 width=105)
+                                            Hash Cond: (p.id = c.postid)
+                                            ->  Seq Scan on posts p  (cost=0.00..34105.79 rows=16047 width=81)
+                                                  Filter: (creationdate >= '2023-01-01 00:00:00'::timestamp without time zone)
+                                            ->  Hash  (cost=212929.19..212929.19 rows=80838 width=24)
+                                                  ->  Partial HashAggregate  (cost=212120.81..212929.19 rows=80838 width=24)
+                                                        Group Key: c.postid
+                                                        ->  Hash Join  (cost=19507.40..192579.36 rows=2605526 width=16)
+                                                              Hash Cond: (ph.postid = c.postid)
+                                                              ->  Seq Scan on posthistory ph  (cost=0.00..70580.87 rows=849287 width=12)
+                                                              ->  Hash  (cost=15114.40..15114.40 rows=351440 width=4)
+                                                                    ->  Seq Scan on comments c  (cost=0.00..15114.40 rows=351440 width=4)
+                                      ->  Hash  (cost=21129.68..21129.68 rows=439352 width=19)
+                                            ->  Hash Join  (cost=11963.84..21129.68 rows=439352 width=19)
+                                                  Hash Cond: (b.userid = u.id)
+                                                  ->  Seq Scan on badges b  (cost=0.00..8012.52 rows=439352 width=4)
+                                                  ->  Hash  (cost=8623.93..8623.93 rows=267193 width=15)
+                                                        ->  Seq Scan on users u  (cost=0.00..8623.93 rows=267193 width=15)
+                          ->  Sort  (cost=106975.39..109290.60 rows=926084 width=4)
+                                Sort Key: v.postid
+                                ->  Seq Scan on votes v  (cost=0.00..15196.84 rows=926084 width=4)

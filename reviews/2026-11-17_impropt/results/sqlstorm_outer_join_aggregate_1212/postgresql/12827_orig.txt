@@ -1,0 +1,28 @@
+Merge Join  (cost=70855.46..70855.57 rows=5 width=77) (actual time=265.649..265.653 rows=5.00 loops=1)
+  Merge Cond: (pm.posttypeid = pt.id)
+  ->  Sort  (cost=70854.26..70854.27 rows=5 width=66) (actual time=263.515..263.517 rows=5.00 loops=1)
+        Sort Key: pm.posttypeid
+        Sort Method: quicksort  Memory: 25kB
+        ->  Subquery Scan on pm  (cost=70854.08..70854.20 rows=5 width=66) (actual time=263.503..263.508 rows=5.00 loops=1)
+              ->  HashAggregate  (cost=70854.08..70854.15 rows=5 width=66) (actual time=263.502..263.507 rows=5.00 loops=1)
+                    Group Key: p.posttypeid
+                    Batches: 1  Memory Usage: 32kB
+                    ->  Hash Left Join  (cost=46839.04..65073.83 rows=231210 width=8) (actual time=210.600..250.252 rows=122190.00 loops=1)
+                          Hash Cond: (p.owneruserid = u.id)
+                          ->  Hash Right Join  (cost=34875.20..52503.05 rows=231210 width=8) (actual time=161.084..185.126 rows=122190.00 loops=1)
+                                Hash Cond: (v.postid = p.id)
+                                ->  Seq Scan on votes v  (cost=0.00..15196.84 rows=926084 width=6) (actual time=0.021..27.363 rows=926084.00 loops=1)
+                                ->  Hash  (cost=34105.79..34105.79 rows=61553 width=10) (actual time=91.893..91.894 rows=60342.00 loops=1)
+                                      Buckets: 65536  Batches: 1  Memory Usage: 3100kB
+                                      ->  Seq Scan on posts p  (cost=0.00..34105.79 rows=61553 width=10) (actual time=0.037..84.564 rows=60342.00 loops=1)
+                                            Filter: (creationdate >= '2020-01-01 00:00:00'::timestamp without time zone)
+                                            Rows Removed by Filter: 186331
+                          ->  Hash  (cost=8623.93..8623.93 rows=267193 width=8) (actual time=48.817..48.817 rows=267193.00 loops=1)
+                                Buckets: 524288  Batches: 1  Memory Usage: 14534kB
+                                ->  Seq Scan on users u  (cost=0.00..8623.93 rows=267193 width=8) (actual time=0.030..22.630 rows=267193.00 loops=1)
+  ->  Sort  (cost=1.20..1.22 rows=8 width=13) (actual time=2.131..2.131 rows=6.00 loops=1)
+        Sort Key: pt.id
+        Sort Method: quicksort  Memory: 25kB
+        ->  Seq Scan on posttypes pt  (cost=0.00..1.08 rows=8 width=13) (actual time=2.119..2.120 rows=8.00 loops=1)
+Planning Time: 4.698 ms
+Execution Time: 266.744 ms
