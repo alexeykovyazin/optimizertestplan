@@ -1,0 +1,40 @@
+Times of a sample of the changed SQLStorm queries, local machine, seconds, the best of 2 runs, limit 60-70 s.
+query | before: rows, hash of the result or the error, time | after: the same
+
+the sorted aggregation becomes the hash aggregation, 14 of 284
+2      |   fail sort error -No free space found in temporary   29.63 |   fail operation was cancelled -Attachment level ti   60.01
+5026   |   fail operation was cancelled -Attachment level ti   60.49 |   fail operation was cancelled -Attachment level ti   60.23
+6110   |     17 0784e346                                       15.08 |     17 0784e346                                        0.94
+7222   |   fail operation was cancelled -Attachment level ti   60.20 |   fail operation was cancelled -Attachment level ti   60.10
+8575   |     10 981c218e                                       15.12 |     10 981c218e                                        9.68
+9794   |    123 a1fefd81                                        7.90 |    123 a1fefd81                                        3.73
+10597  |    100 ef9632c8                                        5.23 |    100 ef9632c8                                        2.53
+11954  |    100 5ae3788e                                       50.71 |   fail No free space found in temporary directories   19.94
+12799  |  16071 f85bc470                                        1.01 |  16071 f85bc470                                        0.66
+13745  |    100 71e44727                                       11.17 |    100 71e44727                                        6.55
+14931  |  16313 943e00fd                                        1.32 |  16313 943e00fd                                        1.01
+18205  |     10 a50bbfa6                                        4.57 |     10 a50bbfa6                                        2.45
+22024  |      0 d7517139                                       14.47 |      0 d7517139                                       10.35
+27600  |  28268 93949c0d                                       40.13 |  28268 93949c0d                                       35.20
+
+A first version of the change had no cap of the groups by the rows of the compiled input: 15 plans got a hash
+outer join with a full scan above the aggregate and ran slower (5654: 0.67 -> 10.7, 28445: 0.14 -> 11.1,
+71: 0.53 -> 3.0). The final build returns their old joins: 5654 - 0.67, 28445 - 0.14, 71 - 0.55.
+
+an outer join above the aggregate changes its method
+2453   |     16 10d2e80e                                        6.01 |     16 10d2e80e                                        5.35
+5756   |     10 ba0d2fde                                        0.18 |     10 ba0d2fde                                        0.09
+5297   |     38 abeed86d                                        0.61 |     38 abeed86d                                        0.28
+8162   |     20 bf10a18b                                        0.63 |     20 bf10a18b                                        0.57
+1291   |     10 73146f66                                        1.14 |     10 73146f66                                        1.08
+1472   |     28 81c85a0e                                        0.97 |     28 81c85a0e                                        0.97
+6531   |     16 01d97176                                        0.35 |     16 01d97176                                        0.21
+8752   |     35 e3c1c7ca                                        0.74 |     35 e3c1c7ca                                        0.54
+7814   |     22 c9260b7c                                        0.95 |     22 c9260b7c                                        0.52
+8726   |     10 c952b02c                                        0.11 |     10 c952b02c                                        0.05
+9231   |     39 327752e6                                        0.66 |     39 327752e6                                        0.32
+22574  |     10 e6b8dbde                                        0.82 |     10 e6b8dbde                                        0.48
+11954  |    100 5ae3788e                                       45.40 |   fail No free space found in temporary directories   20.55
+
+11954 with the temporary directory on a disk with 59 GB free: before 44.4, after 40.7 (the same result).
+27204: the hash differs by rows of equal ROW_NUMBER() keys; its aggregate returns the same 101563 rows.

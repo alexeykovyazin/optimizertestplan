@@ -1,0 +1,612 @@
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Hash Join (outer) (keys: 1, total key length: 4)
+                -> Table "P" Full Scan
+                -> Record Buffer (record length: 193)
+                    -> Table "U" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "C" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+
+T1                        6000                                         14000                                         12000                                          9000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Hash Join (inner) (keys: 1, total key length: 4)
+                -> Table "P" Full Scan
+                -> Record Buffer (record length: 193)
+                    -> Table "U" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "C" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+
+T2                        4758                                         11109                                          9528                                          7155 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Hash Join (inner) (keys: 1, total key length: 4)
+            -> Hash Join (inner) (keys: 1, total key length: 4)
+                -> Table "P" Full Scan
+                -> Record Buffer (record length: 193)
+                    -> Table "U" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "C" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+
+T3                        3177                                          9528                                          9528                                          7155 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 3, key length: 331, group length: 280)
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Hash Join (outer) (keys: 1, total key length: 4)
+                -> Hash Join (outer) (keys: 1, total key length: 4)
+                    -> Table "P" Full Scan
+                    -> Record Buffer (record length: 193)
+                        -> Table "U" Full Scan
+                -> Record Buffer (record length: 193)
+                    -> Table "G" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "C" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X U NATURAL), X G NATURAL), X C NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X U NATURAL), X G NATURAL), X C NATURAL)
+
+PLAN HASH (HASH (HASH (X P NATURAL, X U NATURAL), X G NATURAL), X C NATURAL)
+
+T4                        6000                                         14000                                         12000                                          9000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Hash Join (outer) (keys: 1, total key length: 4)
+                -> Table "P" Full Scan
+                -> Record Buffer (record length: 33)
+                    -> Table "C" Full Scan
+            -> Record Buffer (record length: 193)
+                -> Table "U" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X U NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X U NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X U NATURAL)
+
+T5                        7273                                         14000                                         12000                                          9000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Table "P" Full Scan
+            -> Record Buffer (record length: 193)
+                -> Filter
+                    -> Table "U" Access By ID
+                        -> Bitmap
+                            -> Index "U_PK" Range Scan (upper bound: 1/1)
+
+-- line 5, column 3
+PLAN HASH (X P NATURAL, X U INDEX (U_PK))
+-- line 11, column 3
+PLAN HASH (X P NATURAL, X U INDEX (U_PK))
+
+PLAN HASH (X P NATURAL, X U INDEX (U_PK))
+
+T6                       13765                                         13765                                         12514                                        109077 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Nested Loop Join (outer)
+            -> Table "P" Full Scan
+            -> Hash Join (outer) (keys: 1, total key length: 4)
+                -> Filter
+                    -> Table "C" Access By ID
+                        -> Bitmap
+                            -> Index "C_PID" Range Scan (full match)
+                -> Record Buffer (record length: 193)
+                    -> Filter
+                        -> Table "U" Access By ID
+                            -> Bitmap
+                                -> Index "U_PK" Unique Scan
+
+-- line 5, column 3
+PLAN JOIN (X P NATURAL, HASH (X C INDEX (C_PID), X U INDEX (U_PK)))
+-- line 11, column 3
+PLAN JOIN (X P NATURAL, HASH (X C INDEX (C_PID), X U INDEX (U_PK)))
+
+PLAN JOIN (X P NATURAL, HASH (X C INDEX (C_PID), X U INDEX (U_PK)))
+
+T7                        6000                                         14000                                         12725                                        111966 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Nested Loop Join (outer)
+            -> Hash Join (inner) (keys: 2, total key length: 8)
+                -> Table "P" Full Scan
+                -> Record Buffer (record length: 193)
+                    -> Table "K" Full Scan
+            -> Filter
+                -> Table "C" Access By ID
+                    -> Bitmap
+                        -> Index "C_PID" Range Scan (full match)
+
+-- line 5, column 3
+PLAN JOIN (HASH (X P NATURAL, X K NATURAL), X C INDEX (C_PID))
+-- line 11, column 3
+PLAN JOIN (HASH (X P NATURAL, X K NATURAL), X C INDEX (C_PID))
+
+PLAN JOIN (HASH (X P NATURAL, X K NATURAL), X C INDEX (C_PID))
+
+T8                         283                                           692                                           599                                           414 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Hash Join (inner) (keys: 1, total key length: 4)
+            -> Table "P" Full Scan
+            -> Record Buffer (record length: 193)
+                -> Table "K" Full Scan
+
+-- line 5, column 3
+PLAN HASH (X P NATURAL, X K NATURAL)
+-- line 11, column 3
+PLAN HASH (X P NATURAL, X K NATURAL)
+
+PLAN HASH (X P NATURAL, X K NATURAL)
+
+T9                        9516                                          9516                                          9516                                         76150 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Nested Loop Join (outer)
+                -> Table "P" Full Scan
+                -> Filter
+                    -> Table "T" Access By ID
+                        -> Bitmap
+                            -> Index "T_PK" Unique Scan
+            -> Record Buffer (record length: 33)
+                -> Table "C" Full Scan
+
+-- line 5, column 3
+PLAN HASH (JOIN (X P NATURAL, X T INDEX (T_PK)), X C NATURAL)
+-- line 11, column 3
+PLAN HASH (JOIN (X P NATURAL, X T INDEX (T_PK)), X C NATURAL)
+
+PLAN HASH (JOIN (X P NATURAL, X T INDEX (T_PK)), X C NATURAL)
+
+T10                       6000                                         14000                                         12000                                          9000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Hash Join (outer) (keys: 1, total key length: 4)
+                -> Table "P" Full Scan
+                -> Record Buffer (record length: 193)
+                    -> Table "U" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "C" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+
+T11                       6000                                         14000                                         12000                                          9000 
+
+
+Sub-query
+    -> Filter
+        -> Table "K" as "X" Access By ID
+            -> Bitmap
+                -> Index "K_PK" Range Scan (lower bound: 1/2, upper bound: 2/2)
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Table "P" Full Scan
+            -> Record Buffer (record length: 193)
+                -> Table "U" Full Scan
+
+PLAN (X X INDEX (K_PK))
+-- line 5, column 3
+PLAN HASH (X P NATURAL, X U NATURAL)
+PLAN (X X INDEX (K_PK))
+-- line 11, column 3
+PLAN HASH (X P NATURAL, X U NATURAL)
+
+PLAN (X X INDEX (K_PK))
+PLAN HASH (X P NATURAL, X U NATURAL)
+
+T12                       6000                                          6000                                          5455                                         48008 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Hash Join (outer) (keys: 1, total key length: 8)
+                -> Table "P" Full Scan
+                -> Record Buffer (record length: 201)
+                    -> Table "W" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "C" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X W NATURAL), X C NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (X P NATURAL, X W NATURAL), X C NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X W NATURAL), X C NATURAL)
+
+T14                      14471                                         33760                                         28936                                         21700 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Hash Join (outer) (keys: 1, total key length: 4)
+                -> Hash Join (outer) (keys: 1, total key length: 4)
+                    -> Hash Join (outer) (keys: 1, total key length: 4)
+                        -> Table "P" Full Scan
+                        -> Record Buffer (record length: 193)
+                            -> Table "U" Full Scan
+                    -> Record Buffer (record length: 33)
+                        -> Table "C" Full Scan
+                -> Record Buffer (record length: 25)
+                    -> Table "C" as "C2" Full Scan
+            -> Record Buffer (record length: 25)
+                -> Table "K" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X C2 NATURAL), X K NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X C2 NATURAL), X K NATURAL)
+
+PLAN HASH (HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X C2 NATURAL), X K NATURAL)
+
+T13                       6000                                        134963                                        131382                                         82756 
+
+
+-- line 5, column 3
+PLAN SORT (HASH (HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X C2 NATURAL), X K NATURAL))
+-- line 12, column 3
+PLAN SORT (HASH (HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X C2 NATURAL), X K NATURAL))
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Hash Join (outer) (keys: 1, total key length: 4)
+                -> Table "P" Full Scan
+                -> Record Buffer (record length: 193)
+                    -> Table "U" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "C" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+
+T1                        6000                                         14000                                         12000                                          9000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Hash Join (inner) (keys: 1, total key length: 4)
+                -> Table "P" Full Scan
+                -> Record Buffer (record length: 193)
+                    -> Table "U" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "C" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+
+T2                        4758                                         11109                                          9528                                          7155 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Hash Join (inner) (keys: 1, total key length: 4)
+            -> Hash Join (inner) (keys: 1, total key length: 4)
+                -> Table "P" Full Scan
+                -> Record Buffer (record length: 193)
+                    -> Table "U" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "C" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+
+T3                        3177                                          9528                                          9528                                          7155 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 3, key length: 331, group length: 280)
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Hash Join (outer) (keys: 1, total key length: 4)
+                -> Hash Join (outer) (keys: 1, total key length: 4)
+                    -> Table "P" Full Scan
+                    -> Record Buffer (record length: 193)
+                        -> Table "U" Full Scan
+                -> Record Buffer (record length: 193)
+                    -> Table "G" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "C" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X U NATURAL), X G NATURAL), X C NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X U NATURAL), X G NATURAL), X C NATURAL)
+
+PLAN HASH (HASH (HASH (X P NATURAL, X U NATURAL), X G NATURAL), X C NATURAL)
+
+T4                        6000                                         14000                                         12000                                          9000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Hash Join (outer) (keys: 1, total key length: 4)
+                -> Table "P" Full Scan
+                -> Record Buffer (record length: 33)
+                    -> Table "C" Full Scan
+            -> Record Buffer (record length: 193)
+                -> Table "U" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X U NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X U NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X U NATURAL)
+
+T5                        7273                                         14000                                         12000                                          9000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Nested Loop Join (outer)
+            -> Table "P" Full Scan
+            -> Filter
+                -> Table "U" Access By ID
+                    -> Bitmap And
+                        -> Bitmap
+                            -> Index "U_REP" Range Scan (full match)
+                        -> Bitmap
+                            -> Index "U_PK" Range Scan (upper bound: 1/1)
+
+-- line 5, column 3
+PLAN JOIN (X P NATURAL, X U INDEX (U_REP, U_PK))
+-- line 11, column 3
+PLAN JOIN (X P NATURAL, X U INDEX (U_REP, U_PK))
+
+PLAN JOIN (X P NATURAL, X U INDEX (U_REP, U_PK))
+
+T6                       13765                                         13765                                         12514                                        109077 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Nested Loop Join (outer)
+            -> Table "P" Full Scan
+            -> Hash Join (outer) (keys: 1, total key length: 4)
+                -> Filter
+                    -> Table "C" Access By ID
+                        -> Bitmap
+                            -> Index "C_PID" Range Scan (full match)
+                -> Record Buffer (record length: 193)
+                    -> Filter
+                        -> Table "U" Access By ID
+                            -> Bitmap
+                                -> Index "U_PK" Unique Scan
+
+-- line 5, column 3
+PLAN JOIN (X P NATURAL, HASH (X C INDEX (C_PID), X U INDEX (U_PK)))
+-- line 11, column 3
+PLAN JOIN (X P NATURAL, HASH (X C INDEX (C_PID), X U INDEX (U_PK)))
+
+PLAN JOIN (X P NATURAL, HASH (X C INDEX (C_PID), X U INDEX (U_PK)))
+
+T7                        6000                                         14000                                         12725                                        111966 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Hash Join (inner) (keys: 2, total key length: 8)
+                -> Table "P" Full Scan
+                -> Record Buffer (record length: 193)
+                    -> Table "K" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "C" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X K NATURAL), X C NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (X P NATURAL, X K NATURAL), X C NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X K NATURAL), X C NATURAL)
+
+T8                         283                                           692                                           599                                           414 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Hash Join (inner) (keys: 1, total key length: 4)
+            -> Table "P" Full Scan
+            -> Record Buffer (record length: 193)
+                -> Table "K" Full Scan
+
+-- line 5, column 3
+PLAN HASH (X P NATURAL, X K NATURAL)
+-- line 11, column 3
+PLAN HASH (X P NATURAL, X K NATURAL)
+
+PLAN HASH (X P NATURAL, X K NATURAL)
+
+T9                        9516                                          9516                                          9516                                         76150 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Nested Loop Join (outer)
+                -> Table "P" Full Scan
+                -> Filter
+                    -> Table "T" Access By ID
+                        -> Bitmap
+                            -> Index "T_PK" Unique Scan
+            -> Record Buffer (record length: 33)
+                -> Table "C" Full Scan
+
+-- line 5, column 3
+PLAN HASH (JOIN (X P NATURAL, X T INDEX (T_PK)), X C NATURAL)
+-- line 11, column 3
+PLAN HASH (JOIN (X P NATURAL, X T INDEX (T_PK)), X C NATURAL)
+
+PLAN HASH (JOIN (X P NATURAL, X T INDEX (T_PK)), X C NATURAL)
+
+T10                       6000                                         14000                                         12000                                          9000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Hash Join (outer) (keys: 1, total key length: 4)
+                -> Table "P" Full Scan
+                -> Record Buffer (record length: 193)
+                    -> Table "U" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "C" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL)
+
+T11                       6000                                         14000                                         12000                                          9000 
+
+
+Sub-query
+    -> Filter
+        -> Table "K" as "X" Access By ID
+            -> Bitmap
+                -> Index "K_PK" Range Scan (lower bound: 1/2, upper bound: 2/2)
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Table "P" Full Scan
+            -> Record Buffer (record length: 193)
+                -> Table "U" Full Scan
+
+PLAN (X X INDEX (K_PK))
+-- line 5, column 3
+PLAN HASH (X P NATURAL, X U NATURAL)
+PLAN (X X INDEX (K_PK))
+-- line 11, column 3
+PLAN HASH (X P NATURAL, X U NATURAL)
+
+PLAN (X X INDEX (K_PK))
+PLAN HASH (X P NATURAL, X U NATURAL)
+
+T12                       6000                                          6000                                          5455                                         48008 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Hash Join (outer) (keys: 1, total key length: 8)
+                -> Table "P" Full Scan
+                -> Record Buffer (record length: 201)
+                    -> Table "W" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "C" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X W NATURAL), X C NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (X P NATURAL, X W NATURAL), X C NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X W NATURAL), X C NATURAL)
+
+T14                      14471                                         33760                                         28936                                         21700 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 168, group length: 280)
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Hash Join (outer) (keys: 1, total key length: 4)
+                -> Hash Join (outer) (keys: 1, total key length: 4)
+                    -> Hash Join (outer) (keys: 1, total key length: 4)
+                        -> Table "P" Full Scan
+                        -> Record Buffer (record length: 193)
+                            -> Table "U" Full Scan
+                    -> Record Buffer (record length: 33)
+                        -> Table "C" Full Scan
+                -> Record Buffer (record length: 25)
+                    -> Table "C" as "C2" Full Scan
+            -> Record Buffer (record length: 25)
+                -> Table "K" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X C2 NATURAL), X K NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X C2 NATURAL), X K NATURAL)
+
+PLAN HASH (HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X C2 NATURAL), X K NATURAL)
+
+T13                       6000                                        134963                                        131382                                         82756 
+
+
+-- line 5, column 3
+PLAN SORT (HASH (HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X C2 NATURAL), X K NATURAL))
+-- line 12, column 3
+PLAN SORT (HASH (HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X C2 NATURAL), X K NATURAL))
+
+##### rc=0

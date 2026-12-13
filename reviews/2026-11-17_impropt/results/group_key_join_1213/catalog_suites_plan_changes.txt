@@ -1,0 +1,25 @@
+Suites of bench/queries, plans before (c28e82b2b8) and after, settings off (SubQueryConversion) and all
+(+ TableExpressionJoinByCost, SpecialJoinOrderByCost).
+
+off  tpch   queries    22  changed 1  tpch/tpch_10.sql
+       tpch/tpch_10.sql before: -> Hash Aggregate (keys: 2, key length: 108, group length: 96)
+       tpch/tpch_10.sql after: -> Hash Aggregate (keys: 1, key length: 5, group length: 96)
+off  jcch   queries    44  changed 2  jcch-norm/jcch_norm_10.sql jcch-skew/jcch_skew_10.sql
+       jcch-norm/jcch_norm_10.sql before: -> Hash Aggregate (keys: 2, key length: 108, group length: 96)
+       jcch-norm/jcch_norm_10.sql after: -> Hash Aggregate (keys: 1, key length: 5, group length: 96)
+       jcch-skew/jcch_skew_10.sql before: -> Hash Aggregate (keys: 2, key length: 108, group length: 96)
+       jcch-skew/jcch_skew_10.sql after: -> Hash Aggregate (keys: 1, key length: 5, group length: 96)
+off  dsb    queries   465  changed 0  
+off  imdb   queries  5834  changed 0  
+off  stats  queries  3381  changed 0  
+all  tpch   queries    22  changed 1  tpch/tpch_10.sql
+       tpch/tpch_10.sql before: -> Hash Aggregate (keys: 2, key length: 108, group length: 96)
+       tpch/tpch_10.sql after: -> Hash Aggregate (keys: 1, key length: 5, group length: 96)
+all  jcch   queries    44  changed 2  jcch-norm/jcch_norm_10.sql jcch-skew/jcch_skew_10.sql
+       jcch-norm/jcch_norm_10.sql before: -> Hash Aggregate (keys: 2, key length: 108, group length: 96)
+       jcch-norm/jcch_norm_10.sql after: -> Hash Aggregate (keys: 1, key length: 5, group length: 96)
+       jcch-skew/jcch_skew_10.sql before: -> Hash Aggregate (keys: 2, key length: 108, group length: 96)
+       jcch-skew/jcch_skew_10.sql after: -> Hash Aggregate (keys: 1, key length: 5, group length: 96)
+all  dsb    queries   465  changed 0  
+all  imdb   queries  5834  changed 0  
+all  stats  queries  3381  changed 0  
