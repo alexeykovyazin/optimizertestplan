@@ -1,0 +1,63 @@
+===== 11978.sql
+Select Expression
+    -> First N Records
+        -> Top N Sort (top: 100, record length: 1452, key length: 8)
+            -> Hash Aggregate (keys: 2, key length: 168, group length: 264)
+                -> Hash Join (outer) (keys: 2, total key length: 8)
+                    -> Hash Join (outer) (keys: 1, total key length: 4)
+                        -> Hash Join (outer) (keys: 1, total key length: 4)
+                            -> Filter
+                                -> Table "POSTS" as "P" Full Scan
+                            -> Record Buffer (record length: 193)
+                                -> Table "USERS" as "U" Full Scan
+                        -> Record Buffer (record length: 33)
+                            -> Table "COMMENTS" as "C" Full Scan
+                    -> Record Buffer (record length: 33)
+                        -> Filter
+                            -> Table "VOTES" as "V" Access By ID
+                                -> Bitmap
+                                    -> Index "FK_VOTES_VOTETYPEID" Range Scan (full match)
+11978.sql rows 100 00255cb9 times 0.290 0.280 0.279 
+===== 12827.sql
+Select Expression
+    -> Sort (record length: 300, key length: 8)
+        -> Nested Loop Join (inner)
+            -> Hash Aggregate (keys: 1, key length: 3, group length: 400)
+                -> Nested Loop Join (outer)
+                    -> Hash Join (outer) (keys: 1, total key length: 4)
+                        -> Filter
+                            -> Table "POSTS" as "PM P" Full Scan
+                        -> Record Buffer (record length: 33)
+                            -> Table "VOTES" as "PM V" Full Scan
+                    -> Filter
+                        -> Table "USERS" as "PM UM U" Access By ID
+                            -> Bitmap
+                                -> Index "PK_USERS" Unique Scan
+            -> Filter
+                -> Table "POSTTYPES" as "PT" Access By ID
+                    -> Bitmap
+                        -> Index "PK_POSTTYPES" Unique Scan
+12827.sql rows 5 f71ca6a3 times 0.451 0.447 0.460 
+===== 10412.sql
+Select Expression
+    -> First N Records
+        -> Top N Sort (top: 100, record length: 1460, key length: 16)
+            -> Hash Aggregate (keys: 2, key length: 168, group length: 304)
+                -> Hash Join (outer) (keys: 1, total key length: 4)
+                    -> Hash Join (outer) (keys: 1, total key length: 4)
+                        -> Hash Join (outer) (keys: 1, total key length: 4)
+                            -> Hash Join (outer) (keys: 1, total key length: 4)
+                                -> Hash Join (outer) (keys: 1, total key length: 4)
+                                    -> Filter
+                                        -> Table "POSTS" as "P" Full Scan
+                                    -> Record Buffer (record length: 193)
+                                        -> Table "USERS" as "U" Full Scan
+                                -> Record Buffer (record length: 33)
+                                    -> Table "COMMENTS" as "C" Full Scan
+                            -> Record Buffer (record length: 33)
+                                -> Table "VOTES" as "V" Full Scan
+                        -> Record Buffer (record length: 33)
+                            -> Table "BADGES" as "B" Full Scan
+                    -> Record Buffer (record length: 33)
+                        -> Table "POSTHISTORY" as "PH" Full Scan
+10412.sql rows 100 692bbdd6 times 7.244 7.299 7.279 

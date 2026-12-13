@@ -1,0 +1,76 @@
+===== 11978.sql
+Select Expression
+    -> First N Records
+        -> Top N Sort (top: 100, record length: 1452, key length: 8)
+            -> Hash Aggregate (keys: 2, key length: 168, group length: 264)
+                -> Hash Join (outer) (keys: 2, total key length: 8)
+                    -> Nested Loop Join (outer)
+                        -> Nested Loop Join (outer)
+                            -> Filter
+                                -> Table "POSTS" as "P" Full Scan
+                            -> Filter
+                                -> Table "USERS" as "U" Access By ID
+                                    -> Bitmap
+                                        -> Index "PK_USERS" Unique Scan
+                        -> Filter
+                            -> Table "COMMENTS" as "C" Access By ID
+                                -> Bitmap
+                                    -> Index "FK_COMMENTS_POSTID" Range Scan (full match)
+                    -> Record Buffer (record length: 33)
+                        -> Filter
+                            -> Table "VOTES" as "V" Access By ID
+                                -> Bitmap
+                                    -> Index "FK_VOTES_VOTETYPEID" Range Scan (full match)
+11978.sql rows 100 00255cb9 times 0.182 0.171 0.171 
+===== 12827.sql
+Select Expression
+    -> Sort (record length: 300, key length: 8)
+        -> Nested Loop Join (inner)
+            -> Hash Aggregate (keys: 1, key length: 3, group length: 400)
+                -> Nested Loop Join (outer)
+                    -> Nested Loop Join (outer)
+                        -> Filter
+                            -> Table "POSTS" as "PM P" Full Scan
+                        -> Filter
+                            -> Table "VOTES" as "PM V" Access By ID
+                                -> Bitmap
+                                    -> Index "FK_VOTES_POSTID" Range Scan (full match)
+                    -> Filter
+                        -> Table "USERS" as "PM UM U" Access By ID
+                            -> Bitmap
+                                -> Index "PK_USERS" Unique Scan
+            -> Filter
+                -> Table "POSTTYPES" as "PT" Access By ID
+                    -> Bitmap
+                        -> Index "PK_POSTTYPES" Unique Scan
+12827.sql rows 5 f71ca6a3 times 0.360 0.364 0.361 
+===== 10412.sql
+Select Expression
+    -> First N Records
+        -> Top N Sort (top: 100, record length: 1460, key length: 16)
+            -> Aggregate
+                -> Sort (record length: 1580, key length: 1412)
+                    -> Hash Join (outer) (keys: 1, total key length: 4)
+                        -> Hash Join (outer) (keys: 1, total key length: 4)
+                            -> Nested Loop Join (outer)
+                                -> Nested Loop Join (outer)
+                                    -> Nested Loop Join (outer)
+                                        -> Filter
+                                            -> Table "POSTS" as "P" Full Scan
+                                        -> Filter
+                                            -> Table "USERS" as "U" Access By ID
+                                                -> Bitmap
+                                                    -> Index "PK_USERS" Unique Scan
+                                    -> Filter
+                                        -> Table "COMMENTS" as "C" Access By ID
+                                            -> Bitmap
+                                                -> Index "FK_COMMENTS_POSTID" Range Scan (full match)
+                                -> Filter
+                                    -> Table "VOTES" as "V" Access By ID
+                                        -> Bitmap
+                                            -> Index "FK_VOTES_POSTID" Range Scan (full match)
+                            -> Record Buffer (record length: 33)
+                                -> Table "BADGES" as "B" Full Scan
+                        -> Record Buffer (record length: 33)
+                            -> Table "POSTHISTORY" as "PH" Full Scan
+10412.sql rows -1 sort error -No free space found in temporary directories -operating system direc times 40.833 46.163 46.083 
