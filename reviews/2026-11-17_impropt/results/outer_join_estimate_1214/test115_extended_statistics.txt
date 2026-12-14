@@ -1,0 +1,30 @@
+Test 115 with the collected extended statistics: ExtendedStatistics = true, ShowExplainCardinality = true,
+ALTER DATABASE ADD EXTENDED STATISTICS and ALTER DATABASE REFRESH STATISTICS before the queries.
+
+Build of the note 4.113 (before the change):
+E1  fact 100000  estimate 100000     Hash Join                  ok
+E2  fact 300000  estimate 300000     Hash Join                  ok
+E3  fact 60000   estimate 60000      Hash Join                  ok
+E4  fact 20000   estimate 20000      Hash Join                  ok
+E5  fact 40000   estimate 40000      Hash Join                  
+E6  fact 10000   estimate 2801       Hash Join                  FAILED
+E7  fact 60000   estimate 100000     Nested Loop Join           ok
+A1  fact 20000   estimate 300000     Hash Join                  ok (hash aggregation, sums)
+A2  fact 40000   estimate 100000     Hash Join                  
+F1  fact 5000    estimate 37556      Hash Join                  FAILED
+failed: 2
+
+Build of the note 4.114:
+E1  fact 100000  estimate 100000     Hash Join                  ok
+E2  fact 300000  estimate 300000     Hash Join                  ok
+E3  fact 60000   estimate 60000      Hash Join                  ok
+E4  fact 20000   estimate 20000      Hash Join                  ok
+E5  fact 40000   estimate 40000      Hash Join                  
+E6  fact 10000   estimate 2801       Hash Join                  FAILED
+E7  fact 60000   estimate 100000     Nested Loop Join           ok
+A1  fact 20000   estimate 300000     Hash Join                  ok (hash aggregation, sums)
+A2  fact 40000   estimate 100000     Hash Join                  
+F1  fact 5000    estimate 37556      Nested Loop Join           ok (nested loop by the index, sums)
+failed: 1
+
+E6 is wrong on both builds: the join statistics divide by the distinct values of the key in the whole table.
