@@ -1,0 +1,27 @@
+Key queries and the 7 queries that finished on the new build only, run again.
+Local machine, default settings, 33 GB free on the disk of the temporary files. Builds run in turn.
+A - the note 4.113, B - the note 4.114. Columns: query, rows, hash of the rows, times of the runs (seconds).
+
+Key queries, 3 runs, limit 120 s. A:
+11954.sql rows 100 5ae3788e times 45.837 82.352 73.643 
+12827.sql rows 5 f71ca6a3 times 1.171 0.518 0.549 
+B:
+11954.sql rows 100 5ae3788e times 59.894 25.440 23.772 
+12827.sql rows 5 f71ca6a3 times 0.572 0.559 0.584 
+
+The 7 queries, 1 run, limit 150 s. A:
+7944.sql rows -1 operation was cancelled -Attachment level timeout expired. times 152.087 
+9106.sql rows 0 d7517139 times 130.993 
+10911.sql rows 10 560ccdbb times 77.538 
+12659.sql rows 100 bf9c86a9 times 55.634 
+13098.sql rows -1 operation was cancelled -Attachment level timeout expired. times 151.456 
+4968.sql rows -1 sort error -No free space found in temporary directories -operating system direc times 125.405 
+38.sql rows 464 ee5ea229 times 59.940 
+B:
+7944.sql rows 50 dbafb73d times 11.984 
+9106.sql rows 0 d7517139 times 21.899 
+10911.sql rows 10 560ccdbb times 10.009 
+12659.sql rows 100 bf9c86a9 times 28.135 
+13098.sql rows 100 a915125b times 19.255 
+4968.sql rows 0 d7517139 times 16.263 
+38.sql rows 464 ee5ea229 times 24.000 
