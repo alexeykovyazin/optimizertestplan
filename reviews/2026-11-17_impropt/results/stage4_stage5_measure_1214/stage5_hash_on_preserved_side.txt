@@ -1,0 +1,20 @@
+Stage 5 (hash table on the preserved side), measurement on the build of the note 4.114. Local machine, default settings.
+No such join exists in the engine. The inner hash join hashes the smaller side, so the inner join of the same tables
+shows the time a left join would have with the hash table on the preserved side (without the rows that have no pair).
+The key is an expression (v.postid + 0), so no index is used. The best of 5 runs, seconds.
+
+select count(*), max(v.id + p.id) from posts p [left] join votes v on v.postid + 0 = p.id [where ...]
+POSTS 228 706 rows, VOTES 926 084 rows.
+
+preserved side                      left join (VOTES hashed)   inner join (POSTS hashed)   gain
+all the rows of POSTS               0.448                      0.377                       16 %
+creationdate >= '2023-01-01'        0.277                      0.205                       26 %
+id < 3000                           0.221                      0.168                       24 %
+
+The gain is 0.05 .. 0.07 s per join over the biggest table of the database (the hash table fits in memory).
+
+Scope by the plans: a left hash join whose hashed side is a whole table (VOTES, POSTHISTORY, COMMENTS, POSTS, BADGES)
+without a filter:
+  local settings: 7 939 queries (15 489 joins) with such a join that is not counted; 1 192 queries only with counted ones;
+  stand settings: 7 762 queries (15 160 joins); 1 195 queries only with counted ones.
+The gain exists only where the preserved side is smaller than the hashed table; the plans do not show it.

@@ -1,0 +1,33 @@
+Stage 4 (order of the left joins), measurement on the build of the note 4.114. Local machine, default settings.
+
+1. Scope by the plans (scan4.py): a one-row lookup (Unique Scan) joined above a multiplying, not counted left join.
+   17 936 plans: 175 queries have the pattern (local settings 175, stand settings 164). The ON conditions are not checked: upper bound.
+2. Rewrite (mkrw.py): the one-row left join is moved before the multiplying one when its ON does not read that table.
+   60 of the 175 queries are rewritten. Each pair (original, rewrite) runs on the same build, the best of 2 runs, limit 40 s.
+
+pairs 60 finish both 47 equal rows 47 orig only 0 rewrite only 0
+sum 225.6 -> 211.6 faster >10%: 9 slower >10%: 1
+  5882.sql     0.446 ->   0.078 x0.17
+  1021.sql     8.638 ->   4.719 x0.55
+  27641.sql    2.149 ->   1.221 x0.57
+  23278.sql    4.329 ->   3.065 x0.71
+  5646.sql    19.064 ->  15.927 x0.84
+  30583.sql    9.387 ->   7.942 x0.85
+  11693.sql    0.558 ->   0.475 x0.85
+  11401.sql    0.632 ->   0.550 x0.87
+  2451.sql     0.921 ->   0.818 x0.89
+  3889.sql     0.111 ->   0.100 x0.90
+  21004.sql   37.138 ->  33.657 x0.91
+  11608.sql    0.066 ->   0.060 x0.91
+  ...
+  9889.sql     0.038 ->   0.039 x1.03
+  11516.sql    0.060 ->   0.063 x1.05
+  22454.sql    1.282 ->   1.353 x1.06
+  30668.sql   21.740 ->  23.242 x1.07
+  4422.sql     0.101 ->   0.109 x1.08
+  23107.sql    4.116 ->   5.808 x1.41
+differ: []
+
+[exited with code 0]
+
+The query 12827 (the join is to a CTE, mkrw.py does not rewrite it), rewritten by hand, the best of 3: 0.376 -> 0.316 s.
