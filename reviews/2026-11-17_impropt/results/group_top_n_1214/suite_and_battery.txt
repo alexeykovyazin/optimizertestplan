@@ -1,0 +1,27 @@
+Regression suite, engine of the note 4.113:
+104 tests pass
+fail (known before the change):
+102_subquery_result_cache.sql                 rc=1 6s
+18_m2def.sql                                  rc=1 0s
+19_s8.sql                                     rc=1 0s
+20_n1.sql                                     rc=1 0s
+45_like_eq_twin_translit.sql                  rc=1 0s
+54_old_stat_storage.sql                       rc=1 0s
+88_review_compile_time_folding.sql            rc=1 2s
+
+Differential battery, 1 099 queries, the plain setting against four settings:
+rx_plain vs rx_te: queries 1099, plan differs 787, RESULT DIFFERS 0
+rx_plain vs rx_sj: queries 1099, plan differs 468, RESULT DIFFERS 0
+rx_plain vs rx_all: queries 1099, plan differs 787, RESULT DIFFERS 0
+
+Suites of the test catalog, 9 746 queries, two settings, plans against the note 4.112:
+off_tpch: queries 22/22 (22 common), plans 22 -> 22, status differs 0, changed 0 (replayed 0), structural 0
+off_jcch: queries 44/44 (44 common), plans 44 -> 44, status differs 0, changed 0 (replayed 0), structural 0
+off_dsb: queries 465/465 (465 common), plans 465 -> 465, status differs 0, changed 0 (replayed 0), structural 0
+off_imdb: queries 5834/5834 (5834 common), plans 5834 -> 5834, status differs 0, changed 0 (replayed 0), structural 0
+off_stats: queries 3381/3381 (3381 common), plans 3381 -> 3381, status differs 0, changed 0 (replayed 0), structural 0
+all_tpch: queries 22/22 (22 common), plans 22 -> 22, status differs 0, changed 0 (replayed 0), structural 0
+all_jcch: queries 44/44 (44 common), plans 44 -> 44, status differs 0, changed 0 (replayed 0), structural 0
+all_dsb: queries 465/465 (465 common), plans 465 -> 465, status differs 0, changed 0 (replayed 0), structural 0
+all_imdb: queries 5834/5834 (5834 common), plans 5834 -> 5834, status differs 0, changed 0 (replayed 0), structural 0
+all_stats: queries 3381/3381 (3381 common), plans 3381 -> 3381, status differs 0, changed 0 (replayed 0), structural 0

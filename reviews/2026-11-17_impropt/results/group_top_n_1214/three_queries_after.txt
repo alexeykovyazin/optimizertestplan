@@ -1,0 +1,88 @@
+===== 11978.sql
+Select Expression
+    -> First N Records
+        -> Top N Sort (top: 100, record length: 1452, key length: 8)
+            -> Hash Aggregate (keys: 1, key length: 5, group length: 264)
+                -> Nested Loop Join (outer)
+                    -> Nested Loop Join (outer)
+                        -> Nested Loop Join (outer)
+                            -> First N Records
+                                -> Refetch
+                                    -> Top N Sort (top: 100, record length: 28, key length: 8)
+                                        -> Filter
+                                            -> Table "POSTS" as "P" Full Scan
+                            -> Filter
+                                -> Table "USERS" as "U" Access By ID
+                                    -> Bitmap
+                                        -> Index "PK_USERS" Unique Scan
+                        -> Count (matches replayed)
+                            -> Filter
+                                -> Table "COMMENTS" as "C" Access By ID
+                                    -> Bitmap
+                                        -> Index "FK_COMMENTS_POSTID" Range Scan (full match)
+                    -> Count (matches replayed)
+                        -> Filter
+                            -> Table "VOTES" as "V" Access By ID
+                                -> Bitmap
+                                    -> Index "FK_VOTES_POSTID" Range Scan (full match)
+11978.sql rows 100 8071ad45 times 0.082 0.076 0.078 
+===== 12827.sql
+Select Expression
+    -> Sort (record length: 300, key length: 8)
+        -> Nested Loop Join (inner)
+            -> Hash Aggregate (keys: 1, key length: 3, group length: 400)
+                -> Nested Loop Join (outer)
+                    -> Hash Join (outer) (keys: 1, total key length: 4)
+                        -> Filter
+                            -> Table "POSTS" as "PM P" Full Scan
+                        -> Record Buffer (record length: 33)
+                            -> Table "VOTES" as "PM V" Full Scan
+                    -> Filter
+                        -> Table "USERS" as "PM UM U" Access By ID
+                            -> Bitmap
+                                -> Index "PK_USERS" Unique Scan
+            -> Filter
+                -> Table "POSTTYPES" as "PT" Access By ID
+                    -> Bitmap
+                        -> Index "PK_POSTTYPES" Unique Scan
+12827.sql rows 5 f71ca6a3 times 0.442 0.454 0.450 
+===== 10412.sql
+Select Expression
+    -> First N Records
+        -> Top N Sort (top: 100, record length: 1460, key length: 16)
+            -> Hash Aggregate (keys: 1, key length: 5, group length: 304)
+                -> Nested Loop Join (outer)
+                    -> Nested Loop Join (outer)
+                        -> Nested Loop Join (outer)
+                            -> Nested Loop Join (outer)
+                                -> Nested Loop Join (outer)
+                                    -> First N Records
+                                        -> Refetch
+                                            -> Top N Sort (top: 100, record length: 36, key length: 16)
+                                                -> Filter
+                                                    -> Table "POSTS" as "P" Full Scan
+                                    -> Filter
+                                        -> Table "USERS" as "U" Access By ID
+                                            -> Bitmap
+                                                -> Index "PK_USERS" Unique Scan
+                                -> Count (matches replayed)
+                                    -> Filter
+                                        -> Table "COMMENTS" as "C" Access By ID
+                                            -> Bitmap
+                                                -> Index "FK_COMMENTS_POSTID" Range Scan (full match)
+                            -> Count (matches replayed)
+                                -> Filter
+                                    -> Table "VOTES" as "V" Access By ID
+                                        -> Bitmap
+                                            -> Index "FK_VOTES_POSTID" Range Scan (full match)
+                        -> Count (matches replayed)
+                            -> Filter
+                                -> Table "BADGES" as "B" Access By ID
+                                    -> Bitmap
+                                        -> Index "FK_BADGES_USERID" Range Scan (full match)
+                    -> Count (matches replayed)
+                        -> Filter
+                            -> Table "POSTHISTORY" as "PH" Access By ID
+                                -> Bitmap
+                                    -> Index "FK_POSTHISTORY_POSTID" Range Scan (full match)
+10412.sql rows 100 fbd3ead0 times 0.087 0.088 0.086 

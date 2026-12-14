@@ -1,0 +1,310 @@
+Results of the 294 SQLStorm queries with the changed plan, before (the note 4.112) and after (the note 4.113).
+Local machine, one run, limit 60 s.
+
+Check 1. The 201 queries with the grouping and the sort in the main query are run with the sort items as
+the leading columns, on both builds, and on the old build without the limit.
+checked 171 valid 171 not valid 0 skipped 30 | the same rows 153 | rule in the plan 171 | time 924.4 -> 47.5
+"valid": every row of the new result is in the result without the limit, and the sort values of the old
+and the new result are the same, row by row. "skipped": one of the three runs does not finish (the limit of
+60 s or no space for the sort); in 24 of them only the new build finishes, in 1 only the old one (14286).
+
+Check 2. All 294 queries are run with the columns of the grouping key added to ORDER BY: the order has
+no ties, the two builds must return the same rows.
+the rule is in the new plan: 294; finish on both builds: 236, equal results: 236, different: 0; the sum 1364.8 -> 157.0
+finish on the new build only: 36; on the old build only: 1; on none: 21
+
+query | before: rows, hash of the result or the error, time | after: the same
+5705   |   fail operation was cancelled -Attachment level timeout ex   60.30 |   fail operation was cancelled -Attachment level timeout ex   60.05
+5709   |   fail sort error -No free space found in temporary directo   27.40 |   fail sort error -No free space found in temporary directo   27.28
+6235   |     10 31e6720a                                               22.08 |     10 31e6720a                                               20.80
+6599   |      0 d7517139                                               15.26 |      0 d7517139                                               13.79
+7494   |   fail sort error -No free space found in temporary directo   53.06 |   fail sort error -No free space found in temporary directo   53.35
+7651   |   fail operation was cancelled -Attachment level timeout ex   60.06 |   fail operation was cancelled -Attachment level timeout ex   60.01
+8272   |   fail operation was cancelled -Attachment level timeout ex   60.11 |    100 16622dcb                                                0.20
+8389   |      6 5b2c630e                                                0.54 |      6 5b2c630e                                                0.22
+8865   |      0 d7517139                                                2.84 |      0 d7517139                                                2.76
+9402   |     10 04b49a73                                                0.86 |     10 04b49a73                                                0.51
+9648   |      0 d7517139                                                0.52 |      0 d7517139                                                0.40
+9775   |   fail operation was cancelled -Attachment level timeout ex   60.14 |   fail operation was cancelled -Attachment level timeout ex   60.02
+10051  |    100 bca64a0a                                                1.47 |    100 bca64a0a                                                0.10
+10081  |    100 0352b7c2                                                2.88 |    100 0352b7c2                                                0.15
+10093  |    100 f70d4cf8                                                3.60 |    100 f70d4cf8                                                0.16
+10103  |    100 71415f3e                                                1.61 |    100 71415f3e                                                0.13
+10105  |    100 c17cc01c                                               14.63 |    100 c17cc01c                                                0.70
+10133  |    100 6de55200                                                0.38 |    100 6de55200                                                0.15
+10147  |    100 c1df6232                                                7.26 |    100 c1df6232                                                0.08
+10177  |    100 dc172ed6                                                7.53 |    100 dc172ed6                                                0.25
+10279  |    100 8f637c0e                                               45.65 |    100 8f637c0e                                                7.98
+10310  |    100 477bd2dd                                                8.26 |    100 477bd2dd                                                0.17
+10351  |    100 2be915a6                                                8.04 |    100 2be915a6                                                0.21
+10366  |   fail sort error -No free space found in temporary directo   50.56 |    100 d6857b9b                                                0.76
+10410  |   1000 a82a1f48                                               17.16 |   1000 a82a1f48                                                0.24
+10412  |    100 692bbdd6                                                2.02 |    100 692bbdd6                                                0.12
+10418  |    100 954af2de                                                0.73 |    100 954af2de                                                0.08
+10424  |    100 ff4d25c0                                                1.14 |    100 ff4d25c0                                                0.08
+10447  |   fail sort error -No free space found in temporary directo   45.94 |    100 23e559be                                                0.37
+10480  |    100 3890fafc                                                5.27 |    100 3890fafc                                                0.22
+10493  |   fail sort error -No free space found in temporary directo   39.75 |    100 57aa0e2e                                                0.12
+10520  |    100 640adb3a                                                0.87 |    100 640adb3a                                                0.10
+10531  |    100 7d450f54                                                0.58 |    100 7d450f54                                                0.07
+10541  |   fail operation was cancelled -Attachment level timeout ex   60.02 |   fail operation was cancelled -Attachment level timeout ex   60.00
+10550  |    100 336fe193                                               10.29 |    100 336fe193                                                0.15
+10568  |   fail sort error -No free space found in temporary directo   38.16 |    100 8c5b9f3d                                                0.10
+10574  |    100 767a528c                                               23.93 |    100 767a528c                                                1.75
+10584  |     30 2835b459                                                2.69 |     30 2835b459                                                0.75
+10597  |    100 ef9632c8                                                3.57 |    100 ef9632c8                                                0.09
+10606  |     10 10f1d7eb                                                3.19 |     10 10f1d7eb                                                0.11
+10666  |     10 0dedbe8d                                               15.01 |     10 0dedbe8d                                                0.22
+10801  |     10 825067ca                                                0.40 |     10 825067ca                                                0.12
+10806  |   fail operation was cancelled -Attachment level timeout ex   60.01 |    100 f62e431d                                               47.91
+10811  |    100 9f867b1c                                                3.79 |    100 9f867b1c                                                0.22
+10839  |    100 1dfce382                                               14.84 |    100 1dfce382                                                0.24
+10846  |    100 dcac860e                                                0.92 |    100 dcac860e                                                0.14
+10850  |    100 90f713fc                                                3.67 |    100 90f713fc                                                0.12
+10856  |    100 a8583415                                               51.16 |    100 a8583415                                                0.45
+10896  |    100 e97e5a4e                                                0.61 |    100 e97e5a4e                                                0.08
+10897  |      0 d7517139                                                0.07 |      0 d7517139                                                0.08
+10921  |     10 36548c3c                                                0.93 |     10 36548c3c                                                0.14
+10951  |    100 76537864                                                4.60 |    100 76537864                                                1.66
+10955  |    100 d84e0143                                               16.66 |    100 d84e0143                                                0.82
+10957  |    100 7cc1b6dd                                                5.41 |    100 7cc1b6dd                                                0.29
+10963  |   fail operation was cancelled -Attachment level timeout ex   60.01 |   fail operation was cancelled -Attachment level timeout ex   60.00
+11004  |    100 603ea2b7                                               11.15 |    100 603ea2b7                                                0.16
+11111  |    100 382b0cde                                                4.46 |    100 382b0cde                                                1.68
+11124  |    100 68d69133                                                0.77 |    100 68d69133                                                0.13
+11126  |    100 4a474334                                                0.73 |    100 4a474334                                                0.10
+11133  |    100 f06ff323                                                7.11 |    100 f06ff323                                                0.09
+11137  |    100 e48560bf                                                0.78 |    100 e48560bf                                                0.09
+11196  |   fail sort error -No free space found in temporary directo   31.87 |    100 976ef94b                                                0.80
+11218  |    100 9d3e0a7c                                               16.80 |    100 9d3e0a7c                                               17.96
+11235  |    100 ee13f69d                                                5.87 |    100 ee13f69d                                                0.21
+11255  |   fail sort error -No free space found in temporary directo   44.89 |    100 71da31c1                                                0.33
+11272  |    100 f5733f95                                                1.26 |    100 f5733f95                                                0.08
+11274  |    100 a1ca73ce                                                9.26 |    100 a1ca73ce                                                0.10
+11298  |    100 32bd4a1f                                                2.84 |    100 32bd4a1f                                                0.25
+11341  |    100 d507cbc5                                                0.99 |    100 d507cbc5                                                0.07
+11349  |    100 ec8cdd41                                               13.44 |    100 ec8cdd41                                                0.19
+11380  |    100 48a4a203                                                0.49 |    100 48a4a203                                                0.10
+11397  |    100 9b49593f                                               12.44 |    100 9b49593f                                                0.20
+11401  |   fail sort error -No free space found in temporary directo   43.67 |    100 7ae3f7e3                                                1.22
+11421  |    100 386d740b                                                1.21 |    100 386d740b                                                0.13
+11448  |    100 5267b548                                                0.80 |    100 5267b548                                                0.13
+11461  |    100 24691a6b                                                0.91 |    100 24691a6b                                                0.10
+11462  |    100 a4931f59                                                7.02 |    100 a4931f59                                                0.15
+11467  |   fail operation was cancelled -Attachment level timeout ex   60.01 |   fail operation was cancelled -Attachment level timeout ex   60.00
+11516  |    100 13747ade                                                0.69 |    100 13747ade                                                0.14
+11535  |    100 c8fcc956                                                4.37 |    100 c8fcc956                                                0.35
+11585  |   fail operation was cancelled -Attachment level timeout ex   60.02 |   fail operation was cancelled -Attachment level timeout ex   60.00
+11608  |    100 ae9b007a                                                1.15 |    100 ae9b007a                                                0.10
+11626  |    100 66679e06                                               16.26 |    100 66679e06                                                0.20
+11636  |   fail sort error -No free space found in temporary directo   46.39 |    100 30f7aa97                                                0.30
+11647  |   fail operation was cancelled -Attachment level timeout ex   60.08 |    100 ed66db2b                                               27.36
+11649  |    100 1fa9b4ba                                                0.84 |    100 1fa9b4ba                                                0.08
+11665  |    100 af7452a2                                               10.15 |    100 af7452a2                                                2.25
+11666  |    100 a111d891                                                3.85 |    100 a111d891                                                0.09
+11693  |    100 23df0bc0                                               14.14 |    100 23df0bc0                                                0.94
+11703  |     10 a3573236                                                3.23 |     10 a3573236                                                0.10
+11718  |   fail operation was cancelled -Attachment level timeout ex   60.00 |   fail operation was cancelled -Attachment level timeout ex   60.00
+11759  |    100 e65e329c                                               22.56 |    100 e65e329c                                               17.98
+11768  |   fail operation was cancelled -Attachment level timeout ex   60.01 |   fail operation was cancelled -Attachment level timeout ex   60.00
+11802  |    100 aeb8ee31                                                6.86 |    100 aeb8ee31                                                0.18
+11846  |    100 639f2987                                               28.99 |    100 639f2987                                                0.30
+11880  |    100 7f1ecc69                                                0.79 |    100 7f1ecc69                                                0.13
+11889  |   fail sort error -No free space found in temporary directo   38.75 |    100 8b1d488e                                               12.69
+11894  |    100 bba81468                                                3.93 |    100 bba81468                                                0.13
+11913  |    100 9b8e5c5a                                                1.36 |    100 9b8e5c5a                                                1.30
+11933  |   fail operation was cancelled -Attachment level timeout ex   60.03 |   fail operation was cancelled -Attachment level timeout ex   60.00
+11943  |   fail sort error -No free space found in temporary directo   38.94 |    100 b46dce9a                                                0.15
+11945  |    100 19616230                                                0.34 |    100 19616230                                                0.09
+11978  |    100 8dc69388                                                0.43 |    100 8dc69388                                                0.14
+11989  |   fail operation was cancelled -Attachment level timeout ex   60.01 |   fail operation was cancelled -Attachment level timeout ex   60.00
+11993  |    100 0bd832d6                                               23.86 |    100 0bd832d6                                                0.19
+12113  |    100 5203ec95                                                1.89 |    100 5203ec95                                                0.11
+12197  |   fail sort error -No free space found in temporary directo   38.88 |    100 ec27114a                                                0.38
+12214  |    100 1356ab67                                                0.54 |    100 1356ab67                                                0.12
+12255  |    100 67b9d63d                                               12.47 |    100 67b9d63d                                                0.17
+12258  |    100 f098ccd1                                               11.99 |    100 f098ccd1                                                0.14
+12292  |   fail sort error -No free space found in temporary directo   39.83 |    100 3d11c44a                                                0.22
+12304  |    100 29a1e404                                               13.53 |    100 29a1e404                                                0.11
+12312  |    100 02e4c399                                                3.76 |    100 02e4c399                                                0.10
+12425  |    100 57faf02c                                                7.16 |    100 57faf02c                                                0.20
+12455  |    100 cb40d5e6                                               10.90 |    100 cb40d5e6                                                1.09
+12459  |   fail sort error -No free space found in temporary directo   32.89 |    100 ea12bd87                                                0.13
+12464  |    100 0feba08e                                                2.37 |    100 0feba08e                                                0.26
+12474  |    100 3191217b                                                4.22 |    100 3191217b                                                1.65
+12492  |     10 cc217a32                                                0.47 |     10 cc217a32                                                0.11
+12498  |    100 4e54e78d                                               14.74 |    100 4e54e78d                                                0.17
+12501  |     10 d37e2ffc                                                2.75 |     10 d37e2ffc                                                0.29
+12547  |    100 554e8650                                                0.65 |    100 554e8650                                                0.08
+12566  |    100 ea215acc                                                0.96 |    100 ea215acc                                                0.11
+12569  |    100 05416be0                                                0.81 |    100 05416be0                                                0.09
+12570  |    100 c521aa95                                                0.52 |    100 c521aa95                                                0.07
+12581  |    100 e56fae3b                                                3.33 |    100 e56fae3b                                                0.15
+12587  |   fail sort error -No free space found in temporary directo   46.83 |    100 5101a3d0                                                4.94
+12598  |    100 90f713fc                                                3.40 |    100 90f713fc                                                0.15
+12671  |    100 5bda8456                                                2.59 |    100 5bda8456                                                0.17
+12679  |    100 f4b2ae7f                                                0.82 |    100 f4b2ae7f                                                0.08
+12729  |    100 4ea66188                                               20.84 |    100 4ea66188                                                0.50
+12813  |    100 1f1c66b8                                                4.45 |    100 1f1c66b8                                                0.12
+12901  |    100 0108aafa                                                2.46 |    100 0108aafa                                                0.08
+12920  |    100 c871014c                                                0.83 |    100 c871014c                                                0.09
+12996  |     10 825067ca                                                0.38 |     10 825067ca                                                0.12
+13095  |    100 40713a3f                                               10.19 |    100 40713a3f                                                0.10
+13127  |    100 be653615                                                0.78 |    100 be653615                                                0.08
+13136  |    100 ca4a9ff1                                                8.67 |    100 ca4a9ff1                                                0.12
+13142  |   fail sort error -No free space found in temporary directo   49.64 |    100 14ca59c0                                                0.78
+13147  |    100 e948c21b                                                7.40 |    100 e948c21b                                                0.18
+13149  |   fail sort error -No free space found in temporary directo   42.46 |    100 3956114f                                                0.25
+13192  |   fail sort error -No free space found in temporary directo   44.22 |    100 fe8865e6                                                0.20
+13198  |   fail operation was cancelled -Attachment level timeout ex   60.01 |   fail operation was cancelled -Attachment level timeout ex   60.00
+13243  |    100 9ec9cc98                                                2.60 |    100 9ec9cc98                                                0.16
+13259  |   fail sort error -No free space found in temporary directo   42.25 |    100 66309a5e                                                0.17
+13284  |   fail operation was cancelled -Attachment level timeout ex   60.08 |   fail operation was cancelled -Attachment level timeout ex   60.00
+13293  |    100 6a3fedc8                                                3.46 |    100 6a3fedc8                                                0.43
+13297  |    100 7f44f95d                                               53.27 |    100 7f44f95d                                                7.91
+13315  |     10 ddd2644b                                                3.46 |     10 ddd2644b                                                0.38
+13331  |    100 9ee2da2a                                                1.41 |    100 9ee2da2a                                                1.18
+13356  |    100 4e491e12                                                0.60 |    100 4e491e12                                                0.10
+13362  |    100 7c8d0b63                                                7.07 |    100 7c8d0b63                                                0.23
+13365  |    100 0e55a9a1                                                0.87 |    100 0e55a9a1                                                0.11
+13366  |    100 c7c44271                                                5.60 |    100 c7c44271                                                0.12
+13373  |    100 3ea63781                                                0.84 |    100 3ea63781                                                0.09
+13433  |    100 e8c7fabf                                                4.29 |    100 e8c7fabf                                                0.14
+13434  |      0 d7517139                                                0.10 |      0 d7517139                                                0.10
+13506  |    100 37a2ec21                                                3.43 |    100 37a2ec21                                                0.11
+13524  |    100 f1470a3f                                                3.06 |    100 f1470a3f                                                0.11
+13529  |    100 069132b9                                               36.30 |    100 069132b9                                                0.12
+13561  |    100 50ee5fa8                                                3.13 |    100 50ee5fa8                                                0.10
+13582  |    100 fe43d54b                                               20.48 |    100 fe43d54b                                                5.18
+13600  |    100 f4144f6a                                                0.70 |    100 f4144f6a                                                0.07
+13609  |   fail operation was cancelled -Attachment level timeout ex   60.36 |   fail operation was cancelled -Attachment level timeout ex   61.09
+13612  |    100 1b43d7a7                                                0.72 |    100 1b43d7a7                                                0.08
+13632  |    100 431ba97e                                                1.73 |    100 431ba97e                                                0.09
+13652  |     10 9a28c058                                                0.68 |     10 9a28c058                                                0.09
+13659  |    100 45e669b5                                                8.85 |    100 45e669b5                                                0.12
+13674  |    100 08492ae7                                               14.71 |    100 08492ae7                                                0.33
+13754  |    100 f1470a3f                                                2.84 |    100 f1470a3f                                                0.09
+13756  |   fail sort error -No free space found in temporary directo   41.74 |    100 c6ffe8ad                                                0.17
+13780  |   fail operation was cancelled -Attachment level timeout ex   60.07 |    100 ecefc1c5                                                0.21
+13792  |    100 0065dd03                                                2.85 |    100 0065dd03                                                0.15
+13795  |   fail operation was cancelled -Attachment level timeout ex   60.01 |   fail operation was cancelled -Attachment level timeout ex   60.00
+13834  |   fail sort error -No free space found in temporary directo   42.04 |    100 c9318633                                                0.13
+13863  |     10 cfd0de62                                               12.96 |     10 cfd0de62                                                9.26
+13922  |   fail operation was cancelled -Attachment level timeout ex   60.01 |   fail operation was cancelled -Attachment level timeout ex   60.00
+13924  |    100 050f15b6                                                6.34 |    100 050f15b6                                                0.15
+13933  |    100 96edbd67                                               14.11 |    100 96edbd67                                                0.11
+13936  |    100 204f0583                                                7.73 |    100 204f0583                                                0.21
+13980  |    100 90ab01d0                                                0.94 |    100 90ab01d0                                                0.15
+13981  |    100 404ff7e6                                                1.48 |    100 404ff7e6                                                0.09
+13988  |   fail sort error -No free space found in temporary directo   39.45 |    100 dc37f55c                                                0.16
+13996  |   fail sort error -No free space found in temporary directo   32.03 |    100 2ab8bcf0                                                0.92
+14003  |    100 afe37f18                                                8.14 |    100 afe37f18                                                0.11
+14029  |   fail sort error -No free space found in temporary directo   36.05 |    100 7f864d8b                                               19.19
+14050  |    100 d33da74e                                               15.03 |    100 d33da74e                                                0.17
+14060  |    100 336b92a7                                                1.77 |    100 336b92a7                                                0.08
+14129  |    100 0d158324                                               10.46 |    100 0d158324                                                2.41
+14134  |    100 11732bea                                               14.45 |    100 11732bea                                                0.23
+14149  |     10 32f789b4                                                1.04 |     10 32f789b4                                                0.11
+14161  |    100 fb371580                                               11.95 |    100 fb371580                                                0.16
+14183  |     10 dc0db563                                                1.96 |     10 dc0db563                                                0.27
+14188  |    100 b698880f                                                1.50 |    100 b698880f                                                0.08
+14204  |    100 2f1eefd5                                                1.55 |    100 2f1eefd5                                                0.09
+14261  |    100 36a2a965                                               15.46 |    100 36a2a965                                                0.37
+14281  |    100 d33a9a63                                               32.50 |    100 d33a9a63                                                0.10
+14286  |    100 0356ca71                                               41.07 |   fail operation was cancelled -Attachment level timeout ex   60.01
+14292  |    100 9f0e6556                                                3.46 |    100 9f0e6556                                                0.18
+14320  |    100 b030685c                                                0.68 |    100 b030685c                                                0.09
+14348  |    100 c3b40437                                                0.51 |    100 c3b40437                                                0.25
+14456  |   fail operation was cancelled -Attachment level timeout ex   60.09 |    100 5aa29088                                               56.72
+14461  |   fail No free space found in temporary directories -operat   14.41 |    100 00d1f478                                                0.16
+14464  |    100 278e5840                                                6.38 |    100 278e5840                                                0.18
+14493  |    100 7fc2fa21                                                5.60 |    100 7fc2fa21                                                0.17
+14494  |   fail sort error -No free space found in temporary directo   40.22 |    100 e66b7fb9                                                0.11
+14526  |   fail No free space found in temporary directories -operat   13.46 |   1000 38105dca                                                8.69
+14530  |   fail operation was cancelled -Attachment level timeout ex   60.00 |   fail operation was cancelled -Attachment level timeout ex   60.00
+14588  |    100 e406637a                                                6.63 |    100 e406637a                                                0.15
+14625  |   fail sort error -No free space found in temporary directo   38.14 |    100 118c23d5                                                0.15
+14650  |    100 e4a89b99                                                1.22 |    100 e4a89b99                                                0.10
+14691  |      0 d7517139                                                0.08 |      0 d7517139                                                0.09
+14708  |    100 dc6bffbc                                               14.01 |    100 dc6bffbc                                                0.14
+14715  |    100 3d486006                                                1.03 |    100 3d486006                                                0.16
+14752  |    100 596b880c                                                1.78 |    100 596b880c                                                0.12
+14762  |    100 e2874536                                                0.95 |    100 e2874536                                                0.11
+14769  |    100 df7a9315                                                3.34 |    100 df7a9315                                                0.10
+14785  |    100 bc7e4729                                                0.81 |    100 bc7e4729                                                0.11
+14830  |    100 fac6d076                                                2.77 |    100 fac6d076                                                0.09
+14865  |     10 cc217a32                                                0.43 |     10 cc217a32                                                0.12
+14881  |    100 37875bdd                                                1.31 |    100 37875bdd                                                0.10
+14929  |    100 0230a4c9                                                4.01 |    100 0230a4c9                                                0.15
+14952  |   fail sort error -No free space found in temporary directo   42.22 |    100 6c1744ab                                                0.21
+14974  |    100 78f268d7                                                1.00 |    100 78f268d7                                                0.10
+14987  |   fail operation was cancelled -Attachment level timeout ex   60.04 |    100 3d180a02                                                0.42
+14992  |   fail sort error -No free space found in temporary directo   37.57 |    100 6d812e5c                                                0.36
+14996  |   fail operation was cancelled -Attachment level timeout ex   60.00 |   fail operation was cancelled -Attachment level timeout ex   60.01
+15040  |     10 02868533                                                6.16 |     10 02868533                                                0.17
+15047  |     10 be72c99d                                                2.85 |     10 be72c99d                                                0.12
+15083  |     10 553c8c26                                                7.53 |     10 553c8c26                                                0.19
+15194  |     10 8ed90600                                                2.48 |     10 8ed90600                                                0.11
+15196  |     10 99d212da                                                2.81 |     10 99d212da                                                0.08
+15235  |     10 8ed90600                                                2.51 |     10 8ed90600                                                0.08
+15433  |     10 8ed90600                                                2.42 |     10 8ed90600                                                0.12
+15447  |     10 99d212da                                                2.83 |     10 99d212da                                                0.11
+15470  |     10 8ed90600                                                2.50 |     10 8ed90600                                                0.11
+15689  |     10 99d212da                                                2.77 |     10 99d212da                                                0.12
+15716  |     10 99d212da                                                2.84 |     10 99d212da                                                0.08
+15736  |     10 99d212da                                                2.88 |     10 99d212da                                                0.08
+15756  |     10 99d212da                                                2.81 |     10 99d212da                                                0.11
+15771  |     10 99d212da                                                2.75 |     10 99d212da                                                0.08
+15915  |     10 e5f4a758                                                2.79 |     10 e5f4a758                                                0.08
+15957  |     10 3c40b0d8                                                1.33 |     10 3c40b0d8                                                0.09
+15971  |     50 615d2301                                                2.54 |     50 615d2301                                                0.11
+16011  |     10 99d212da                                                3.00 |     10 99d212da                                                0.08
+16135  |     10 99d212da                                                3.38 |     10 99d212da                                                0.09
+16182  |     10 8ed90600                                                2.79 |     10 8ed90600                                                0.10
+16230  |     10 13c6a400                                                3.25 |     10 13c6a400                                                0.09
+16295  |     10 99d212da                                                2.99 |     10 99d212da                                                0.08
+16296  |     10 2158a128                                                2.23 |     10 2158a128                                                0.09
+16332  |     10 99d212da                                                3.17 |     10 99d212da                                                0.14
+16411  |     10 02868533                                                6.29 |     10 02868533                                                0.15
+16510  |     10 844c816c                                                0.40 |     10 844c816c                                                0.12
+16602  |     10 99d212da                                                3.32 |     10 99d212da                                                0.11
+16677  |     10 d7ca35b6                                                0.60 |     10 d7ca35b6                                                0.12
+16747  |     10 bcb040ed                                                2.82 |     10 bcb040ed                                                0.09
+16912  |     10 8ed90600                                                2.94 |     10 8ed90600                                                0.12
+16931  |     10 f79bc6b5                                                3.77 |     10 f79bc6b5                                                0.09
+17033  |     10 99d212da                                                2.98 |     10 99d212da                                                0.08
+17315  |     10 8ed90600                                                2.82 |     10 8ed90600                                                0.10
+17380  |     10 99d212da                                                3.07 |     10 99d212da                                                0.09
+17559  |     10 99d212da                                                3.15 |     10 99d212da                                                0.08
+17574  |     10 553c8c26                                                6.99 |     10 553c8c26                                                0.14
+17612  |     10 99d212da                                                3.24 |     10 99d212da                                                0.10
+17781  |     10 8ed90600                                                2.73 |     10 8ed90600                                                0.09
+18017  |     10 99d212da                                                3.38 |     10 99d212da                                                0.08
+18044  |     10 8ed90600                                                2.87 |     10 8ed90600                                                0.08
+18075  |     10 e49087cf                                                6.76 |     10 e49087cf                                                0.14
+18108  |     10 36351972                                                3.08 |     10 36351972                                                0.09
+18115  |     10 02868533                                                5.95 |     10 02868533                                                0.15
+18169  |     10 8ed90600                                                2.71 |     10 8ed90600                                                0.08
+18198  |     10 553c8c26                                                7.30 |     10 553c8c26                                                0.14
+18214  |     10 3334554d                                                2.80 |     10 3334554d                                                0.08
+18463  |     10 8ed90600                                                2.97 |     10 8ed90600                                                0.12
+18563  |     10 99d212da                                                3.00 |     10 99d212da                                                0.08
+18580  |     10 99d212da                                                3.09 |     10 99d212da                                                0.10
+18604  |     10 be72c99d                                                2.81 |     10 be72c99d                                                0.08
+18676  |     10 c29a256f                                                3.72 |     10 c29a256f                                                0.09
+18729  |     10 69faa00d                                                3.18 |     10 69faa00d                                                0.10
+19024  |     10 13c6a400                                                3.57 |     10 13c6a400                                                0.09
+19106  |     10 28212311                                                5.49 |     10 28212311                                                0.12
+19157  |     10 707c63b4                                                1.47 |     10 707c63b4                                                0.09
+19184  |     10 1b8cb6c4                                                0.71 |     10 1b8cb6c4                                                0.18
+19261  |     10 19ee182e                                                2.22 |     10 19ee182e                                                0.16
+19382  |     10 1eb25311                                                2.10 |     10 1eb25311                                                0.15
+19656  |     10 ef86da0d                                                1.52 |     10 ef86da0d                                                0.08
+19676  |     10 70819723                                                1.80 |     10 70819723                                                0.09
+19783  |     10 15c23367                                                3.29 |     10 15c23367                                                0.09
+19911  |     10 884a6087                                                2.10 |     10 884a6087                                                0.09
+19953  |     10 6a2e4ee0                                                1.55 |     10 6a2e4ee0                                                0.09
+19992  |     10 fb95a583                                                2.07 |     10 fb95a583                                                0.10
+28413  |   fail operation was cancelled -Attachment level timeout ex   60.10 |      1 6093c895                                               21.83
+33373  |     20 f17360b9                                               35.34 |     20 f17360b9                                                5.68
+33588  |   fail operation was cancelled -Attachment level timeout ex   60.01 |   fail operation was cancelled -Attachment level timeout ex   60.00
