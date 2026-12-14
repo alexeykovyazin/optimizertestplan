@@ -1,0 +1,11 @@
+E1  fact 100000  estimate 116753     Hash Join                  ok
+E2  fact 300000  estimate 375099     Hash Join                  ok
+E3  fact 60000   estimate 58377      Hash Join                  ok
+E4  fact 20000   estimate 21781      Hash Join                  ok
+E5  fact 40000   estimate 21781      Hash Join                  
+E6  fact 10000   estimate 16929      Hash Join                  ok
+E7  fact 60000   estimate 116753     Nested Loop Join           ok
+A1  fact 20000   estimate 375099     Hash Join                  ok (hash aggregation, sums)
+A2  fact 40000   estimate 116753     Hash Join                  
+F1  fact 5000    estimate 93775      Nested Loop Join           ok (nested loop by the index, sums)
+failed: 0

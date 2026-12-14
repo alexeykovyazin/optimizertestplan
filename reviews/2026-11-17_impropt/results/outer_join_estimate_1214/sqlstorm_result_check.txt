@@ -1,0 +1,32 @@
+SQLStorm, queries that return other rows on the build of the note 4.114 (against the build of the note 4.113).
+
+Found in the timing samples: 11 queries. Each query was run again on both builds, in its original form and with
+a unique order; the rows were compared as sets. "differ" = the number of the rows that only one build returns.
+
+1. Numbering or cut of the rows by a sort with equal values: 5523, 5548, 7030, 7841, 8441, 20433, 22241, 6244, 24170.
+   The queries use ROW_NUMBER() OVER (... ORDER BY <not unique>) or FETCH FIRST 1 ROWS ONLY after such a sort, and
+   then filter by the number. The row that gets the number 1 among equal values depends on the order in which the
+   join returns the rows. Check: a unique column (the primary key) is added as the last sort key.
+
+   Local machine, default settings (rows 4.113 | 4.114):
+   query    original            differ (4.113 / 4.114)   unique order        differ
+   5548     167 | 164           4 / 1                    164 | 164           0
+   7030     4 | 4               2 / 2                    4 | 4               0
+   7841     36 | 36             1 / 1                    36 | 36             0
+   8441     22 | 22             3 / 3                    22 | 22             0
+   20433    72 | 72             70 / 70                  72 | 72             0
+   22241    6 | 6               3 / 3                    6 | 6               0
+   6244     61 581 | 61 583     15 / 17                  61 592 | 61 592     0
+   24170    36 | 36             2 / 2                    36 | 36             0
+
+   Stand settings:
+   5523     24 497 | 24 496     2 / 1                    24 497 | 24 497     0
+   5548, 7030, 7841, 8441, 20433, 22241: equal rows on both builds in the original form too (the plans of these
+   queries do not change on the stand settings).
+
+2. 3671: one column is computed from LOCALTIMESTAMP. All 4 001 rows differ between any two runs, on one build too.
+
+3. 13680: AVG over DOUBLE PRECISION, 5 rows. The values are equal with a tolerance of 9 significant digits; the
+   last digits depend on the order of the summation.
+
+No query returns wrong rows.

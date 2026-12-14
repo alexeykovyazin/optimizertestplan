@@ -1,0 +1,40 @@
+Plans of all SQLStorm queries: the build of the note 4.113 against the build of the note 4.114.
+17 936 of 18 251 queries prepare on both builds, on both settings.
+
+1. Default settings (TempCacheLimit 64 MB). Keys of a class: hj - hash joins, nl - nested loop joins,
+   ha - hash aggregations, sa - sorted aggregations, sort - sorts, cnt - counted sides (4.112), full - full scans.
+changed 3272
+  866  full-1 hj-1 nl+1                                   38.sql 63.sql 65.sql 68.sql
+  722  ha+1 sa-1 sort-1                                   23.sql 41.sql 61.sql 102.sql
+  586  cnt+2 ha+1 sa-1 sort-1                             57.sql 70.sql 115.sql 222.sql
+  266  full+1 hj+1 nl-1                                   445.sql 945.sql 948.sql 1176.sql
+  180  ha-1 sa+1 sort+1                                   175.sql 386.sql 543.sql 608.sql
+  100  order only                                         1291.sql 1472.sql 1514.sql 2333.sql
+   68  cnt+3 ha+1 sa-1 sort-1                             516.sql 759.sql 1108.sql 2954.sql
+   65  full-2 hj-2 nl+2                                   268.sql 913.sql 951.sql 954.sql
+   49  ha+2 sa-2 sort-2                                   1042.sql 1077.sql 1189.sql 2087.sql
+   46  hj-1 nl+1                                          28.sql 37.sql 126.sql 293.sql
+   39  cnt+3 full-1 ha+1 hj-1 nl+1 sa-1 sort-1            3987.sql 5582.sql 7454.sql 8176.sql
+   32  full+1 ha+1 hj+1 nl-1 sa-1 sort-1                  42.sql 513.sql 696.sql 2204.sql
+   25  full+2 hj+2 nl-2                                   5877.sql 6184.sql 6531.sql 8346.sql
+   24  cnt+2 full-1 ha+1 hj-1 nl+1 sa-1 sort-1            3205.sql 6390.sql 9094.sql 9103.sql
+   22  cnt+2 ha+2 sa-2 sort-2                             395.sql 510.sql 1170.sql 1677.sql
+   21  cnt+4 ha+2 sa-2 sort-2                             1512.sql 2287.sql 2603.sql 3167.sql
+   18  full-1 ha-1 hj-1 nl+1 sa+1 sort+1                  1061.sql 3084.sql 3161.sql 3783.sql
+   14  full-1 ha+1 hj-1 nl+1 sa-1 sort-1                  44.sql 305.sql 1263.sql 2198.sql
+   14  cnt+2 full+1 ha+1 hj+1 nl-1 sa-1 sort-1            2137.sql 3407.sql 4709.sql 7003.sql
+   11  ha-2 sa+2 sort+2                                   1032.sql 1185.sql 2382.sql 3298.sql
+    6  full-3 hj-3 nl+3                                   1117.sql 2298.sql 13211.sql 23784.sql
+    6  cnt+3 full-2 ha+1 hj-2 nl+2 sa-1 sort-1            5158.sql 5956.sql 11383.sql 11545.sql
+    4  hj+1 nl-1                                          605.sql 8390.sql 21215.sql 22767.sql
+    4  cnt+1 ha+1 sa-1 sort-1                             3352.sql 10908.sql 12308.sql 22920.sql
+    4  cnt+2 full-2 ha+1 hj-2 nl+2 sa-1 sort-1            5426.sql 5830.sql 10669.sql 10819.sql
+classes 76
+{'ha+': 1653, 'sa-': 1653, 'sort-': 1653, 'hj-': 1117, 'nl+': 1117, 'full-': 1068, 'full+': 362, 'hj+': 371, '
+
+2. Settings of the stand (TempCacheLimit = 2G, DefaultDbCachePages = 128K, UseFileSystemCache = true).
+   changed 1 655: more nested loop joins 1 257, more hash joins 311, another order 87.
+   No plan changes the aggregation: the hash aggregation is chosen there before the change too.
+   Without the third part of the fix (the joins above a counted side): changed 1 196 - 588, 514 and 94.
+   The third part changes 858 plans (hash join -> nested loops by the index in all of them),
+   168 of them return to the plan of the note 4.113.

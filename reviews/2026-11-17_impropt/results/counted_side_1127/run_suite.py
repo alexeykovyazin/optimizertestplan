@@ -63,6 +63,7 @@ ALIASES = {
     'tstrv14s': ['AggregateHashMemory = 512K'],
     'tstrv15': [],
     'tstrv15n': ['GroupTopNPushdown = false'],
+    'tstrv16': SEC,
 }
 
 

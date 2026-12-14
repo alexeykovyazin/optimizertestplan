@@ -1,0 +1,551 @@
+SQLStorm, times. The builds run in turn, 6 queries per step, the order of the builds changes at every step.
+The time of a query is the best of its 3 runs, seconds. Limit 60 s. "faster / slower": by more than 25 % and 0.05 s.
+Builds: A - the note 4.113; B - the note 4.114 without its third part (the joins above a counted side); C - the note 4.114.
+
+====================================================================================================
+Stand, sample 1: 208 queries of the plan difference A - B (80 hash join -> nested loops, 80 nested loops -> hash join,
+30 another order, 12 controls with the same plan, 6 key queries), without the 53 queries that pass the limit on A and B
+queries 155 | finish on the three builds 155 | pass the limit on the three builds 0
+class                           n         A         B         C   A->C f/s     B->C f/s    
+all                           155     664.7     679.0     667.9   32 / 19      16 / 2      
+hash_to_loop                   59     206.8     213.5     213.3   24 / 4       0 / 0       
+loop_to_hash                   61     280.5     280.9     278.0   5 / 15       14 / 2      
+other                          20     148.2     153.9     146.1   2 / 0        2 / 0       
+control                        10      17.5      18.8      17.9   0 / 0        0 / 0       
+key                             5      11.7      11.9      12.6   1 / 0        0 / 0       
+plan differs B - C             28      99.9     103.3      98.3   5 / 2        16 / 1      
+other rows on some build: 5523 (24497 | 24496 | 24496) - see sqlstorm_result_check.txt
+per query: query, A, B, C, C / A, class
+  2009          0.375    0.051    0.051  x0.14  hash_to_loop
+  4966          1.762    0.672    0.547  x0.31  hash_to_loop
+  29660         2.196    0.674    0.688  x0.31  hash_to_loop
+  1074          0.316    0.120    0.116  x0.37  hash_to_loop
+  5206          0.188    0.067    0.071  x0.38  hash_to_loop
+  12638         0.501    0.198    0.201  x0.40  hash_to_loop
+  5492          0.348    0.148    0.148  x0.43  hash_to_loop
+  2628          0.360    0.150    0.154  x0.43  hash_to_loop
+  32410         0.423    0.207    0.199  x0.47  hash_to_loop
+  801           0.369    0.183    0.176  x0.48  hash_to_loop
+  3002          0.438    0.223    0.219  x0.50  hash_to_loop
+  12917         0.398    0.198    0.199  x0.50  hash_to_loop
+  21690         0.870    0.673    0.479  x0.55  other
+  10356         1.729    0.959    0.952  x0.55  loop_to_hash
+  12458         0.477    0.283    0.284  x0.60  hash_to_loop
+  21116         0.273    0.143    0.165  x0.60  other
+  20665         0.212    0.131    0.131  x0.62  hash_to_loop
+  21884         0.530    0.338    0.336  x0.63  hash_to_loop
+  6387          0.254    0.164    0.162  x0.64  hash_to_loop
+  13544         3.135    1.980    2.018  x0.64  loop_to_hash
+  9422          0.258    0.167    0.169  x0.66  hash_to_loop
+  9831          0.314    0.219    0.208  x0.66  hash_to_loop
+  11242         0.572    0.380    0.380  x0.66  hash_to_loop
+  7692          0.280    0.184    0.190  x0.68  hash_to_loop
+  6522          0.078    0.049    0.053  x0.68  hash_to_loop
+  5813          0.577    0.385    0.397  x0.69  hash_to_loop
+  9304          0.264    0.460    0.188  x0.71  loop_to_hash
+  3191          0.756    0.524    0.541  x0.72  hash_to_loop
+  8956          0.312    0.219    0.227  x0.73  hash_to_loop
+  22796         0.126    0.090    0.092  x0.73  loop_to_hash
+  8388          0.403    0.310    0.309  x0.77  hash_to_loop
+  6653          0.459    0.538    0.354  x0.77  loop_to_hash
+  12827         0.490    0.380    0.379  x0.77  key
+  11800         0.858    0.997    0.673  x0.78  loop_to_hash
+  6583          0.226    0.178    0.178  x0.79  control
+  6777         33.254   26.430   27.352  x0.82  loop_to_hash
+  6902          1.071    0.890    0.891  x0.83  hash_to_loop
+  2540          0.551    0.461    0.463  x0.84  other
+  10470         1.748    1.458    1.478  x0.85  other
+  388           1.481    1.256    1.260  x0.85  hash_to_loop
+  3943          1.389    1.195    1.183  x0.85  hash_to_loop
+  2488          1.713    1.542    1.520  x0.89  hash_to_loop
+  8233          4.388    3.878    3.895  x0.89  loop_to_hash
+  5013          0.844    0.750    0.757  x0.90  hash_to_loop
+  8165          2.978    2.612    2.703  x0.91  hash_to_loop
+  4530          0.842    0.855    0.766  x0.91  hash_to_loop
+  13138         1.814    1.605    1.658  x0.91  hash_to_loop
+  9025          3.188    3.064    2.930  x0.92  loop_to_hash
+  7708          7.715    7.215    7.141  x0.93  loop_to_hash
+  10248         8.121    7.467    7.554  x0.93  loop_to_hash
+  23645         4.239    4.027    3.987  x0.94  hash_to_loop
+  1717          4.598    4.507    4.345  x0.94  hash_to_loop
+  27689        11.030   10.250   10.497  x0.95  loop_to_hash
+  2749          0.748    0.717    0.715  x0.96  loop_to_hash
+  1075          0.568    0.568    0.545  x0.96  control
+  25404         0.317    0.515    0.307  x0.97  loop_to_hash
+  22230         9.768    9.600    9.484  x0.97  other
+  14604         2.514    2.296    2.441  x0.97  hash_to_loop
+  8453          9.501    9.637    9.229  x0.97  loop_to_hash
+  6192          0.071    0.068    0.069  x0.97  hash_to_loop
+  8018         10.963   10.677   10.656  x0.97  loop_to_hash
+  11978         0.075    0.073    0.073  x0.97  key
+  29400        47.301   54.210   46.050  x0.97  other
+  8555         12.447   12.088   12.131  x0.97  hash_to_loop
+  28178        34.948   33.911   34.174  x0.98  other
+  14838        10.479   10.699   10.254  x0.98  other
+  5964          0.048    0.047    0.047  x0.98  hash_to_loop
+  8575          3.603    3.253    3.529  x0.98  other
+  9214          6.720    6.492    6.584  x0.98  hash_to_loop
+  11671         0.253    0.425    0.248  x0.98  loop_to_hash
+  24765         0.051    0.049    0.050  x0.98  hash_to_loop
+  6051          4.983    4.897    4.895  x0.98  other
+  12478         0.556    0.731    0.547  x0.98  loop_to_hash
+  21015        16.307   16.066   16.059  x0.98  hash_to_loop
+  4291          3.167    3.191    3.121  x0.99  loop_to_hash
+  24054         0.221    0.412    0.218  x0.99  loop_to_hash
+  10780        21.417   22.067   21.127  x0.99  loop_to_hash
+  10412         0.076    0.075    0.075  x0.99  key
+  3270          0.410    0.406    0.405  x0.99  other
+  11954         2.537    2.508    2.508  x0.99  key
+  2046         19.071   18.747   18.883  x0.99  loop_to_hash
+  4306          0.109    0.107    0.108  x0.99  hash_to_loop
+  5333          0.187    0.389    0.186  x0.99  loop_to_hash
+  28329        19.420   19.268   19.355  x1.00  hash_to_loop
+  11072         1.109    1.118    1.106  x1.00  other
+  8307         23.375   23.677   23.337  x1.00  loop_to_hash
+  14837         0.051    0.050    0.051  x1.00  loop_to_hash
+  5523         17.239   17.396   17.240  x1.00  loop_to_hash
+  8918         12.270   12.503   12.336  x1.01  loop_to_hash
+  26640        26.257   26.313   26.439  x1.01  hash_to_loop
+  26191        29.341   29.388   29.545  x1.01  hash_to_loop
+  11600         0.221    0.414    0.223  x1.01  loop_to_hash
+  24500        17.387   17.199   17.552  x1.01  hash_to_loop
+  15151         0.507    0.516    0.512  x1.01  control
+  8631          0.301    0.491    0.304  x1.01  loop_to_hash
+  13408         0.281    0.467    0.284  x1.01  loop_to_hash
+  9936         10.465   10.787   10.578  x1.01  loop_to_hash
+  11123         0.612    0.798    0.619  x1.01  loop_to_hash
+  12153         0.546    0.713    0.553  x1.01  loop_to_hash
+  12074        15.375   15.446   15.586  x1.01  loop_to_hash
+  9037          0.855    0.863    0.867  x1.01  control
+  28            1.739    1.776    1.765  x1.01  hash_to_loop
+  6704          6.406    6.091    6.504  x1.02  hash_to_loop
+  11199         1.231    1.243    1.252  x1.02  control
+  1291          0.582    0.590    0.592  x1.02  other
+  12596         0.258    0.445    0.263  x1.02  loop_to_hash
+  6940          8.261    8.534    8.430  x1.02  loop_to_hash
+  22959        18.186   18.292   18.571  x1.02  other
+  13645         0.046    0.046    0.047  x1.02  loop_to_hash
+  13174        14.222   14.430   14.547  x1.02  loop_to_hash
+  21922         1.831    1.795    1.874  x1.02  control
+  13231         0.042    0.045    0.043  x1.02  control
+  16840         0.501    0.507    0.514  x1.03  control
+  26011        11.583   12.927   11.958  x1.03  control
+  18882         0.196    0.203    0.203  x1.04  control
+  21794         1.818    1.912    1.886  x1.04  other
+  13967        14.660   14.789   15.282  x1.04  loop_to_hash
+  10785         2.982    3.089    3.113  x1.04  hash_to_loop
+  3713          3.003    3.235    3.137  x1.04  hash_to_loop
+  26273         5.171    5.402    5.408  x1.05  other
+  11578         0.321    0.487    0.339  x1.06  other
+  9340          3.631    3.645    3.906  x1.08  other
+  7626          0.927    0.909    0.998  x1.08  other
+  28301         0.817    0.906    0.888  x1.09  loop_to_hash
+  3514          0.708    0.771    0.774  x1.09  loop_to_hash
+  21587         1.040    1.180    1.169  x1.12  loop_to_hash
+  13863         8.481    8.862    9.570  x1.13  key
+  7925          1.980    2.370    2.247  x1.13  hash_to_loop
+  22829         2.096    2.425    2.475  x1.18  hash_to_loop
+  31289         1.569    1.800    1.876  x1.20  other
+  21242         0.829    1.038    0.993  x1.20  loop_to_hash
+  30079         1.318    1.746    1.582  x1.20  hash_to_loop
+  22390         1.810    2.184    2.174  x1.20  hash_to_loop
+  1686          0.358    0.432    0.431  x1.20  loop_to_hash
+  13304         1.021    1.197    1.232  x1.21  loop_to_hash
+  11253         0.909    1.100    1.120  x1.23  loop_to_hash
+  8752          0.516    0.647    0.653  x1.27  loop_to_hash
+  10948         1.124    1.274    1.437  x1.28  loop_to_hash
+  24637        10.904   14.931   14.691  x1.35  loop_to_hash
+  14993         0.539    0.719    0.735  x1.36  loop_to_hash
+  6486          0.452    0.653    0.666  x1.47  loop_to_hash
+  1591          0.371    0.546    0.555  x1.50  hash_to_loop
+  9695          0.250    0.380    0.378  x1.51  loop_to_hash
+  31536         0.255    0.401    0.392  x1.54  hash_to_loop
+  14368         0.459    0.557    0.734  x1.60  loop_to_hash
+  12774         0.291    0.486    0.477  x1.64  loop_to_hash
+  21280         1.537    2.726    2.521  x1.64  hash_to_loop
+  24236        18.973   32.062   31.216  x1.65  hash_to_loop
+  10125         0.225    0.421    0.424  x1.88  loop_to_hash
+  5882          0.221    0.425    0.427  x1.93  loop_to_hash
+  9208          0.190    0.384    0.391  x2.06  loop_to_hash
+  7135          0.192    0.387    0.404  x2.10  loop_to_hash
+  13865         0.183    0.407    0.401  x2.19  loop_to_hash
+  42            0.144    0.359    0.370  x2.57  loop_to_hash
+  14303         0.237    0.416    0.646  x2.73  loop_to_hash
+
+====================================================================================================
+Stand, sample 2: 100 queries of the plan difference B - C (80 with a new plan, 20 with the plan of A again)
+queries 100 | finish on the three builds 89 | pass the limit on the three builds 11
+class                           n         A         B         C   A->C f/s     B->C f/s    
+all                            89     235.5     234.6     196.9   42 / 1       51 / 1      
+fold_new                       72     216.9     213.6     178.2   42 / 1       40 / 1      
+fold_back                      17      18.6      21.0      18.7   0 / 0        11 / 0      
+plan differs B - C             89     235.5     234.6     196.9   42 / 1       51 / 1      
+other rows on some build: none 
+per query: query, A, B, C, C / A, class
+  6762          0.126    0.125    0.037  x0.29  fold_new
+  9758          0.537    0.421    0.218  x0.41  fold_new
+  9507          0.345    0.350    0.141  x0.41  fold_new
+  38           40.763   39.921   16.660  x0.41  fold_new
+  2528          0.386    0.389    0.194  x0.50  fold_new
+  24301         0.832    0.833    0.420  x0.50  fold_new
+  12988         0.679    0.688    0.346  x0.51  fold_new
+  7193          0.406    0.409    0.208  x0.51  fold_new
+  23777         0.422    0.424    0.217  x0.51  fold_new
+  2849          0.400    0.405    0.206  x0.51  fold_new
+  7428          0.418    0.412    0.217  x0.52  fold_new
+  8305          0.408    0.398    0.212  x0.52  fold_new
+  8184          0.416    0.420    0.217  x0.52  fold_new
+  7701          0.423    0.555    0.222  x0.52  fold_new
+  7023          0.421    0.418    0.222  x0.53  fold_new
+  4367          0.416    0.411    0.221  x0.53  fold_new
+  159           0.808    0.637    0.432  x0.53  fold_new
+  8568          0.415    0.411    0.223  x0.54  fold_new
+  4984          0.434    0.425    0.234  x0.54  fold_new
+  913           3.969    3.870    2.144  x0.54  fold_new
+  13729         0.787    0.639    0.430  x0.55  fold_new
+  11202         0.429    0.428    0.236  x0.55  fold_new
+  7863          0.505    0.480    0.289  x0.57  fold_new
+  10611         0.646    0.509    0.379  x0.59  fold_new
+  8080          0.488    0.483    0.290  x0.59  fold_new
+  5606          0.491    0.491    0.296  x0.60  fold_new
+  5699         10.684   10.637    6.458  x0.60  fold_new
+  1473          0.506    0.514    0.308  x0.61  fold_new
+  20849         0.504    0.501    0.307  x0.61  fold_new
+  5105          0.515    0.523    0.317  x0.62  fold_new
+  9979          0.537    0.530    0.335  x0.62  fold_new
+  6424          0.584    0.570    0.379  x0.65  fold_new
+  14284         0.624    0.627    0.418  x0.67  fold_new
+  609           0.960    0.857    0.670  x0.70  fold_new
+  27420         0.594    0.507    0.419  x0.71  fold_new
+  11944         0.670    0.686    0.484  x0.72  fold_new
+  3495          0.672    0.684    0.501  x0.75  fold_new
+  4659          0.773    0.769    0.581  x0.75  fold_new
+  3332          1.425    1.289    1.098  x0.77  fold_new
+  6141          0.430    0.431    0.338  x0.79  fold_new
+  14931         0.942    0.956    0.745  x0.79  fold_new
+  21375         0.847    0.857    0.676  x0.80  fold_new
+  5429          1.026    1.020    0.831  x0.81  fold_new
+  10819         1.305    1.270    1.058  x0.81  fold_new
+  11765         1.298    1.271    1.064  x0.82  fold_new
+  21194         1.115    1.099    0.923  x0.83  fold_new
+  8958          1.189    1.172    0.997  x0.84  fold_new
+  8735          0.907    0.905    0.768  x0.85  fold_new
+  7645          0.376    0.570    0.321  x0.85  fold_back
+  11466         1.345    1.369    1.168  x0.87  fold_new
+  22240         1.381    1.373    1.205  x0.87  fold_new
+  5916          0.453    0.460    0.414  x0.91  fold_new
+  26806         4.239    3.723    3.983  x0.94  fold_new
+  5311         16.669   16.301   15.717  x0.94  fold_new
+  6290          5.254    5.133    4.989  x0.95  fold_new
+  20335         3.085    2.970    2.952  x0.96  fold_new
+  14655         0.051    0.049    0.050  x0.98  fold_new
+  8413          0.174    0.372    0.171  x0.98  fold_back
+  14036         0.924    1.114    0.909  x0.98  fold_back
+  12597         1.429    1.377    1.408  x0.99  fold_new
+  70            0.139    0.351    0.137  x0.99  fold_back
+  15465         0.902    1.074    0.891  x0.99  fold_back
+  23520         4.372    4.204    4.320  x0.99  fold_new
+  26857         0.197    0.404    0.196  x0.99  fold_back
+  29266        33.423   32.754   33.268  x1.00  fold_new
+  13004         0.231    0.441    0.230  x1.00  fold_back
+  13368         0.051    0.049    0.051  x1.00  fold_new
+  14462         6.426    6.159    6.432  x1.00  fold_back
+  10169         0.757    0.944    0.758  x1.00  fold_back
+  10538         0.258    0.452    0.259  x1.00  fold_back
+  8808          0.351    0.543    0.353  x1.01  fold_back
+  28874        12.730   12.667   12.864  x1.01  fold_new
+  11460         6.467    6.385    6.558  x1.01  fold_back
+  28316        12.892   13.739   13.089  x1.02  fold_new
+  8853          0.050    0.049    0.051  x1.02  fold_new
+  11813         0.049    0.050    0.050  x1.02  fold_back
+  13450         0.611    0.812    0.624  x1.02  fold_back
+  9668          0.213    0.421    0.218  x1.02  fold_back
+  6209          0.281    0.477    0.288  x1.02  fold_back
+  5806          6.398    6.419    6.573  x1.03  fold_new
+  12410         0.254    0.441    0.262  x1.03  fold_back
+  6576          0.050    0.049    0.052  x1.04  fold_new
+  25928         1.838    1.843    1.919  x1.04  fold_new
+  14096        12.570   12.547   13.411  x1.07  fold_new
+  9347          6.052    6.015    6.538  x1.08  fold_new
+  10215         1.570    1.684    1.753  x1.12  fold_new
+  9103          3.221    2.981    3.651  x1.13  fold_new
+  18161         0.833    0.823    0.946  x1.14  fold_new
+  22773         2.452    2.410    3.248  x1.32  fold_new
+
+====================================================================================================
+Local machine, default settings, sample 1: 276 queries of the plan difference A - B, the best of 2 runs
+builds: A against B
+class               n  finish, equal         A         B  f / s      only B finishes    only A finishes    none       other rows
+sort_to_hash       60             37     282.8     235.3  15 / 0     5                  0                  18         0
+hash_to_loop       60             38     127.0     124.4  20 / 2     0                  0                  22         0
+loop_to_hash       60             43     253.6     212.4  7 / 15     2                  0                  13         2
+hash_to_sort       60             39     143.2     171.0  5 / 21     1                  2                  12         6
+other              30             18      98.2      87.7  7 / 6      1                  0                  10         1
+all               276            179     913.5     842.5  54 / 47    9                  3                  76         9
+per query: query, A, B, ratio, class
+  27505        12.633    3.938  x0.31  loop_to_hash
+  3708          0.158    0.059  x0.37  hash_to_loop
+  9134          0.501    0.204  x0.41  hash_to_loop
+  6256         11.233    4.794  x0.43  sort_to_hash
+  9646          0.802    0.344  x0.43  hash_to_loop
+  26786        18.465    8.090  x0.44  loop_to_hash
+  12879         0.302    0.137  x0.45  hash_to_loop
+  602           7.899    3.608  x0.46  hash_to_loop
+  11995         4.737    2.164  x0.46  sort_to_hash
+  13544         6.647    3.313  x0.50  loop_to_hash
+  11852         3.995    2.020  x0.51  loop_to_hash
+  7623          0.698    0.357  x0.51  hash_to_loop
+  10370        16.551    8.592  x0.52  sort_to_hash
+  10214        10.976    5.706  x0.52  loop_to_hash
+  6434          0.953    0.508  x0.53  hash_to_loop
+  8944          0.218    0.118  x0.54  hash_to_loop
+  2997          0.386    0.210  x0.54  hash_to_loop
+  12294        15.240    8.328  x0.55  sort_to_hash
+  5204          0.285    0.162  x0.57  hash_to_loop
+  8675          0.220    0.127  x0.58  hash_to_loop
+  20231         4.432    2.582  x0.58  hash_to_sort
+  5005          0.307    0.179  x0.58  hash_to_loop
+  15045         0.586    0.349  x0.60  sort_to_hash
+  9342          2.141    1.285  x0.60  hash_to_sort
+  8203          0.331    0.199  x0.60  hash_to_loop
+  9382          0.412    0.249  x0.60  hash_to_loop
+  12370        18.325   11.099  x0.61  hash_to_sort
+  10581         1.982    1.221  x0.62  other
+  4773         21.670   13.386  x0.62  sort_to_hash
+  5722          1.538    0.966  x0.63  sort_to_hash
+  20603         0.539    0.353  x0.65  hash_to_loop
+  24100         1.855    1.219  x0.66  hash_to_loop
+  12580         1.363    0.905  x0.66  hash_to_loop
+  5275          0.136    0.092  x0.68  sort_to_hash
+  12791         0.100    0.069  x0.69  hash_to_sort
+  1291          2.104    1.455  x0.69  other
+  8918         14.432   10.063  x0.70  loop_to_hash
+  26273        13.376    9.354  x0.70  other
+  8575         13.041    9.155  x0.70  other
+  13788         1.332    0.950  x0.71  loop_to_hash
+  1625          0.658    0.476  x0.72  hash_to_loop
+  6584          2.232    1.625  x0.73  sort_to_hash
+  12885         1.345    0.982  x0.73  sort_to_hash
+  24291         2.474    1.807  x0.73  sort_to_hash
+  20805         2.141    1.568  x0.73  hash_to_sort
+  1776          1.723    1.265  x0.73  hash_to_loop
+  11648         5.640    4.179  x0.74  sort_to_hash
+  25453        22.432   16.784  x0.75  other
+  23262         4.000    3.006  x0.75  sort_to_hash
+  21437         5.781    4.394  x0.76  sort_to_hash
+  2333          2.499    1.905  x0.76  other
+  12252         1.731    1.322  x0.76  hash_to_loop
+  8507          2.404    1.836  x0.76  sort_to_hash
+  2249          2.015    1.557  x0.77  sort_to_hash
+  9976         35.545   27.722  x0.78  hash_to_sort
+  13023         7.092    5.619  x0.79  other
+  9298         20.962   17.012  x0.81  loop_to_hash
+  15561         5.560    4.542  x0.82  sort_to_hash
+  9066         30.466   25.067  x0.82  loop_to_hash
+  6051          7.340    6.105  x0.83  other
+  3943          1.077    0.899  x0.83  hash_to_loop
+  6828          0.984    0.825  x0.84  hash_to_loop
+  4412          0.063    0.053  x0.84  hash_to_loop
+  31596         2.993    2.528  x0.84  hash_to_loop
+  13138         2.213    1.883  x0.85  hash_to_loop
+  19393         6.630    5.655  x0.85  sort_to_hash
+  12827         0.613    0.526  x0.86  
+  12074        26.638   22.878  x0.86  loop_to_hash
+  3273          1.996    1.723  x0.86  sort_to_hash
+  10008         0.539    0.466  x0.86  loop_to_hash
+  3379          1.272    1.105  x0.87  other
+  24467         2.648    2.305  x0.87  loop_to_hash
+  13174        19.893   17.362  x0.87  loop_to_hash
+  10965        16.538   14.530  x0.88  hash_to_sort
+  438           3.110    2.738  x0.88  sort_to_hash
+  2847         11.994   10.619  x0.89  sort_to_hash
+  14157         3.978    3.530  x0.89  sort_to_hash
+  13967        18.487   16.431  x0.89  loop_to_hash
+  16644         6.409    5.699  x0.89  sort_to_hash
+  10066         4.715    4.199  x0.89  hash_to_loop
+  17634         6.250    5.583  x0.89  sort_to_hash
+  2584          1.482    1.325  x0.89  loop_to_hash
+  13480        16.673   14.960  x0.90  sort_to_hash
+  9509          3.300    2.963  x0.90  hash_to_sort
+  3816         18.512   16.645  x0.90  sort_to_hash
+  24731         0.564    0.509  x0.90  hash_to_sort
+  1057          2.278    2.056  x0.90  hash_to_loop
+  18745         6.966    6.351  x0.91  sort_to_hash
+  9520          2.845    2.616  x0.92  sort_to_hash
+  14838        10.726    9.868  x0.92  other
+  7454          0.410    0.381  x0.93  loop_to_hash
+  5070          0.652    0.609  x0.93  hash_to_sort
+  16154         6.295    5.896  x0.94  sort_to_hash
+  4236         16.605   15.612  x0.94  loop_to_hash
+  17241         6.357    5.989  x0.94  sort_to_hash
+  8488          0.872    0.822  x0.94  hash_to_loop
+  6562          0.071    0.067  x0.94  loop_to_hash
+  21999         0.811    0.771  x0.95  hash_to_loop
+  14466         8.456    8.095  x0.96  sort_to_hash
+  2577          2.740    2.646  x0.97  hash_to_loop
+  23048        19.351   18.729  x0.97  loop_to_hash
+  28801         0.046    0.045  x0.98  sort_to_hash
+  3233          0.601    0.591  x0.98  hash_to_sort
+  28329        14.881   14.713  x0.99  hash_to_loop
+  14772        20.426   20.370  x1.00  sort_to_hash
+  6643         26.794   27.058  x1.01  hash_to_loop
+  6228         11.120   11.249  x1.01  hash_to_loop
+  23530         1.192    1.206  x1.01  hash_to_sort
+  4362          0.537    0.546  x1.02  hash_to_sort
+  31238         7.451    7.757  x1.04  sort_to_hash
+  28            1.882    1.963  x1.04  hash_to_loop
+  23            1.250    1.305  x1.04  sort_to_hash
+  2273         13.427   14.192  x1.06  hash_to_sort
+  7747          2.407    2.562  x1.06  loop_to_hash
+  3148          1.989    2.118  x1.06  loop_to_hash
+  29780        38.421   41.019  x1.07  sort_to_hash
+  14343         0.498    0.537  x1.08  loop_to_hash
+  18168         5.564    6.076  x1.09  sort_to_hash
+  23282         1.578    1.737  x1.10  other
+  5775          0.233    0.258  x1.11  hash_to_sort
+  21032         0.934    1.035  x1.11  loop_to_hash
+  21537         5.285    5.873  x1.11  hash_to_loop
+  9789          0.864    0.961  x1.11  loop_to_hash
+  12803         1.577    1.778  x1.13  loop_to_hash
+  24897         1.260    1.459  x1.16  hash_to_sort
+  13376         0.517    0.601  x1.16  loop_to_hash
+  24054         0.550    0.642  x1.17  loop_to_hash
+  3446          0.301    0.353  x1.17  hash_to_sort
+  20845        20.548   24.433  x1.19  hash_to_loop
+  11148         0.928    1.124  x1.21  hash_to_sort
+  11253         1.611    1.967  x1.22  loop_to_hash
+  2856          1.484    1.833  x1.24  other
+  11072         3.546    4.444  x1.25  other
+  9717          0.931    1.180  x1.27  hash_to_sort
+  1246          0.913    1.167  x1.28  hash_to_sort
+  175           5.917    7.622  x1.29  hash_to_sort
+  21462         5.645    7.414  x1.31  hash_to_sort
+  11243         1.784    2.354  x1.32  hash_to_sort
+  6209          0.426    0.566  x1.33  loop_to_hash
+  8565          0.600    0.816  x1.36  loop_to_hash
+  13863         7.866   10.971  x1.39  
+  21794         3.648    5.120  x1.40  other
+  8098          1.312    1.843  x1.40  loop_to_hash
+  6032          2.117    3.071  x1.45  hash_to_sort
+  22501         0.661    0.960  x1.45  hash_to_loop
+  6997          1.574    2.291  x1.46  hash_to_sort
+  8293          0.509    0.759  x1.49  loop_to_hash
+  8261          0.336    0.516  x1.54  hash_to_sort
+  12596         0.381    0.591  x1.55  loop_to_hash
+  12410         0.353    0.558  x1.58  loop_to_hash
+  15203         5.334    8.500  x1.59  hash_to_sort
+  4024          0.849    1.363  x1.61  hash_to_sort
+  1963          0.844    1.380  x1.64  loop_to_hash
+  10064         2.612    4.271  x1.64  other
+  7925          5.748    9.460  x1.65  hash_to_loop
+  10412         0.093    0.156  x1.68  
+  23689        10.054   17.448  x1.74  loop_to_hash
+  9722          0.379    0.687  x1.81  other
+  5333          0.205    0.374  x1.82  loop_to_hash
+  3682          0.410    0.756  x1.84  hash_to_sort
+  4776          0.415    0.768  x1.85  loop_to_hash
+  1090          4.198    7.800  x1.86  hash_to_sort
+  6480          0.154    0.294  x1.91  hash_to_sort
+  8702          0.856    1.637  x1.91  hash_to_sort
+  8564          0.805    1.561  x1.94  hash_to_sort
+  11671         0.278    0.543  x1.95  loop_to_hash
+  11978         0.079    0.157  x1.99  
+  5829          0.476    0.955  x2.01  loop_to_hash
+  7940          2.666    5.636  x2.11  hash_to_sort
+  42            0.155    0.337  x2.17  loop_to_hash
+  4474          2.590    5.713  x2.21  other
+  10403         0.238    0.594  x2.50  loop_to_hash
+  11578         0.512    1.302  x2.54  other
+  11527         0.358    0.934  x2.61  loop_to_hash
+  7384          0.690    1.877  x2.72  hash_to_sort
+  22880         1.014    3.216  x3.17  hash_to_sort
+  1476          0.474    1.718  x3.62  hash_to_sort
+  21992         0.847    3.362  x3.97  hash_to_sort
+  12160         3.501   24.958  x7.13  hash_to_sort
+  7944       FAIL 45.2 -> ok 10.2  sort_to_hash
+  9106       FAIL 40.5 -> ok 15.2  sort_to_hash
+  10911      FAIL 37.1 -> ok 8.8  sort_to_hash
+  12659      FAIL 38.3 -> ok 28.2  sort_to_hash
+  13098      FAIL 38.9 -> ok 8.9  sort_to_hash
+  10780      FAIL 60.1 -> ok 32.2  loop_to_hash
+  11052      FAIL 60.0 -> ok 20.9  loop_to_hash
+  2827       ok 49.2 -> FAIL 50.3  hash_to_sort
+  14604      ok 3.7 -> FAIL 57.7  hash_to_sort
+  18310      FAIL 35.6 -> ok 49.1  hash_to_sort
+  7821       FAIL 61.2 -> ok 27.7  other
+  14286      ok 57.3 -> FAIL 60.0  
+
+====================================================================================================
+Local machine, default settings, sample 2: 80 queries of the plan difference B - C, the best of 3 runs
+builds: A against C
+class               n  finish, equal         A         C  f / s      only C finishes    only A finishes    none       other rows
+fold_new           60             49     288.3     114.2  27 / 4     2                  0                  7          2
+fold_back          20             15       7.0       6.7  2 / 2      0                  0                  5          0
+all                80             64     295.3     120.9  29 / 6     2                  0                  12         2
+per query: query, A, C, ratio, class
+  11862        37.294    0.497  x0.01  fold_new
+  12855        36.649    0.498  x0.01  fold_new
+  21690        26.035    0.555  x0.02  fold_new
+  5158          1.565    0.243  x0.16  fold_new
+  882           0.679    0.138  x0.20  fold_new
+  6654          1.026    0.256  x0.25  fold_new
+  10215        31.997    8.953  x0.28  fold_new
+  5956         51.936   14.834  x0.29  fold_new
+  10611         1.003    0.366  x0.36  fold_new
+  14036         2.114    0.812  x0.38  fold_new
+  2198          2.545    1.011  x0.40  fold_new
+  13348         0.569    0.229  x0.40  fold_new
+  1698          0.874    0.362  x0.41  fold_new
+  11379         6.688    2.783  x0.42  fold_new
+  7624          0.559    0.240  x0.43  fold_new
+  7245          1.377    0.592  x0.43  fold_new
+  27420         0.798    0.378  x0.47  fold_new
+  26786        15.955    8.599  x0.54  fold_new
+  6653          0.983    0.537  x0.55  fold_back
+  14599         0.558    0.306  x0.55  fold_new
+  252           2.389    1.341  x0.56  fold_new
+  7863          0.703    0.398  x0.57  fold_new
+  8304          0.951    0.541  x0.57  fold_new
+  11600         0.381    0.236  x0.62  fold_new
+  3696          0.900    0.626  x0.70  fold_new
+  8132          0.608    0.429  x0.71  fold_new
+  8744          0.314    0.223  x0.71  fold_new
+  21230         0.893    0.642  x0.72  fold_new
+  8687          0.453    0.354  x0.78  fold_back
+  28343         1.773    1.419  x0.80  fold_new
+  9779          0.297    0.248  x0.84  fold_back
+  6940         12.237   10.261  x0.84  fold_new
+  11163         0.325    0.283  x0.87  fold_back
+  12116         0.931    0.813  x0.87  fold_back
+  20610         3.648    3.205  x0.88  fold_new
+  10982         0.062    0.056  x0.90  fold_new
+  22240         1.260    1.155  x0.92  fold_new
+  3338          1.297    1.211  x0.93  fold_new
+  9915          1.653    1.570  x0.95  fold_new
+  8568          0.488    0.466  x0.95  fold_new
+  10271         0.243    0.235  x0.97  fold_back
+  12799         0.692    0.671  x0.97  fold_back
+  4129          1.274    1.253  x0.98  fold_new
+  12478         1.099    1.085  x0.99  fold_back
+  22960         3.695    3.758  x1.02  fold_new
+  8413          0.279    0.285  x1.02  fold_back
+  11813         0.056    0.058  x1.04  fold_back
+  14322         0.056    0.058  x1.04  fold_new
+  5384          0.759    0.804  x1.06  fold_new
+  5654          0.704    0.772  x1.10  fold_new
+  11628         0.299    0.333  x1.11  fold_back
+  9084          4.265    4.771  x1.12  fold_new
+  8885          3.107    3.508  x1.13  fold_new
+  15006         2.698    3.131  x1.16  fold_new
+  5814          0.465    0.542  x1.17  fold_back
+  5801          0.693    0.832  x1.20  fold_new
+  12569         0.059    0.072  x1.22  fold_new
+  4436         11.621   15.126  x1.30  fold_new
+  9614          3.637    4.734  x1.30  fold_new
+  5263          0.512    0.681  x1.33  fold_back
+  9307          0.334    0.455  x1.36  fold_back
+  19824         1.475    2.250  x1.53  fold_new
+  13590         4.432    7.734  x1.75  fold_new
+  10000         0.057    0.101  x1.77  fold_back
+  38         FAIL 60.0 -> ok 26.8  fold_new
+  4968       FAIL 38.9 -> ok 13.3  fold_new
