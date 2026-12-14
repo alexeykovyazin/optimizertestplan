@@ -1,0 +1,25 @@
+Suites of bench/queries, plans before (34591d4854) and after, settings off (SubQueryConversion) and all
+(+ TableExpressionJoinByCost, SpecialJoinOrderByCost). 9 746 queries per setting.
+
+off  tpch   queries    22  changed 0  
+off  jcch   queries    44  changed 0  
+off  dsb    queries   465  changed 20  dsb-s1/dsb_072_01.sql dsb-s1/dsb_072_02.sql dsb-s1/dsb_072_03.sql dsb-s1/dsb_072_04.sql dsb-s1/dsb_072_05.sql dsb-s1/dsb_072_spj_01.sql dsb-s1/dsb_072_spj_02.sql dsb-s1/dsb_072_spj_03.sql dsb-s1/dsb_072_spj_04.sql dsb-s1/dsb_072_spj_05.sql dsb-s2/dsb_072_01.sql dsb-s2/dsb_072_02.sql dsb-s2/dsb_072_03.sql dsb-s2/dsb_072_04.sql dsb-s2/dsb_072_05.sql dsb-s2/dsb_072_spj_01.sql dsb-s2/dsb_072_spj_02.sql dsb-s2/dsb_072_spj_03.sql dsb-s2/dsb_072_spj_04.sql dsb-s2/dsb_072_spj_05.sql
+       dsb-s1/dsb_072_01.sql before: -> Hash Join (outer) (keys: 2, total key length: 8)
+       dsb-s1/dsb_072_01.sql after:  -> Hash Join (outer) (keys: 2, total key length: 8, counted streams: 1)
+       dsb-s1/dsb_072_01.sql before: -> Hash Join (outer) (keys: 1, total key length: 4)
+       dsb-s1/dsb_072_01.sql after:  -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+       dsb-s1/dsb_072_spj_01.sql before: -> Hash Join (outer) (keys: 1, total key length: 4)
+       dsb-s1/dsb_072_spj_01.sql after:  -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1)
+off  imdb   queries  5834  changed 0  
+off  stats  queries  3381  changed 0  
+all  tpch   queries    22  changed 0  
+all  jcch   queries    44  changed 0  
+all  dsb    queries   465  changed 20  dsb-s1/dsb_072_01.sql dsb-s1/dsb_072_02.sql dsb-s1/dsb_072_03.sql dsb-s1/dsb_072_04.sql dsb-s1/dsb_072_05.sql dsb-s1/dsb_072_spj_01.sql dsb-s1/dsb_072_spj_02.sql dsb-s1/dsb_072_spj_03.sql dsb-s1/dsb_072_spj_04.sql dsb-s1/dsb_072_spj_05.sql dsb-s2/dsb_072_01.sql dsb-s2/dsb_072_02.sql dsb-s2/dsb_072_03.sql dsb-s2/dsb_072_04.sql dsb-s2/dsb_072_05.sql dsb-s2/dsb_072_spj_01.sql dsb-s2/dsb_072_spj_02.sql dsb-s2/dsb_072_spj_03.sql dsb-s2/dsb_072_spj_04.sql dsb-s2/dsb_072_spj_05.sql
+       dsb-s1/dsb_072_01.sql before: -> Hash Join (outer) (keys: 2, total key length: 8)
+       dsb-s1/dsb_072_01.sql after:  -> Hash Join (outer) (keys: 2, total key length: 8, counted streams: 1)
+       dsb-s1/dsb_072_01.sql before: -> Hash Join (outer) (keys: 1, total key length: 4)
+       dsb-s1/dsb_072_01.sql after:  -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+       dsb-s1/dsb_072_spj_01.sql before: -> Hash Join (outer) (keys: 1, total key length: 4)
+       dsb-s1/dsb_072_spj_01.sql after:  -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1)
+all  imdb   queries  5834  changed 0  
+all  stats  queries  3381  changed 0  

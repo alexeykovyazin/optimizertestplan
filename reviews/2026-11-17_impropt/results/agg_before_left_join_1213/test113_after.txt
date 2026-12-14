@@ -1,0 +1,1040 @@
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 656)
+        -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+            -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                -> Table "P" Full Scan
+                -> Record Buffer (record length: 33)
+                    -> Table "C" Full Scan
+            -> Record Buffer (record length: 41)
+                -> Table "V" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+-- line 10, column 3
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= ======================= ======================= ======================= ======================= 
+T1                       20000       58369737.00000000       54718667.00000000       2318442993.000000       542842074961.0000       53058747.00000000       2817455904.700000       382228684.2000003       455982675.5333348       29116901201.00000 
+
+
+Select Expression
+    -> Aggregate
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Hash Join (outer) (keys: 1, total key length: 4)
+                -> Table "P" Access By ID
+                    -> Index "PK_P" Full Scan
+                -> Record Buffer (record length: 41)
+                    -> Table "C" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "V" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P ORDER PK_P, X C NATURAL), X V NATURAL)
+-- line 10, column 3
+PLAN HASH (HASH (X P ORDER PK_P, X C NATURAL), X V NATURAL)
+
+PLAN HASH (HASH (X P ORDER PK_P, X C NATURAL), X V NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= ======================= 
+T2                       20000       17246797.00000000       1053834705.000000       19903235.00000000       37820987.00000000       54718667.00000000       58369737.00000000 
+
+
+Select Expression
+    -> Aggregate
+        -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+            -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                -> Filter
+                    -> Table "P" Full Scan
+                -> Record Buffer (record length: 41)
+                    -> Table "C" Full Scan
+            -> Record Buffer (record length: 41)
+                -> Table "V" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+-- line 10, column 3
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+
+CONSTANT                 COUNT                                      COALESCE                                      COALESCE                                      COALESCE                                      COALESCE                COALESCE                COALESCE                                      COALESCE 
+======== ===================== ============================================= ============================================= ============================================= ============================================= ======================= ======================= ============================================= 
+T3                           1                                        105589                                         98984                                       4189233                                         95991       5105559.600000287       124.7000000000000                                             3 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 336)
+        -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+            -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                    -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                        -> Hash Join (outer) (keys: 1, total key length: 4)
+                            -> Filter
+                                -> Table "P" Full Scan
+                            -> Record Buffer (record length: 193)
+                                -> Table "U" Full Scan
+                        -> Record Buffer (record length: 33)
+                            -> Table "C" Full Scan
+                    -> Record Buffer (record length: 33)
+                        -> Table "V" Full Scan
+                -> Record Buffer (record length: 33)
+                    -> Table "B" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "H" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X V NATURAL), X B NATURAL), X H NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X V NATURAL), X B NATURAL), X H NATURAL)
+
+PLAN HASH (HASH (HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X V NATURAL), X B NATURAL), X H NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= 
+T4                       14000       143380679.0000000       134145554.0000000       113611995.0000000       353603338876.0000       4578728367.000000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 400)
+        -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+            -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                -> Filter
+                    -> Table "P" Full Scan
+                -> Record Buffer (record length: 33)
+                    -> Table "V" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "U" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X V NATURAL), X U NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (X P NATURAL, X V NATURAL), X U NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X V NATURAL), X U NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= 
+T5                           5       160000.0000000000       489600.0000000000       187615.0000000000       205767.0000000000       2076.118873438999 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 272)
+        -> Hash Join (outer) (keys: 2, total key length: 8, counted streams: 1, matches replayed)
+            -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                -> Hash Join (outer) (keys: 1, total key length: 4)
+                    -> Filter
+                        -> Table "P" Full Scan
+                    -> Record Buffer (record length: 193)
+                        -> Table "U" Full Scan
+                -> Record Buffer (record length: 33)
+                    -> Table "C" Full Scan
+            -> Record Buffer (record length: 41)
+                -> Filter
+                    -> Table "V" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X V NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X V NATURAL)
+
+PLAN HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X V NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= 
+T6                       10000       12566385.00000000       68335938.49999997       2906949.000000000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 208)
+        -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1)
+            -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1)
+                -> Table "P" Full Scan
+                -> Record Buffer (record length: 25)
+                    -> Table "C" Full Scan
+            -> Record Buffer (record length: 25)
+                -> Table "V" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+-- line 10, column 3
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= 
+T7                       20000       58369737.00000000       29116901201.00000       29858663.00000000 
+
+
+Select Expression
+    -> Aggregate
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Hash Join (outer) (keys: 1, total key length: 4)
+                -> Filter
+                    -> Table "P" Access By ID
+                        -> Index "PK_P" Range Scan (lower bound: 1/1, upper bound: 1/1)
+                -> Record Buffer (record length: 41)
+                    -> Filter
+                        -> Table "C" Access By ID
+                            -> Bitmap
+                                -> Index "C_PID" Range Scan (lower bound: 1/1, upper bound: 1/1)
+            -> Record Buffer (record length: 41)
+                -> Filter
+                    -> Table "V" Access By ID
+                        -> Bitmap
+                            -> Index "V_PID" Range Scan (lower bound: 1/1, upper bound: 1/1)
+
+-- line 5, column 3
+PLAN HASH (HASH (X P ORDER PK_P, X C INDEX (C_PID)), X V INDEX (V_PID))
+-- line 11, column 3
+PLAN HASH (HASH (X P ORDER PK_P, X C INDEX (C_PID)), X V INDEX (V_PID))
+
+PLAN HASH (HASH (X P ORDER PK_P, X C INDEX (C_PID)), X V INDEX (V_PID))
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= ======================= 
+T8                          61       102818.0000000000       96482.00000000000       4099535.000000000       92312.00000000000       4846722.300000001       30958.00000000000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 336)
+        -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+            -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                -> Hash Join (inner) (keys: 1, total key length: 4)
+                    -> Table "P" Full Scan
+                    -> Record Buffer (record length: 193)
+                        -> Table "U" Full Scan
+                -> Record Buffer (record length: 33)
+                    -> Table "C" Full Scan
+            -> Record Buffer (record length: 41)
+                -> Table "V" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X V NATURAL)
+-- line 10, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X V NATURAL)
+
+PLAN HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X V NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= 
+T9                       16162       49326990.00000000       47070915.00000000       1995659920.000000       44846931.00000000       2393438817.200001 
+
+
+Select Expression
+    -> Filter
+        -> Hash Aggregate (keys: 1, key length: 5, group length: 336)
+            -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                    -> Table "P" Full Scan
+                    -> Record Buffer (record length: 33)
+                        -> Table "C" Full Scan
+                -> Record Buffer (record length: 41)
+                    -> Table "V" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= 
+T10                       9585       43902598.00000000       43902598.00000000       1862321487.000000       43902598.00000000       2536754391.499999 
+
+
+Select Expression
+    -> Aggregate
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Sort (record length: 68, key length: 8)
+                -> Hash Join (outer) (keys: 1, total key length: 4)
+                    -> Table "P" Full Scan
+                    -> Record Buffer (record length: 33)
+                        -> Table "C" Full Scan
+            -> Record Buffer (record length: 41)
+                -> Table "V" Full Scan
+
+-- line 5, column 3
+PLAN HASH (SORT (HASH (X P NATURAL, X C NATURAL)), X V NATURAL)
+-- line 10, column 3
+PLAN HASH (SORT (HASH (X P NATURAL, X C NATURAL)), X V NATURAL)
+
+PLAN HASH (SORT (HASH (X P NATURAL, X C NATURAL)), X V NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= ======================= ======================= 
+T11                         37       74564020.00000000       69902498.00000000       2960938223.000000       0.000000000000000       67782158.00000000       3602531626.999998       211689.0000000000 
+
+
+Select Expression
+    -> Aggregate
+        -> Nested Loop Join (outer)
+            -> Nested Loop Join (outer)
+                -> Table "P" Access By ID
+                    -> Index "PK_P" Full Scan
+                -> Filter
+                    -> Table "E" Access By ID
+                        -> Bitmap
+                            -> Index "E_PID" Range Scan (full match)
+            -> Filter
+                -> Table "H" Access By ID
+                    -> Bitmap
+                        -> Index "H_PID" Range Scan (full match)
+
+-- line 5, column 3
+PLAN JOIN (JOIN (X P ORDER PK_P, X E INDEX (E_PID)), X H INDEX (H_PID))
+-- line 10, column 3
+PLAN JOIN (JOIN (X P ORDER PK_P, X E INDEX (E_PID)), X H INDEX (H_PID))
+
+PLAN JOIN (JOIN (X P ORDER PK_P, X E INDEX (E_PID)), X H INDEX (H_PID))
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= ======================= 
+T12                      20000       19899546.00000000       0.000000000000000       0.000000000000000       19899546.00000000       651389871366.0000       19899546.00000000 
+
+
+Select Expression
+    -> Aggregate
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Filter
+                -> Table "P" Full Scan
+            -> Record Buffer (record length: 41)
+                -> Table "C" Full Scan
+
+-- line 5, column 3
+PLAN HASH (X P NATURAL, X C NATURAL)
+-- line 10, column 3
+PLAN HASH (X P NATURAL, X C NATURAL)
+
+PLAN HASH (X P NATURAL, X C NATURAL)
+
+CONSTANT                 COUNT                                      COALESCE                                      COALESCE                                      COALESCE                                      COALESCE                                      COALESCE 
+======== ===================== ============================================= ============================================= ============================================= ============================================= ============================================= 
+T17                          1                                          1070                                          1004                                         41330                                             3                                        129996 
+
+
+Select Expression
+    -> Aggregate
+        -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+            -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                -> Hash Join (inner) (keys: 1, total key length: 4)
+                    -> Filter
+                        -> Table "P" Full Scan
+                    -> Record Buffer (record length: 25)
+                        -> Filter
+                            -> Table "U" Access By ID
+                                -> Bitmap
+                                    -> Index "PK_U" Range Scan (upper bound: 1/1)
+                -> Record Buffer (record length: 33)
+                    -> Table "C" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "V" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X U INDEX (PK_U)), X C NATURAL), X V NATURAL)
+-- line 10, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X U INDEX (PK_U)), X C NATURAL), X V NATURAL)
+
+PLAN HASH (HASH (HASH (X P NATURAL, X U INDEX (PK_U)), X C NATURAL), X V NATURAL)
+
+CONSTANT                 COUNT                                      COALESCE                                      COALESCE                                      COALESCE                                      COALESCE                                      COALESCE                                      COALESCE 
+======== ===================== ============================================= ============================================= ============================================= ============================================= ============================================= ============================================= 
+T18                          1                                          1669                                          1609                                         66535                                        129602                                          1425                                            45 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 400)
+        -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+            -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                -> Hash Join (outer) (keys: 1, total key length: 4)
+                    -> Table "P" Full Scan
+                    -> Record Buffer (record length: 33)
+                        -> Table "C" Full Scan
+                -> Record Buffer (record length: 41)
+                    -> Table "V" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "H" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL), X H NATURAL)
+-- line 10, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL), X H NATURAL)
+
+PLAN HASH (HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL), X H NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= ======================= 
+T13                      20000       127691761.0000000       58295251716.00000       116080577.0000000       6160059918.199998       127691761.0000000       651399820349.0000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 464)
+        -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+            -> Hash Join (outer) (keys: 1, total key length: 8, counted streams: 1, matches replayed)
+                -> Hash Join (outer) (keys: 1, total key length: 4)
+                    -> Table "P" Full Scan
+                    -> Record Buffer (record length: 33)
+                        -> Table "C" Full Scan
+                -> Record Buffer (record length: 41)
+                    -> Table "V" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "H" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL), X H NATURAL)
+-- line 10, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL), X H NATURAL)
+
+PLAN HASH (HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL), X H NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= ======================= ======================= 
+T14                      20000       68002639.00000000       66343473.00000000       2798442960.000000       16296255.00000000       880864718.4000007       68002639.00000000       651399820349.0000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 400)
+        -> Nested Loop Join (outer)
+            -> Nested Loop Join (outer)
+                -> Filter
+                    -> Hash Join (outer) (keys: 1, total key length: 4)
+                        -> Table "P" Full Scan
+                        -> Record Buffer (record length: 33)
+                            -> Table "C" Full Scan
+                -> Count (matches replayed)
+                    -> Filter
+                        -> Table "V" Access By ID
+                            -> Bitmap
+                                -> Index "V_PID" Range Scan (full match)
+            -> Count (matches replayed)
+                -> Filter
+                    -> Table "H" Access By ID
+                        -> Bitmap
+                            -> Index "H_PID" Range Scan (full match)
+
+-- line 5, column 3
+PLAN JOIN (JOIN (HASH (X P NATURAL, X C NATURAL), X V INDEX (V_PID)), X H INDEX (H_PID))
+-- line 11, column 3
+PLAN JOIN (JOIN (HASH (X P NATURAL, X C NATURAL), X V INDEX (V_PID)), X H INDEX (H_PID))
+
+PLAN JOIN (JOIN (HASH (X P NATURAL, X C NATURAL), X V INDEX (V_PID)), X H INDEX (H_PID))
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= ======================= 
+T15                       3333       3651070.000000000       0.000000000000000       3321102.000000000       176629278.4000001       3651070.000000000       108522922875.0000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 10, group length: 472)
+        -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+            -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                -> Hash Join (outer) (keys: 1, total key length: 4)
+                    -> Table "P" Full Scan
+                    -> Record Buffer (record length: 41)
+                        -> Table "C" Full Scan
+                -> Record Buffer (record length: 41)
+                    -> Table "V" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "H" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL), X H NATURAL)
+-- line 10, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL), X H NATURAL)
+
+PLAN HASH (HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL), X H NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= ======================= ======================= 
+T16                      49331       129628908.0000000       125883709.0000000       5330851439.000000       117812482.0000000       6249718143.000014       129628908.0000000       1617032141634.000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 208)
+        -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1)
+            -> Table "P" Full Scan
+            -> Record Buffer (record length: 25)
+                -> Table "C" Full Scan
+
+-- line 5, column 3
+PLAN HASH (X P NATURAL, X C NATURAL)
+-- line 10, column 3
+PLAN HASH (X P NATURAL, X C NATURAL)
+
+PLAN HASH (X P NATURAL, X C NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= 
+T19                      20000       26535324.00000000       13242154694.00000       29858663.00000000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 336)
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Table "P" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "C" Full Scan
+
+-- line 5, column 3
+PLAN HASH (X P NATURAL, X C NATURAL)
+-- line 10, column 3
+PLAN HASH (X P NATURAL, X C NATURAL)
+
+PLAN HASH (X P NATURAL, X C NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= 
+T20                      20000       26535324.00000000       24876158.00000000       1053834705.000000       542842074961.0000       13242154694.00000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 272)
+        -> Nested Loop Join (outer)
+            -> Filter
+                -> Hash Join (outer) (keys: 1, total key length: 4)
+                    -> Table "P" Full Scan
+                    -> Record Buffer (record length: 33)
+                        -> Table "C" Full Scan
+            -> Filter
+                -> Table "V" Access By ID
+                    -> Bitmap
+                        -> Index "V_PID" Range Scan (full match)
+
+-- line 5, column 3
+PLAN JOIN (HASH (X P NATURAL, X C NATURAL), X V INDEX (V_PID))
+-- line 11, column 3
+PLAN JOIN (HASH (X P NATURAL, X C NATURAL), X V INDEX (V_PID))
+
+PLAN JOIN (HASH (X P NATURAL, X C NATURAL), X V INDEX (V_PID))
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= 
+T21                       3333       3651070.000000000       0.000000000000000       3321102.000000000       176629278.4000001 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 656)
+        -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+            -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                -> Table "P" Full Scan
+                -> Record Buffer (record length: 33)
+                    -> Table "C" Full Scan
+            -> Record Buffer (record length: 41)
+                -> Table "V" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+-- line 10, column 3
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= ======================= ======================= ======================= ======================= 
+T1                       20000       58369737.00000000       54718667.00000000       2318442993.000000       542842074961.0000       53058747.00000000       2817455904.700000       382228684.2000003       455982675.5333348       29116901201.00000 
+
+
+Select Expression
+    -> Aggregate
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Hash Join (outer) (keys: 1, total key length: 4)
+                -> Table "P" Access By ID
+                    -> Index "PK_P" Full Scan
+                -> Record Buffer (record length: 41)
+                    -> Table "C" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "V" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P ORDER PK_P, X C NATURAL), X V NATURAL)
+-- line 10, column 3
+PLAN HASH (HASH (X P ORDER PK_P, X C NATURAL), X V NATURAL)
+
+PLAN HASH (HASH (X P ORDER PK_P, X C NATURAL), X V NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= ======================= 
+T2                       20000       17246797.00000000       1053834705.000000       19903235.00000000       37820987.00000000       54718667.00000000       58369737.00000000 
+
+
+Select Expression
+    -> Aggregate
+        -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+            -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                -> Filter
+                    -> Table "P" Full Scan
+                -> Record Buffer (record length: 41)
+                    -> Table "C" Full Scan
+            -> Record Buffer (record length: 41)
+                -> Table "V" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+-- line 10, column 3
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+
+CONSTANT                 COUNT                                      COALESCE                                      COALESCE                                      COALESCE                                      COALESCE                COALESCE                COALESCE                                      COALESCE 
+======== ===================== ============================================= ============================================= ============================================= ============================================= ======================= ======================= ============================================= 
+T3                           1                                        105589                                         98984                                       4189233                                         95991       5105559.600000287       124.7000000000000                                             3 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 336)
+        -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+            -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                    -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                        -> Hash Join (outer) (keys: 1, total key length: 4)
+                            -> Filter
+                                -> Table "P" Full Scan
+                            -> Record Buffer (record length: 193)
+                                -> Table "U" Full Scan
+                        -> Record Buffer (record length: 33)
+                            -> Table "C" Full Scan
+                    -> Record Buffer (record length: 33)
+                        -> Table "V" Full Scan
+                -> Record Buffer (record length: 33)
+                    -> Table "B" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "H" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X V NATURAL), X B NATURAL), X H NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X V NATURAL), X B NATURAL), X H NATURAL)
+
+PLAN HASH (HASH (HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X V NATURAL), X B NATURAL), X H NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= 
+T4                       14000       143380679.0000000       134145554.0000000       113611995.0000000       353603338876.0000       4578728367.000000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 400)
+        -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+            -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                -> Filter
+                    -> Table "P" Full Scan
+                -> Record Buffer (record length: 33)
+                    -> Table "V" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "U" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X V NATURAL), X U NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (X P NATURAL, X V NATURAL), X U NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X V NATURAL), X U NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= 
+T5                           5       160000.0000000000       489600.0000000000       187615.0000000000       205767.0000000000       2076.118873438999 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 272)
+        -> Hash Join (outer) (keys: 2, total key length: 8, counted streams: 1, matches replayed)
+            -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                -> Hash Join (outer) (keys: 1, total key length: 4)
+                    -> Filter
+                        -> Table "P" Full Scan
+                    -> Record Buffer (record length: 193)
+                        -> Table "U" Full Scan
+                -> Record Buffer (record length: 33)
+                    -> Table "C" Full Scan
+            -> Record Buffer (record length: 41)
+                -> Filter
+                    -> Table "V" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X V NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X V NATURAL)
+
+PLAN HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X V NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= 
+T6                       10000       12566385.00000000       68335938.49999997       2906949.000000000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 208)
+        -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1)
+            -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1)
+                -> Table "P" Full Scan
+                -> Record Buffer (record length: 25)
+                    -> Table "C" Full Scan
+            -> Record Buffer (record length: 25)
+                -> Table "V" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+-- line 10, column 3
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= 
+T7                       20000       58369737.00000000       29116901201.00000       29858663.00000000 
+
+
+Select Expression
+    -> Aggregate
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Hash Join (outer) (keys: 1, total key length: 4)
+                -> Filter
+                    -> Table "P" Access By ID
+                        -> Index "PK_P" Range Scan (lower bound: 1/1, upper bound: 1/1)
+                -> Record Buffer (record length: 41)
+                    -> Filter
+                        -> Table "C" Access By ID
+                            -> Bitmap
+                                -> Index "C_PID" Range Scan (lower bound: 1/1, upper bound: 1/1)
+            -> Record Buffer (record length: 41)
+                -> Filter
+                    -> Table "V" Access By ID
+                        -> Bitmap
+                            -> Index "V_PID" Range Scan (lower bound: 1/1, upper bound: 1/1)
+
+-- line 5, column 3
+PLAN HASH (HASH (X P ORDER PK_P, X C INDEX (C_PID)), X V INDEX (V_PID))
+-- line 11, column 3
+PLAN HASH (HASH (X P ORDER PK_P, X C INDEX (C_PID)), X V INDEX (V_PID))
+
+PLAN HASH (HASH (X P ORDER PK_P, X C INDEX (C_PID)), X V INDEX (V_PID))
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= ======================= 
+T8                          61       102818.0000000000       96482.00000000000       4099535.000000000       92312.00000000000       4846722.300000001       30958.00000000000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 336)
+        -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+            -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                -> Hash Join (inner) (keys: 1, total key length: 4)
+                    -> Table "P" Full Scan
+                    -> Record Buffer (record length: 193)
+                        -> Table "U" Full Scan
+                -> Record Buffer (record length: 33)
+                    -> Table "C" Full Scan
+            -> Record Buffer (record length: 41)
+                -> Table "V" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X V NATURAL)
+-- line 10, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X V NATURAL)
+
+PLAN HASH (HASH (HASH (X P NATURAL, X U NATURAL), X C NATURAL), X V NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= 
+T9                       16162       49326990.00000000       47070915.00000000       1995659920.000000       44846931.00000000       2393438817.200001 
+
+
+Select Expression
+    -> Filter
+        -> Hash Aggregate (keys: 1, key length: 5, group length: 336)
+            -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                    -> Table "P" Full Scan
+                    -> Record Buffer (record length: 33)
+                        -> Table "C" Full Scan
+                -> Record Buffer (record length: 41)
+                    -> Table "V" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+-- line 11, column 3
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+
+PLAN HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= 
+T10                       9585       43902598.00000000       43902598.00000000       1862321487.000000       43902598.00000000       2536754391.499999 
+
+
+Select Expression
+    -> Aggregate
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Sort (record length: 68, key length: 8)
+                -> Hash Join (outer) (keys: 1, total key length: 4)
+                    -> Table "P" Full Scan
+                    -> Record Buffer (record length: 33)
+                        -> Table "C" Full Scan
+            -> Record Buffer (record length: 41)
+                -> Table "V" Full Scan
+
+-- line 5, column 3
+PLAN HASH (SORT (HASH (X P NATURAL, X C NATURAL)), X V NATURAL)
+-- line 10, column 3
+PLAN HASH (SORT (HASH (X P NATURAL, X C NATURAL)), X V NATURAL)
+
+PLAN HASH (SORT (HASH (X P NATURAL, X C NATURAL)), X V NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= ======================= ======================= 
+T11                         37       74564020.00000000       69902498.00000000       2960938223.000000       0.000000000000000       67782158.00000000       3602531626.999998       211689.0000000000 
+
+
+Select Expression
+    -> Aggregate
+        -> Nested Loop Join (outer)
+            -> Nested Loop Join (outer)
+                -> Table "P" Access By ID
+                    -> Index "PK_P" Full Scan
+                -> Filter
+                    -> Table "E" Access By ID
+                        -> Bitmap
+                            -> Index "E_PID" Range Scan (full match)
+            -> Filter
+                -> Table "H" Access By ID
+                    -> Bitmap
+                        -> Index "H_PID" Range Scan (full match)
+
+-- line 5, column 3
+PLAN JOIN (JOIN (X P ORDER PK_P, X E INDEX (E_PID)), X H INDEX (H_PID))
+-- line 10, column 3
+PLAN JOIN (JOIN (X P ORDER PK_P, X E INDEX (E_PID)), X H INDEX (H_PID))
+
+PLAN JOIN (JOIN (X P ORDER PK_P, X E INDEX (E_PID)), X H INDEX (H_PID))
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= ======================= 
+T12                      20000       19899546.00000000       0.000000000000000       0.000000000000000       19899546.00000000       651389871366.0000       19899546.00000000 
+
+
+Select Expression
+    -> Aggregate
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Filter
+                -> Table "P" Full Scan
+            -> Record Buffer (record length: 41)
+                -> Table "C" Full Scan
+
+-- line 5, column 3
+PLAN HASH (X P NATURAL, X C NATURAL)
+-- line 10, column 3
+PLAN HASH (X P NATURAL, X C NATURAL)
+
+PLAN HASH (X P NATURAL, X C NATURAL)
+
+CONSTANT                 COUNT                                      COALESCE                                      COALESCE                                      COALESCE                                      COALESCE                                      COALESCE 
+======== ===================== ============================================= ============================================= ============================================= ============================================= ============================================= 
+T17                          1                                          1070                                          1004                                         41330                                             3                                        129996 
+
+
+Select Expression
+    -> Aggregate
+        -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+            -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                -> Hash Join (inner) (keys: 1, total key length: 4)
+                    -> Filter
+                        -> Table "P" Full Scan
+                    -> Record Buffer (record length: 25)
+                        -> Filter
+                            -> Table "U" Access By ID
+                                -> Bitmap
+                                    -> Index "PK_U" Range Scan (upper bound: 1/1)
+                -> Record Buffer (record length: 33)
+                    -> Table "C" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "V" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X U INDEX (PK_U)), X C NATURAL), X V NATURAL)
+-- line 10, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X U INDEX (PK_U)), X C NATURAL), X V NATURAL)
+
+PLAN HASH (HASH (HASH (X P NATURAL, X U INDEX (PK_U)), X C NATURAL), X V NATURAL)
+
+CONSTANT                 COUNT                                      COALESCE                                      COALESCE                                      COALESCE                                      COALESCE                                      COALESCE                                      COALESCE 
+======== ===================== ============================================= ============================================= ============================================= ============================================= ============================================= ============================================= 
+T18                          1                                          1669                                          1609                                         66535                                        129602                                          1425                                            45 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 400)
+        -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+            -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                -> Hash Join (outer) (keys: 1, total key length: 4)
+                    -> Table "P" Full Scan
+                    -> Record Buffer (record length: 33)
+                        -> Table "C" Full Scan
+                -> Record Buffer (record length: 41)
+                    -> Table "V" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "H" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL), X H NATURAL)
+-- line 10, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL), X H NATURAL)
+
+PLAN HASH (HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL), X H NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= ======================= 
+T13                      20000       127691761.0000000       58295251716.00000       116080577.0000000       6160059918.199998       127691761.0000000       651399820349.0000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 464)
+        -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+            -> Hash Join (outer) (keys: 1, total key length: 8, counted streams: 1, matches replayed)
+                -> Hash Join (outer) (keys: 1, total key length: 4)
+                    -> Table "P" Full Scan
+                    -> Record Buffer (record length: 33)
+                        -> Table "C" Full Scan
+                -> Record Buffer (record length: 41)
+                    -> Table "V" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "H" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL), X H NATURAL)
+-- line 10, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL), X H NATURAL)
+
+PLAN HASH (HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL), X H NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= ======================= ======================= 
+T14                      20000       68002639.00000000       66343473.00000000       2798442960.000000       16296255.00000000       880864718.4000007       68002639.00000000       651399820349.0000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 400)
+        -> Nested Loop Join (outer)
+            -> Nested Loop Join (outer)
+                -> Filter
+                    -> Hash Join (outer) (keys: 1, total key length: 4)
+                        -> Table "P" Full Scan
+                        -> Record Buffer (record length: 33)
+                            -> Table "C" Full Scan
+                -> Count (matches replayed)
+                    -> Filter
+                        -> Table "V" Access By ID
+                            -> Bitmap
+                                -> Index "V_PID" Range Scan (full match)
+            -> Count (matches replayed)
+                -> Filter
+                    -> Table "H" Access By ID
+                        -> Bitmap
+                            -> Index "H_PID" Range Scan (full match)
+
+-- line 5, column 3
+PLAN JOIN (JOIN (HASH (X P NATURAL, X C NATURAL), X V INDEX (V_PID)), X H INDEX (H_PID))
+-- line 11, column 3
+PLAN JOIN (JOIN (HASH (X P NATURAL, X C NATURAL), X V INDEX (V_PID)), X H INDEX (H_PID))
+
+PLAN JOIN (JOIN (HASH (X P NATURAL, X C NATURAL), X V INDEX (V_PID)), X H INDEX (H_PID))
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= ======================= 
+T15                       3333       3651070.000000000       0.000000000000000       3321102.000000000       176629278.4000001       3651070.000000000       108522922875.0000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 2, key length: 10, group length: 472)
+        -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+            -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1, matches replayed)
+                -> Hash Join (outer) (keys: 1, total key length: 4)
+                    -> Table "P" Full Scan
+                    -> Record Buffer (record length: 41)
+                        -> Table "C" Full Scan
+                -> Record Buffer (record length: 41)
+                    -> Table "V" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "H" Full Scan
+
+-- line 5, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL), X H NATURAL)
+-- line 10, column 3
+PLAN HASH (HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL), X H NATURAL)
+
+PLAN HASH (HASH (HASH (X P NATURAL, X C NATURAL), X V NATURAL), X H NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= ======================= ======================= 
+T16                      49331       129628908.0000000       125883709.0000000       5330851439.000000       117812482.0000000       6249718143.000014       129628908.0000000       1617032141634.000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 208)
+        -> Hash Join (outer) (keys: 1, total key length: 4, counted streams: 1)
+            -> Table "P" Full Scan
+            -> Record Buffer (record length: 25)
+                -> Table "C" Full Scan
+
+-- line 5, column 3
+PLAN HASH (X P NATURAL, X C NATURAL)
+-- line 10, column 3
+PLAN HASH (X P NATURAL, X C NATURAL)
+
+PLAN HASH (X P NATURAL, X C NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= 
+T19                      20000       26535324.00000000       13242154694.00000       29858663.00000000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 336)
+        -> Hash Join (outer) (keys: 1, total key length: 4)
+            -> Table "P" Full Scan
+            -> Record Buffer (record length: 33)
+                -> Table "C" Full Scan
+
+-- line 5, column 3
+PLAN HASH (X P NATURAL, X C NATURAL)
+-- line 10, column 3
+PLAN HASH (X P NATURAL, X C NATURAL)
+
+PLAN HASH (X P NATURAL, X C NATURAL)
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= ======================= 
+T20                      20000       26535324.00000000       24876158.00000000       1053834705.000000       542842074961.0000       13242154694.00000 
+
+
+Select Expression
+    -> Hash Aggregate (keys: 1, key length: 5, group length: 272)
+        -> Nested Loop Join (outer)
+            -> Filter
+                -> Hash Join (outer) (keys: 1, total key length: 4)
+                    -> Table "P" Full Scan
+                    -> Record Buffer (record length: 33)
+                        -> Table "C" Full Scan
+            -> Filter
+                -> Table "V" Access By ID
+                    -> Bitmap
+                        -> Index "V_PID" Range Scan (full match)
+
+-- line 5, column 3
+PLAN JOIN (HASH (X P NATURAL, X C NATURAL), X V INDEX (V_PID))
+-- line 11, column 3
+PLAN JOIN (HASH (X P NATURAL, X C NATURAL), X V INDEX (V_PID))
+
+PLAN JOIN (HASH (X P NATURAL, X C NATURAL), X V INDEX (V_PID))
+
+CONSTANT                 COUNT                COALESCE                COALESCE                COALESCE                COALESCE 
+======== ===================== ======================= ======================= ======================= ======================= 
+T21                       3333       3651070.000000000       0.000000000000000       3321102.000000000       176629278.4000001 
+
+
+##### rc=0

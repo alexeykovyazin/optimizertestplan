@@ -1,0 +1,120 @@
+Times of a sample of the SQLStorm queries, local machine, seconds, the best of 2 runs, limit 60 s.
+The builds are run in turn, 6 queries per step: the speed of the machine drifts between long runs.
+query | before (34591d4854): rows, hash of the result or the error, time | after (the note 4.112): the same
+
+two or more counted sides, the aggregates read the matches again: 79 of 1 888
+finish on both builds: 70, the sum 295.6 -> 231.7
+38     |   fail operation was cancelled -Attachment level timeout    55.42 |    464 ee5ea229                                             58.97
+802    |     33 2fc5ef87                                              0.47 |     33 2fc5ef87                                              0.48
+1143   |   fail operation was cancelled -Attachment level timeout    60.01 |   fail operation was cancelled -Attachment level timeout    60.01
+1736   |    104 703c9e18                                              0.71 |    104 703c9e18                                              0.70
+2515   |   fail operation was cancelled -Attachment level timeout    60.00 |   fail operation was cancelled -Attachment level timeout    60.00
+3599   |  18335 060cdbb7                                              0.75 |  18335 060cdbb7                                              0.75
+4528   |    396 e64296fd                                              0.73 |    396 e64296fd                                              0.94
+5214   |     20 e1d41e4e                                              0.54 |     20 e1d41e4e                                              0.52
+5263   |   5377 e424fb40                                              0.48 |   5377 e424fb40                                              0.47
+5642   |  80330 3d3134c0                                             26.26 |  80330 3d3134c0                                             10.86
+5740   |     12 974fa8f6                                              0.48 |     12 974fa8f6                                              0.46
+5988   |   4432 76f8f393                                              0.72 |   4432 76f8f393                                              0.75
+6294   |     36 c663177c                                              1.06 |     36 c663177c                                              0.98
+6893   |     22 7bab4b90                                              0.25 |     22 7bab4b90                                              0.34
+7183   |     10 6cfed356                                              1.11 |     10 6cfed356                                              1.28
+7551   |     10 daebba7e                                              0.18 |     10 daebba7e                                              0.15
+7706   |     22 e8fac11f                                              0.75 |     22 e8fac11f                                              0.73
+8104   |     91 3686d89b                                              0.66 |     91 3686d89b                                              0.65
+8644   |   fail operation was cancelled -Attachment level timeout    60.00 |   fail operation was cancelled -Attachment level timeout    60.01
+8983   |     10 41cfb755                                              0.43 |     10 41cfb755                                              0.43
+9105   |     10 5b5f2e52                                              4.72 |     10 5b5f2e52                                              5.42
+9677   |     20 61e18573                                             12.41 |     20 61e18573                                             13.15
+10211  |    100 52bd3cc9                                             42.49 |    100 52bd3cc9                                             12.03
+10379  |  16313 b1c0967f                                              0.78 |  16313 b1c0967f                                              0.78
+10412  |    100 692bbdd6                                             10.43 |    100 692bbdd6                                              1.86
+10945  |   5574 3c90f522                                              4.09 |   5574 3c90f522                                              4.38
+11649  |    100 1fa9b4ba                                              0.81 |    100 1fa9b4ba                                              0.76
+11667  |    550 990de490                                              0.71 |    550 990de490                                              0.68
+12178  |    100 c4a515af                                              3.54 |    100 c4a515af                                              3.34
+12410  |    100 f7910789                                              0.44 |    100 f7910789                                              0.39
+12919  |      1 c2976bd6                                              7.99 |      1 c2976bd6                                              7.25
+13211  |  23908 abdb8361                                              2.46 |  23908 abdb8361                                              2.30
+13362  |    100 7c8d0b63                                              9.06 |    100 7c8d0b63                                              8.00
+13726  |     10 f15ea219                                              5.51 |     10 f15ea219                                              5.25
+13803  |     10 81f85bb1                                             11.74 |     10 81f85bb1                                             13.23
+14259  |      6 039afbe0                                              1.17 |      6 039afbe0                                              0.88
+14341  |    100 882e8ea6                                              0.49 |    100 882e8ea6                                              0.44
+14951  |   5397 dc4fd1bb                                              0.18 |   5397 dc4fd1bb                                              0.18
+15052  |     10 db2188bf                                              3.62 |     10 db2188bf                                              3.35
+15178  |     10 6588df70                                              2.52 |     10 6588df70                                              2.71
+15258  |     10 99d212da                                              2.18 |     10 99d212da                                              2.19
+15298  |     10 8ed90600                                              3.55 |     10 8ed90600                                              3.33
+15440  |     10 99d212da                                              3.69 |     10 99d212da                                              3.32
+15590  |     10 99d212da                                              3.52 |     10 99d212da                                              3.37
+15594  |     10 81ac52bd                                              3.31 |     10 81ac52bd                                              3.15
+15983  |     10 1f35eb08                                              9.34 |     10 1f35eb08                                              7.55
+16036  |     10 db2188bf                                              3.49 |     10 db2188bf                                              3.61
+16305  |     10 553c8c26                                              8.55 |     10 553c8c26                                              7.45
+16329  |     10 81ac52bd                                              3.40 |     10 81ac52bd                                              3.23
+16630  | 101563 8b09c3ee                                              6.34 | 101563 8b09c3ee                                              4.64
+16722  |     10 99d212da                                              3.23 |     10 99d212da                                              3.29
+16834  |     10 6b5ebb0d                                             11.69 |     10 6b5ebb0d                                             10.37
+17231  |     10 553c8c26                                              8.25 |     10 553c8c26                                              7.59
+17252  |     10 99d212da                                              2.29 |     10 99d212da                                              2.16
+17429  |     10 8ed90600                                              3.25 |     10 8ed90600                                              3.23
+17753  |     10 8ed90600                                              3.00 |     10 8ed90600                                              3.65
+18065  |     10 86d4cc22                                              3.30 |     10 86d4cc22                                              3.25
+18172  |     10 8eb518a4                                             10.27 |     10 8eb518a4                                              7.89
+18699  |     10 99d212da                                              3.25 |     10 99d212da                                              3.12
+18729  |     10 69faa00d                                              3.53 |     10 69faa00d                                              3.62
+19218  |     10 81ac52bd                                              3.83 |     10 81ac52bd                                              2.90
+19516  |     10 8ed90600                                              2.01 |     10 8ed90600                                              1.92
+19680  |     10 99d212da                                              3.54 |     10 99d212da                                              3.09
+19699  |     10 99d212da                                              3.56 |     10 99d212da                                              3.74
+19916  |     10 db2188bf                                              3.72 |     10 db2188bf                                              3.34
+20335  |      0 d7517139                                              4.34 |      0 d7517139                                              5.97
+21467  |      0 d7517139                                              0.40 |      0 d7517139                                              0.39
+21744  |    337 ecf6f4af                                              0.58 |    337 ecf6f4af                                              0.53
+21882  |     50 49053575                                              0.47 |     50 49053575                                              0.45
+22796  |     33 3d5edca2                                              0.11 |     33 3d5edca2                                              0.13
+23530  |      0 d7517139                                              1.50 |      0 d7517139                                              1.46
+23892  |   fail sort error -No free space found in temporary direc   38.33 |   fail operation was cancelled -Attachment level timeout    36.98
+26123  |   fail operation was cancelled -Attachment level timeout    60.00 |   fail operation was cancelled -Attachment level timeout    60.00
+27811  |     10 442e9e8f                                              5.53 |     10 442e9e8f                                              5.31
+29512  |   fail operation was cancelled -Attachment level timeout    60.04 |   fail operation was cancelled -Attachment level timeout    60.01
+29554  |   fail No free space found in temporary directories -oper   36.51 |   fail No free space found in temporary directories -oper   31.22
+29712  |   fail No free space found in temporary directories -oper   24.66 |   fail No free space found in temporary directories -oper   27.98
+31464  |    100 47a57bf0                                              0.42 |    100 47a57bf0                                              0.42
+33983  |     10 02b2ea69                                              5.40 |     10 02b2ea69                                              5.21
+
+a side is counted only: the 5 queries
+finish on both builds: 4, the sum 12.2 -> 11.2
+4571   |     10 70722c15                                             10.40 |     10 70722c15                                              9.72
+10435  |      6 b57952b3                                              0.32 |      6 b57952b3                                              0.34
+12067  |      6 580a4db1                                              0.72 |      6 580a4db1                                              0.50
+12428  |      6 580a4db1                                              0.81 |      6 580a4db1                                              0.68
+12773  |   fail operation was cancelled -Attachment level timeout    60.00 |   fail operation was cancelled -Attachment level timeout    60.00
+
+control: one counted side with the replay, the rule is off and the plan is the same: 12 queries
+finish on both builds: 12, the sum 20.6 -> 21.3
+2354   |     10 a8f7e4fa                                              2.03 |     10 a8f7e4fa                                              2.04
+3005   |  10652 bccedd3d                                              1.20 |  10652 bccedd3d                                              1.25
+4097   |     20 4416cd3b                                              0.47 |     20 4416cd3b                                              0.51
+8567   |     50 9a5223c1                                              3.56 |     50 9a5223c1                                              3.66
+9373   |     74 b485246f                                              2.96 |     74 b485246f                                              3.20
+10668  |      6 14d0592b                                              0.86 |      6 14d0592b                                              0.89
+11094  |     10 79113864                                              0.66 |     10 79113864                                              0.65
+11479  |      6 f17a62b5                                              0.26 |      6 f17a62b5                                              0.25
+11884  | 267193 891a46a5                                              2.96 | 267193 891a46a5                                              2.93
+15753  |     10 3c40b0d8                                              1.58 |     10 3c40b0d8                                              1.62
+15900  |     10 9b8f97a0                                              2.32 |     10 9b8f97a0                                              2.57
+16173  |     10 ef86da0d                                              1.70 |     10 ef86da0d                                              1.73
+
+The first version of the rule counted a single side too. 61 queries with one counted side with the replay,
+the same method: the sum 497.7 -> 497.1, the median of the ratios 1.049, 16 queries slower by more than 10 %.
+So the single side is left as a plain join.
+
+The 6 slowest ratios of the first group were run again, the best of 5 runs:
+20335  |      0 d7517139                                              4.26 |      0 d7517139                                              4.17
+6893   |     22 7bab4b90                                              0.26 |     22 7bab4b90                                              0.24
+4528   |    396 e64296fd                                              1.08 |    396 e64296fd                                              0.91
+17753  |     10 8ed90600                                              2.80 |     10 8ed90600                                              2.54
+7183   |     10 6cfed356                                              1.06 |     10 6cfed356                                              1.17
+9105   |     10 5b5f2e52                                              4.83 |     10 5b5f2e52                                              5.22

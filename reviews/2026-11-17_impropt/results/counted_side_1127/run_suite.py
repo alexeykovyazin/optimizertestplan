@@ -59,6 +59,8 @@ ALIASES = {
     'tstrv12te': ['SubQueryConversion = true', 'TableExpressionJoinByCost = true'],
     'tstrv13': [],
     'tstrv13x': ['ExtendedStatistics = true'],
+    'tstrv14': [],
+    'tstrv14s': ['AggregateHashMemory = 512K'],
 }
 
 

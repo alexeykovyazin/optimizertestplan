@@ -1,0 +1,16 @@
+Regression suite, engine of the note 4.112:
+103 tests pass
+fail (known before the change):
+102_subquery_result_cache.sql                 rc=1 6s
+18_m2def.sql                                  rc=1 0s
+19_s8.sql                                     rc=1 0s
+20_n1.sql                                     rc=1 0s
+45_like_eq_twin_translit.sql                  rc=1 0s
+54_old_stat_storage.sql                       rc=1 0s
+88_review_compile_time_folding.sql            rc=1 1s
+
+Differential battery, 1 099 queries, the plain setting against four settings:
+rx_plain vs rx_conv: queries 1099, plan differs 468, RESULT DIFFERS 0
+rx_plain vs rx_te: queries 1099, plan differs 787, RESULT DIFFERS 0
+rx_plain vs rx_sj: queries 1099, plan differs 468, RESULT DIFFERS 0
+rx_plain vs rx_all: queries 1099, plan differs 787, RESULT DIFFERS 0
