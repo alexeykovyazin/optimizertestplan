@@ -1,0 +1,5 @@
+S1  Hash Aggregate  result 100000 200000 97501390       ok
+S2  Hash Aggregate  result 100 200000 97501390          ok
+S3  Hash Unique     result 100000 4999950000            ok
+S4  Hash Aggregate  result 200000 200000 97501390       ok
+failed: 0

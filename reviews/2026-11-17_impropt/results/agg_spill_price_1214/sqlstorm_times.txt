@@ -1,0 +1,54 @@
+Times of a sample of 190 SQLStorm queries whose plan the change gives, the local machine, the default settings.
+The builds: the build of the note 4.114 (A) and the same build with the change (B). The builds run in turn,
+6 queries per step, 2 runs of a query, the best time, the limit 60 s.
+The fixes of the note 4.116 came after this run. Each of the 190 queries has the same plan on the build with
+the fixes as on A, and the same plan on the build with the fixes and the change as on B (compared), so the
+times hold for the builds of this change.
+"ok-both": the queries that finish on both builds with equal rows; the sums of their times, s.
+"faster"/"slower": by more than 25 % and 0.05 s.
+
+The classes of the sample:
+  hash_agg_back            the hash aggregation that the note 4.114 changed to a sort is back (40 of 224)
+  hash_agg_new             a new hash aggregation in place of a sort (70)
+  hash_agg_new_keeps_sort  a hash aggregation in place of the walk of an index in the order of the key (30 of 157)
+  join_changed             only the join methods differ (30 of 83)
+  hash_unique              a hash unique in place of a unique sort (10 of 10)
+  other                    the other differences (10 of 17)
+
+hash_agg_back          n= 40 ok-both  29:   158.2 ->   108.6 x0.69 faster 14 slower  1 | A fail B ok 1 | A ok B fail 0 | both fail 8 | result differs 2
+hash_agg_new           n= 70 ok-both  52:   341.7 ->   288.9 x0.85 faster 23 slower  6 | A fail B ok 0 | A ok B fail 0 | both fail 16 | result differs 2
+hash_agg_new_keeps_sort n= 30 ok-both  23:   122.9 ->    74.6 x0.61 faster  7 slower  3 | A fail B ok 0 | A ok B fail 0 | both fail 7 | result differs 0
+join_changed           n= 30 ok-both  25:    83.7 ->    75.0 x0.90 faster  4 slower  5 | A fail B ok 1 | A ok B fail 0 | both fail 4 | result differs 0
+hash_unique            n= 10 ok-both   3:    28.7 ->    14.0 x0.49 faster  3 slower  0 | A fail B ok 0 | A ok B fail 0 | both fail 7 | result differs 0
+other                  n= 10 ok-both   6:    72.8 ->    58.0 x0.80 faster  3 slower  1 | A fail B ok 0 | A ok B fail 0 | both fail 4 | result differs 0
+
+hash_agg_back fixed 29450.sql operation was cancelled -Attachment leve -> 34.1
+hash_agg_back DIFF 20433.sql 72 e954a0ca | 72 3cea79e2 9.01 8.03
+hash_agg_back DIFF 20482.sql 14 ec93562d | 14 58935fe0 12.50 6.80
+hash_agg_back slow 20805.sql 1.678 -> 3.265 x1.95
+hash_agg_new DIFF 5933.sql 45933 2863e055 | 45933 4d27d122 24.74 10.83
+hash_agg_new DIFF 13808.sql 20 7953fbf5 | 20 47bd6637 3.00 2.43
+hash_agg_new slow 31686.sql 3.726 -> 8.986 x2.41
+hash_agg_new slow 8340.sql 0.957 -> 2.011 x2.10
+hash_agg_new slow 14496.sql 3.572 -> 6.529 x1.83
+hash_agg_new slow 10926.sql 5.838 -> 8.042 x1.38
+hash_agg_new slow 27491.sql 17.621 -> 23.481 x1.33
+hash_agg_new slow 14666.sql 16.681 -> 21.155 x1.27
+hash_agg_new_keeps_sort slow 11701.sql 6.676 -> 12.157 x1.82
+hash_agg_new_keeps_sort slow 13710.sql 1.402 -> 1.867 x1.33
+hash_agg_new_keeps_sort slow 14250.sql 4.529 -> 5.881 x1.30
+join_changed fixed 21165.sql operation was cancelled -Attachment leve -> 31.9
+join_changed slow 2119.sql 0.708 -> 2.032 x2.87
+join_changed slow 802.sql 0.216 -> 0.388 x1.80
+join_changed slow 4138.sql 0.229 -> 0.400 x1.75
+join_changed slow 24436.sql 2.233 -> 3.408 x1.53
+join_changed slow 1301.sql 0.392 -> 0.548 x1.40
+other slow 20341.sql 21.135 -> 30.692 x1.45
+TOTAL ok-both 138: 807.9 -> 619.1
+
+"fixed": the query passes the limit on A and finishes on B.
+"DIFF": the row hashes differ, the numbers of the rows are equal. The four queries (20433, 20482, 5933, 13808)
+number their rows by ROW_NUMBER() over a sort with equal values; the order of the equal values depends on the
+method of the aggregation below. Check on the builds with the fixes (without and with the change): the queries
+as they are give different rows again; with a unique order in ROW_NUMBER() (the key of the group added to the
+ORDER BY of the window) the rows of the two builds are equal in all four queries (72, 14, 45933 and 15 rows).

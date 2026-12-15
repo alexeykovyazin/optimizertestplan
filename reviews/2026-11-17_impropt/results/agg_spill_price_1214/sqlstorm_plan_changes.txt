@@ -1,0 +1,36 @@
+Plans of the 18 251 SQLStorm queries: the build before the change (the branch v5.0-impr-opt with the fixes of the
+note 4.116) against the build with the change. A line: the number of the queries and the difference of the node counts.
+
+The default settings (local machine): plans built 17936, changed 1550
+   1206  hash aggregate +1, sorted aggregate -1, sort -1
+    150  hash aggregate +1, sorted aggregate -1
+     45  hash aggregate +2, sorted aggregate -2, sort -2
+     34  hash join +1, nested loop -1
+     33  hash aggregate +1, sorted aggregate -1, sort -1, hash join +1, nested loop -1
+     17  other (the same node counts)
+      8  hash aggregate +2, sorted aggregate -2, sort -1
+      8  hash join +2, nested loop -2
+      8  hash unique +1, unique sort -1
+      7  hash aggregate +2, sorted aggregate -2
+      6  hash aggregate +1, sorted aggregate -1, sort -1, hash join +2, nested loop -2
+      5  hash aggregate +4, sorted aggregate -4, sort -4
+      4  hash aggregate +2, sorted aggregate -2, sort -2, hash join +1, nested loop -1
+      3  hash aggregate +1, sorted aggregate -1, hash join +1, nested loop -1
+      3  hash aggregate +1, sorted aggregate -1, sort -1, hash join +3, nested loop -3
+      2  hash aggregate +1, sorted aggregate -1, sort -1, hash join +4, nested loop -4
+      2  hash aggregate +3, sorted aggregate -3, sort -3
+      1  hash aggregate +4, sorted aggregate -4, sort -2
+      1  hash aggregate +3, sorted aggregate -3, sort -3, hash join +1, nested loop -1
+      1  sort +1, hash unique +1, unique sort -1
+      1  hash aggregate +2, sorted aggregate -2, sort -2, hash join -2, nested loop +2
+      1  hash aggregate +2, sorted aggregate -2, sort -1, hash join -1, nested loop +1
+      1  hash aggregate +8, sorted aggregate -8, sort -8
+      1  hash aggregate +1, sorted aggregate -1, sort -1, hash unique +1, unique sort -1, hash join +1, nested loop -1
+      1  hash aggregate +1, sorted aggregate -1, hash join -2, nested loop +2
+      1  hash aggregate +1, sorted aggregate -1, sort -1, hash join -1, nested loop +1
+  queries with more hash aggregations: 1482, with fewer: 0, with more hash unique: 10
+
+The stand settings (TempCacheLimit 2 GB: the hash table gets 1 GB): plans built 17936, changed 8
+      8  hash unique +1, unique sort -1
+  queries with more hash aggregations: 0, with fewer: 0, with more hash unique: 8
+  the queries: 4568 8551 21053 22105 25046 25702 26326 34739

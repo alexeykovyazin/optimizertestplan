@@ -1,0 +1,14 @@
+Checks of the change. A: the branch v5.0-impr-opt with the fixes of the note 4.116. B: A with the change.
+
+Test 116 (hash_agg_spill_price)        A: 3 of 4 cases fail (S1, S3, S4 keep the sort)   B: 0 fail
+Tests 117, 118 (the note 4.116)        A: 0 fail                                         B: 0 fail
+Regression suite, 115 tests            A: 108 pass, 7 known failures                     B: the same 108 and 7
+  the known failures: 102, 18, 19, 20, 45, 54, 88
+Differential battery, 1 099 queries x 5 sets of settings, A against B:
+  result differs 0, plan differs 0 in every set
+Catalog suites, 9 746 queries: plans changed 112 (TPC-H 9, JCC-H 18, DSB 40, IMDb CEB 45, STATS-CEB 0),
+  the status of no query changed; times and results: catalog.txt
+SQLStorm, 18 251 queries: plans changed 1 550 with the default settings, 8 with the stand settings;
+  the status of no query changed; sqlstorm_plan_changes.txt, sqlstorm_times.txt, stand.txt
+
+Not checked: the Linux build; the results of the SQLStorm queries outside the sample of 190.

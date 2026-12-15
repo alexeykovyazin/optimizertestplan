@@ -1,0 +1,5 @@
+S1  Sort            result 100000 200000 97501390       FAILED
+S2  Hash Aggregate  result 100 200000 97501390          ok
+S3  Unique Sort     result 100000 4999950000            FAILED
+S4  Sort            result 200000 200000 97501390       FAILED
+failed: 3

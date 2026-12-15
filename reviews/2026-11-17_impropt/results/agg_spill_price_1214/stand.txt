@@ -1,0 +1,13 @@
+The stand settings (TempCacheLimit 2 GB: the hash table of an aggregation gets 1 GB), the 18 251 SQLStorm queries.
+
+Plans: 8 of 17 936 change, each one: a hash unique in place of a unique sort (DISTINCT over a wide row).
+  the queries: 4568 8551 21053 22105 25046 25702 26326 34739
+The hash aggregation was the plan before the change wherever the table of the groups fits in 1 GB, so the
+change of the spill price does not touch those queries.
+
+Times of the 8 queries (own copies of the server root, 3 runs, the best time, the limit 60 s):
+  6 queries pass the limit on both builds
+  21053   52.8 -> 37.2 s
+  22105   0.27 -> 0.27 s
+The times were taken on the builds before the fixes of the note 4.116; the plans of the 8 queries are the same
+on the builds with the fixes (compared).

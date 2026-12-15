@@ -1,0 +1,67 @@
+Queries of the catalog suites (TPC-H, JCC-H, DSB, IMDb CEB, STATS-CEB): 9 746 queries, the local machine,
+the default settings. The builds: the branch v5.0-impr-opt with the fixes of the note 4.116 (A) and the same
+build with the change (B).
+
+Plans (two sets of settings: the conversions off / all on; the numbers are equal in both sets):
+  TPC-H        22 queries, changed  9
+  JCC-H        44 queries, changed 18
+  DSB         465 queries, changed 40
+  IMDb CEB   5834 queries, changed 45
+  STATS-CEB  3381 queries, changed  0
+Every change is a hash aggregation in place of a sort with a sorted aggregation.
+
+Times of the changed queries (IMDb: 30 of the 45), s. The builds run in turn, 2 runs of a query, the best time,
+the limit 120 s. "ok-both-equal": the queries that finish on both builds with equal rows. A line of a query:
+the three most slowed and the four most sped up queries of the suite.
+
+tpch            n=9 ok-both-equal 9: 27.5 -> 28.6 faster 0 slower 1 | result differs [] | A-only-ok [] | B-only-ok [] | both fail 0
+    tpch_18.sql 5.215 -> 7.637
+    tpch_20.sql 3.216 -> 3.418
+    tpch_15.sql 2.523 -> 2.613
+    tpch_07.sql 2.058 -> 2.106
+    tpch_09.sql 4.840 -> 3.907
+    tpch_17.sql 5.530 -> 5.029
+    tpch_08.sql 1.351 -> 1.260
+jcch-norm       n=9 ok-both-equal 9: 24.7 -> 21.7 faster 3 slower 0 | result differs [] | A-only-ok [] | B-only-ok [] | both fail 0
+    jcch_norm_20.sql 2.936 -> 2.956
+    jcch_norm_18.sql 2.969 -> 2.874
+    jcch_norm_07.sql 1.983 -> 1.859
+    jcch_norm_15.sql 2.656 -> 2.464
+    jcch_norm_08.sql 1.637 -> 1.226
+    jcch_norm_03.sql 2.286 -> 1.790
+    jcch_norm_04.sql 0.511 -> 0.406
+jcch-skew       n=9 ok-both-equal 9: 42.1 -> 32.1 faster 2 slower 0 | result differs [] | A-only-ok [] | B-only-ok [] | both fail 0
+    jcch_skew_03.sql 2.369 -> 2.294
+    jcch_skew_04.sql 0.681 -> 0.650
+    jcch_skew_17.sql 5.931 -> 5.559
+    jcch_skew_15.sql 2.798 -> 2.587
+    jcch_skew_09.sql 11.570 -> 5.409
+    jcch_skew_08.sql 2.113 -> 1.405
+    jcch_skew_07.sql 2.923 -> 2.455
+dsb-s1          n=20 ok-both-equal 20: 29.8 -> 27.3 faster 2 slower 0 | result differs [] | A-only-ok [] | B-only-ok [] | both fail 0
+    dsb_102_02.sql 1.338 -> 1.543
+    dsb_102_03.sql 1.243 -> 1.287
+    dsb_102_01.sql 1.265 -> 1.306
+    dsb_091_04.sql 0.581 -> 0.592
+    dsb_059_01.sql 2.869 -> 2.056
+    dsb_059_05.sql 3.019 -> 2.265
+    dsb_059_02.sql 2.528 -> 2.100
+dsb-s2          n=20 ok-both-equal 20: 30.4 -> 29.1 faster 2 slower 0 | result differs [] | A-only-ok [] | B-only-ok [] | both fail 0
+    dsb_059_03.sql 2.309 -> 2.581
+    dsb_102_03.sql 1.281 -> 1.391
+    dsb_102_04.sql 1.252 -> 1.306
+    dsb_065_01.sql 1.464 -> 1.506
+    dsb_059_01.sql 2.612 -> 2.059
+    dsb_065_03.sql 1.915 -> 1.520
+    dsb_065_04.sql 1.691 -> 1.393
+ceb-imdb-regen  n=30 ok-both-equal 29: 473.4 -> 451.4 faster 3 slower 2 | result differs [] | A-only-ok [] | B-only-ok [] | both fail 1
+    ceb_10a_007.sql 18.538 -> 24.283
+    ceb_11a_007.sql 0.981 -> 1.228
+    ceb_3b_007.sql 19.508 -> 22.907
+    ceb_9b_007.sql 43.403 -> 50.733
+    ceb_11b_001.sql 60.373 -> 23.813
+    ceb_11b_004.sql 6.204 -> 4.873
+    ceb_11a_001.sql 3.861 -> 3.043
+TOTAL 96: 627.9 -> 590.2 faster 12 slower 3
+
+The rows of every query that finishes on both builds are equal (the hash of the sorted rows).
