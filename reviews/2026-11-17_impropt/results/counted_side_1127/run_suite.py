@@ -70,6 +70,7 @@ ALIASES = {
                 'TempCacheLimit = 128K'],
     'tstrv20': [],
     'tstrv21': ES,
+    'tstrv22': ES,
 }
 
 

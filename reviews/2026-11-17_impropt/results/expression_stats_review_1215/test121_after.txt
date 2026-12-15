@@ -1,0 +1,140 @@
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=550.00)
+            -> Table "T" Full Scan (rows=1100.00)
+
+TAG                    COUNT 
+====== ===================== 
+R1                      1000 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=550.00)
+            -> Table "T" Full Scan (rows=1100.00)
+
+TAG                    COUNT 
+====== ===================== 
+R2                       100 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=220.00)
+            -> Table "T" Access By ID (rows=220.00)
+                -> Bitmap
+                    -> Index "EX_T_UP" Range Scan (full match)
+
+TAG                    COUNT 
+====== ===================== 
+R3                       220 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=800.00)
+            -> Table "T" Access By ID (rows=800.00)
+                -> Bitmap
+                    -> Index "EX_T_YEAR" Range Scan (full match)
+
+TAG                    COUNT 
+====== ===================== 
+F1                       800 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=100.00)
+            -> Table "T" Access By ID (rows=100.00)
+                -> Bitmap
+                    -> Index "EX_T_YEAR" Range Scan (lower bound: 1/1)
+
+TAG                    COUNT 
+====== ===================== 
+F2                       100 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=220.00)
+            -> Table "T" Access By ID (rows=220.00)
+                -> Bitmap
+                    -> Index "EX_T_UP" Range Scan (full match)
+
+TAG                    COUNT 
+====== ===================== 
+F3                       220 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=550.00)
+            -> Table "T" Full Scan (rows=1100.00)
+
+TAG                    COUNT 
+====== ===================== 
+F4                       800 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Aggregate (keys: 1, key length: 3, group length: 80) (rows=3.00)
+            -> Filter (rows=900.00)
+                -> Table "T" Access By ID (rows=900.00)
+                    -> Bitmap
+                        -> Index "EX_T_YEAR" Range Scan (lower bound: 1/1)
+
+TAG                    COUNT 
+====== ===================== 
+G1                         3 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Aggregate (keys: 1, key length: 3, group length: 80) (rows=3.00)
+            -> Filter (rows=900.00)
+                -> Table "T" Access By ID (rows=900.00)
+                    -> Bitmap
+                        -> Index "EX_T_YEAR" Range Scan (lower bound: 1/1)
+
+TAG                    COUNT 
+====== ===================== 
+G2                         3 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=137.50)
+            -> Table "T" Access By ID (rows=137.50)
+                -> Bitmap
+                    -> Index "EX_T_YEAR" Range Scan (full match)
+
+TAG                    COUNT 
+====== ===================== 
+S1                       143 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=173.75)
+            -> Table "T" Access By ID (rows=173.75)
+                -> Bitmap
+                    -> Index "EX_T_YEAR" Range Scan (lower bound: 1/1)
+
+TAG                    COUNT 
+====== ===================== 
+S2                       572 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=143.00)
+            -> Table "T" Access By ID (rows=143.00)
+                -> Bitmap
+                    -> Index "EX_T_YEAR" Range Scan (full match)
+
+TAG                    COUNT 
+====== ===================== 
+S3                       143 
+
