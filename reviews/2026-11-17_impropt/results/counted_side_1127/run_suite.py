@@ -64,6 +64,10 @@ ALIASES = {
     'tstrv15': [],
     'tstrv15n': ['GroupTopNPushdown = false'],
     'tstrv16': SEC,
+    'tstrv17': SEC + ['AggregateHashMemory = 2M', 'TempCacheLimit = 4M'],
+    'tstrv18': [],
+    'tstrv19': ['SubQueryConversion = true', 'SpecialJoinOrderByCost = true', 'AggregateHashMemory = 64K',
+                'TempCacheLimit = 128K'],
 }
 
 

@@ -1,0 +1,4 @@
+Q1  Sort + Aggregate  semi-join     result 60000 1530000            ok
+Q2  Sort + Aggregate  semi-join     result 60000 1530000 1530000    ok
+Q3  Sort + Aggregate  no semi-join  result 60000 1530000            ok
+failed: 0

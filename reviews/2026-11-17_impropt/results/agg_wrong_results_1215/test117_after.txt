@@ -1,0 +1,5 @@
+B1  Sort + Aggregate  result 4 2000 5995        ok
+B2  Sort + Aggregate  result 4 2000 5995        ok
+B3  Hash Aggregate    result 2000 2000 5995     ok
+B4  Hash Aggregate    result 4 2000 5995        ok
+failed: 0

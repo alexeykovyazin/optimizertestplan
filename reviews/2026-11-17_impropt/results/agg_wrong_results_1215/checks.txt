@@ -1,0 +1,37 @@
+The build before the change: the branch v5.0-impr-opt, 44a15b885e. The new build: the same with the fix
+6107d5b649 (the branch v5.0-impr-opt-agg-wrong-results).
+
+== The tests
+117_hash_agg_blob_key.sql: before 2 failed (B1, B2), after 0 failed (test117_before.txt, test117_after.txt).
+118_sorted_agg_raised_semi_join.sql: before 2 failed (Q1, Q2), after 0 failed (test118_before.txt, test118_after.txt).
+
+== The queries of the suites (local machine, the default settings, SubQueryConversion, TableExpressionJoinByCost
+and SpecialJoinOrderByCost are on). "rows" and the hash of the sorted rows.
+tpch_18       before: rows 10 b13207e0, SUM(l_quantity) = 196.00 in every row
+              after:  rows 10 00cb0053, SUM(l_quantity) = 323.00 317.00 327.00 318.00 313.00 320.00 317.00 320.00 328.00 320.00
+              a direct query for three orders (4722021, 3043270, 2199712) gives 323.00, 317.00, 327.00
+              with SubQueryConversion = false the build before the change gives 00cb0053 too
+jcch_skew_18  before: rows 5 9f5b6366; after: rows 5 0bf27e29
+jcch_norm_18  rows 0 on both
+ceb_10a_001   AggregateHashMemory = 1 GB: before rows 202 (15 different pairs of the keys, one of them 179 times);
+              after rows 15, the plan is Sort + Aggregate. With the default settings: rows 15 on both.
+
+== The regression suite (115 tests)
+rc=0: 108; rc=1: 102, 18, 19, 20, 45, 54, 88 - the same 7 known failures as before.
+
+== The differential battery, 1 099 queries, the new build against the build before the change
+rx_plain queries 1099 1099 | RESULT DIFFERS 0 | plan differs 0
+rx_conv  queries 1099 1099 | RESULT DIFFERS 0 | plan differs 0
+rx_te    queries 1099 1099 | RESULT DIFFERS 0 | plan differs 0
+rx_sj    queries 1099 1099 | RESULT DIFFERS 0 | plan differs 0
+rx_all   queries 1099 1099 | RESULT DIFFERS 0 | plan differs 0
+
+== Plans of the suites of the test catalog (9 746 queries)
+SubQueryConversion only ("off"): tpch 0, jcch 0, dsb 0, imdb 0, stats 0 changed.
+With TableExpressionJoinByCost and SpecialJoinOrderByCost ("all"): tpch 1 (tpch_18), jcch 2 (jcch_norm_18,
+jcch_skew_18), dsb 0, imdb 0, stats 0 changed: the sort record of the aggregation is longer (166 -> 222 bytes).
+
+== Plans of SQLStorm (18 251 queries, 17 936 plans built)
+The default settings: 5 changed (15497 17462 17648 18193 19248), each: hash aggregation -> sort + aggregation.
+The stand settings: 8 changed (11325 15497 17120 17462 17648 18193 19248 28839), the same kind.
+The results of these queries before and after were not compared.
