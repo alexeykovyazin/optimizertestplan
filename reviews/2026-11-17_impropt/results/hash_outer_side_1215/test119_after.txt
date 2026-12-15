@@ -1,0 +1,14 @@
+H1   outer side hashed  result 74500 74400 260449       ok
+H2   outer side hashed  result 37750 37200 112095       ok
+H3   outer side hashed  result 37301 37201 69139        ok
+H4   outer side hashed  result 100 50                   ok
+H5   outer side hashed  result 830 830 2899             ok
+H6   usual              result 100 17                   ok
+H7   outer side hashed  result 830 5144                 ok
+H8   outer side hashed  result 0 0 <null>               ok
+H9   outer side hashed  result 1000 0 500               ok
+H10  usual              result 74500                    ok
+H11  outer side hashed  result 174400 174400 610199     ok
+H12  outer side hashed  result 9201                     ok
+H13  usual              result 10200 10224897           ok
+failed: 0

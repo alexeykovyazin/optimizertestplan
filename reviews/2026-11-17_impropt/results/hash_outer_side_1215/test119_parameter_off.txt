@@ -1,0 +1,14 @@
+H1   usual              result 74500 74400 260449       FAILED (the method is not the expected one: hashed)
+H2   usual              result 37750 37200 112095       FAILED (the method is not the expected one: hashed)
+H3   usual              result 37301 37201 69139        FAILED (the method is not the expected one: hashed)
+H4   usual              result 100 50                   FAILED (the method is not the expected one: hashed)
+H5   usual              result 830 830 2899             FAILED (the method is not the expected one: hashed)
+H6   usual              result 100 17                   ok
+H7   usual              result 830 5144                 FAILED (the method is not the expected one: hashed)
+H8   usual              result 0 0 <null>               FAILED (the method is not the expected one: hashed)
+H9   usual              result 1000 0 500               FAILED (the method is not the expected one: hashed)
+H10  usual              result 74500                    ok
+H11  usual              result 174400 174400 610199     FAILED (the method is not the expected one: hashed)
+H12  usual              result 9201                     FAILED (the method is not the expected one: hashed)
+H13  usual              result 10200 10224897           ok
+failed: 10

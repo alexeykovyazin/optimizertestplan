@@ -1,0 +1,19 @@
+The SQLStorm queries whose plan changed (the default settings): 185 of 17 936 plans of 18 251 queries.
+In every one the only difference is the method of a hash left join ("outer side hashed" and the Record Buffer
+over the outer side in place of the one over the inner side): 181 queries with one such join, 4 with two.
+The status of no query changed.
+
+21.sql 312.sql 468.sql 530.sql 652.sql 781.sql 990.sql 1068.sql 1266.sql 1531.sql 1637.sql 2026.sql 2090.sql 2141.sql
+2273.sql 2360.sql 2382.sql 2395.sql 2452.sql 2575.sql 2594.sql 2733.sql 2791.sql 2795.sql 2822.sql 2980.sql 3197.sql 3260.sql
+3349.sql 3354.sql 3446.sql 3873.sql 4090.sql 4141.sql 4171.sql 4775.sql 4957.sql 4993.sql 5190.sql 5410.sql 5424.sql 5589.sql
+5755.sql 5766.sql 5808.sql 5939.sql 5976.sql 6032.sql 6087.sql 6093.sql 6171.sql 6200.sql 6253.sql 6349.sql 6365.sql 6388.sql
+6507.sql 6605.sql 6710.sql 6743.sql 6801.sql 7054.sql 7236.sql 7320.sql 7335.sql 7401.sql 7542.sql 7543.sql 7707.sql 7747.sql
+7785.sql 7847.sql 7874.sql 8099.sql 8289.sql 8384.sql 8475.sql 8502.sql 8554.sql 8658.sql 8767.sql 8871.sql 9010.sql 9278.sql
+9388.sql 9395.sql 9467.sql 9661.sql 9721.sql 9809.sql 9833.sql 9860.sql 10308.sql 10450.sql 10537.sql 10678.sql 11520.sql 11583.sql
+11809.sql 11858.sql 11882.sql 12240.sql 12522.sql 13310.sql 13402.sql 13732.sql 14498.sql 14781.sql 14838.sql 14850.sql 14873.sql 20180.sql
+20231.sql 20526.sql 20562.sql 20724.sql 20834.sql 21028.sql 21134.sql 21314.sql 21504.sql 21587.sql 21650.sql 21729.sql 21769.sql 21813.sql
+21992.sql 22363.sql 22477.sql 22635.sql 22646.sql 22829.sql 23031.sql 23202.sql 23445.sql 23505.sql 23590.sql 23642.sql 23652.sql 23824.sql
+24052.sql 24220.sql 24492.sql 24671.sql 24717.sql 24806.sql 24941.sql 24980.sql 24994.sql 25151.sql 25380.sql 25485.sql 25859.sql 25967.sql
+26144.sql 26437.sql 26800.sql 27763.sql 27794.sql 28115.sql 28140.sql 28597.sql 29734.sql 30041.sql 30253.sql 30455.sql 30572.sql 31107.sql
+31152.sql 31194.sql 31216.sql 31484.sql 31536.sql 32091.sql 32543.sql 32629.sql 32639.sql 32712.sql 33590.sql 33595.sql 33670.sql 33898.sql
+34256.sql 34288.sql 34560.sql

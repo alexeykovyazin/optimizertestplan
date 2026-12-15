@@ -1,0 +1,25 @@
+The queries of the measurement of the stage 5 (results/stage4_stage5_measure_1214), the SQLStorm database, the local
+machine, the default settings. A: the build before the change. B: the build with the change. The builds run in turn,
+two series of 3 runs each, the best time, seconds. The key is an expression (v.postid + 0), so no index is used.
+POSTS 228 706 rows, VOTES 926 084 rows. The rows of every query are equal on both builds.
+
+m1  select count(*), max(v.id + p.id) from posts p left join votes v on v.postid + 0 = p.id
+m2  ... where p.creationdate >= '2023-01-01'
+m3  ... where p.id < 3000
+m4  ... on v.postid = p.id where p.id < 3000      (the index of the key: a nested loop on both builds, a control)
+m5  select count(*), max(v.id + u.id) from users u left join posts p on p.owneruserid + 0 = u.id
+      left join votes v on v.postid + 0 = p.id where u.reputation > 5000
+
+      A        B        change    forecast of the measurement (the inner join that hashes POSTS)
+m1    0.447    0.366    -18 %     0.377
+m2    0.255    0.199    -22 %     0.205
+m3    0.211    0.159    -25 %     0.168
+m4    0.013    0.011    the same plan
+m5    0.406    0.352    -13 %
+
+The plan of m1 on B:
+  -> Aggregate
+      -> Hash Join (outer) (keys: 1, total key length: 4, outer side hashed)
+          -> Record Buffer
+              -> Table "POSTS" as "P" Full Scan
+          -> Table "VOTES" as "V" Full Scan

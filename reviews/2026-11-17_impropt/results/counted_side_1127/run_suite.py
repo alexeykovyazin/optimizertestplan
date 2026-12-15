@@ -68,6 +68,7 @@ ALIASES = {
     'tstrv18': [],
     'tstrv19': ['SubQueryConversion = true', 'SpecialJoinOrderByCost = true', 'AggregateHashMemory = 64K',
                 'TempCacheLimit = 128K'],
+    'tstrv20': [],
 }
 
 

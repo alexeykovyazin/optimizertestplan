@@ -1,0 +1,21 @@
+Checks of the change (the note 4.118). A: the build before the change (the fixes of 4.116 and the change 4.117).
+B: A with the change. The local machine, Windows, the default settings unless stated.
+
+Test 119 (tests/119_hash_join_outer_side_hashed.sql, 13 cases; show119.py checks the result and the method):
+  A: 10 failed (the results are right, the method is the usual one: test119_before.txt)
+  B: 0 failed (test119_after.txt)
+  B with HashJoinOuterSide = false for the database: every case has the usual method and the right result
+     (test119_parameter_off.txt; "failed: 10" there is the missing method, as on A)
+  The expected numbers come from a model of the data (model.py).
+Tests 110 - 118: pass on A and on B.
+
+The regression suite (116 tests): 109 pass on B; the 7 that fail are the known ones and fail on A too
+  (102, 18, 19, 20, 45, 54, 88).
+The differential battery: 1 099 queries x 5 settings, A against B: 0 result differences, 0 plan differences.
+  (The tables of the battery have no hash left join with a small outer side: the battery does not use the method.)
+The plans of the catalog suites (TPC-H, JCC-H, DSB, IMDb, STATS: 9 746 queries, two settings): 0 changed.
+The plans of SQLStorm (18 251 queries): 185 changed, only the method of the join (sqlstorm_plan_changes.txt).
+The times and the rows of 91 of them: sqlstorm_times.txt. The three queries of the measurement: three_queries.txt.
+The first variant (the choice by the rows only) and what it showed: first_variant.txt.
+
+Not checked: the Linux build; the stand; the 94 changed SQLStorm queries that do not finish in the limit.

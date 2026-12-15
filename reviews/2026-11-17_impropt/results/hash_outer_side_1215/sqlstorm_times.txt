@@ -1,0 +1,167 @@
+The SQLStorm queries whose plan changed with the change (185 of 17 936 plans, the default settings). Timed: the 91 of
+them that finish on the stand build (the other 94 pass the limit of the stand run and are not timed here).
+The local machine. A: the build before the change. B: the build with the change. The builds run in turn, 6 queries
+per step; two series: 2 runs and 3 runs of every query on every build. "best": the smallest of the 5 times, seconds.
+"stable": every one of the 5 times of one build is below every one of the 5 times of the other, and the best times
+differ by more than 0.03 s.
+
+queries 91, finish on both builds 91
+rows: equal on both builds in 90 queries; different in 1: 10537.sql
+  10537.sql: one row, an AVG of DOUBLE PRECISION values; equal when the values are compared with 9 significant digits
+  (the join returns the rows in another order, the sum of the floats differs in the last digits).
+sum of the best times: A 133.6 s, B 119.6 s (-10.4 %)
+the same without 2273.sql: A 121.8 s, B 118.4 s (-2.8 %)
+stable faster: 37 queries, 20.33 s in sum; stable slower: 19 queries, 6.06 s in sum
+
+stable slower (best A -> best B):
+  2452.sql     1.819 ->   2.343    +29 %
+  8658.sql     3.002 ->   3.428    +14 %
+  990.sql      0.638 ->   1.039    +63 %
+  20724.sql    2.000 ->   2.371    +19 %
+  4957.sql     1.792 ->   2.143    +20 %
+  9809.sql     1.731 ->   2.077    +20 %
+  8099.sql     1.647 ->   1.986    +21 %
+  24671.sql    4.190 ->   4.508     +8 %
+  6365.sql     1.613 ->   1.922    +19 %
+  4993.sql     3.560 ->   3.868     +9 %
+  6801.sql     1.718 ->   2.020    +18 %
+  7335.sql     1.764 ->   2.066    +17 %
+  5424.sql     1.724 ->   2.025    +17 %
+  2980.sql     2.275 ->   2.575    +13 %
+  7543.sql     1.717 ->   2.014    +17 %
+  6032.sql     1.791 ->   2.076    +16 %
+  530.sql      3.192 ->   3.467     +9 %
+  9010.sql     1.839 ->   2.111    +15 %
+  21992.sql    0.553 ->   0.590     +7 %
+
+stable faster (best A -> best B):
+  2273.sql    11.797 ->   1.272    -89 %
+  9467.sql     1.483 ->   0.653    -56 %
+  5976.sql     1.577 ->   0.748    -53 %
+  23642.sql    3.765 ->   3.019    -20 %
+  2090.sql     3.768 ->   3.049    -19 %
+  32639.sql    2.531 ->   1.838    -27 %
+  2360.sql     2.910 ->   2.302    -21 %
+  5939.sql     1.253 ->   0.651    -48 %
+  8871.sql     1.351 ->   0.863    -36 %
+  2575.sql     3.224 ->   2.825    -12 %
+  24994.sql    0.716 ->   0.384    -46 %
+  5755.sql     1.714 ->   1.428    -17 %
+  7847.sql     0.866 ->   0.641    -26 %
+  7320.sql     1.769 ->   1.556    -12 %
+  7785.sql     0.853 ->   0.647    -24 %
+  8767.sql     0.823 ->   0.624    -24 %
+  6743.sql     0.565 ->   0.372    -34 %
+  8384.sql     0.859 ->   0.675    -21 %
+  8502.sql     0.544 ->   0.361    -34 %
+  312.sql      1.377 ->   1.198    -13 %
+  4775.sql     1.371 ->   1.202    -12 %
+  11809.sql    0.725 ->   0.575    -21 %
+  21729.sql    0.766 ->   0.629    -18 %
+  8475.sql     0.757 ->   0.631    -17 %
+  4171.sql     1.978 ->   1.859     -6 %
+  12240.sql    1.339 ->   1.221     -9 %
+  6200.sql     0.693 ->   0.581    -16 %
+  23202.sql    0.624 ->   0.516    -17 %
+  31194.sql    1.464 ->   1.357     -7 %
+  14873.sql    1.124 ->   1.020     -9 %
+  7401.sql     0.651 ->   0.547    -16 %
+  10308.sql    0.474 ->   0.393    -17 %
+  24052.sql    0.254 ->   0.182    -28 %
+  30041.sql    0.441 ->   0.380    -14 %
+  2026.sql     0.323 ->   0.279    -14 %
+  25967.sql    0.460 ->   0.417     -9 %
+  2795.sql     1.134 ->   1.102     -3 %
+
+all the timed queries (best A, best B):
+  21.sql       1.279   1.285
+  312.sql      1.377   1.198
+  530.sql      3.192   3.467
+  781.sql      0.271   0.241
+  990.sql      0.638   1.039
+  1266.sql     0.055   0.053
+  1531.sql     0.211   0.186
+  1637.sql     1.529   1.636
+  2026.sql     0.323   0.279
+  2090.sql     3.768   3.049
+  2141.sql     0.303   0.276
+  2273.sql    11.797   1.272
+  2360.sql     2.910   2.302
+  2382.sql     0.111   0.111
+  2452.sql     1.819   2.343
+  2575.sql     3.224   2.825
+  2733.sql     0.923   0.846
+  2791.sql     6.216   6.608
+  2795.sql     1.134   1.102
+  2822.sql     0.800   0.744
+  2980.sql     2.275   2.575
+  3260.sql     0.556   0.567
+  3446.sql     0.279   0.252
+  3873.sql     0.209   0.188
+  4090.sql     2.049   2.034
+  4141.sql     0.355   0.338
+  4171.sql     1.978   1.859
+  4775.sql     1.371   1.202
+  4957.sql     1.792   2.143
+  4993.sql     3.560   3.868
+  5424.sql     1.724   2.025
+  5589.sql     0.211   0.190
+  5755.sql     1.714   1.428
+  5766.sql     0.490   0.529
+  5808.sql     2.899   2.824
+  5939.sql     1.253   0.651
+  5976.sql     1.577   0.748
+  6032.sql     1.791   2.076
+  6093.sql     0.054   0.054
+  6200.sql     0.693   0.581
+  6349.sql     1.046   1.015
+  6365.sql     1.613   1.922
+  6743.sql     0.565   0.372
+  6801.sql     1.718   2.020
+  7054.sql     1.838   2.099
+  7320.sql     1.769   1.556
+  7335.sql     1.764   2.066
+  7401.sql     0.651   0.547
+  7543.sql     1.717   2.014
+  7785.sql     0.853   0.647
+  7847.sql     0.866   0.641
+  8099.sql     1.647   1.986
+  8289.sql     1.935   2.138
+  8384.sql     0.859   0.675
+  8475.sql     0.757   0.631
+  8502.sql     0.544   0.361
+  8554.sql     0.053   0.053
+  8658.sql     3.002   3.428
+  8767.sql     0.823   0.624
+  8871.sql     1.351   0.863
+  9010.sql     1.839   2.111
+  9388.sql     3.665   3.509
+  9467.sql     1.483   0.653
+  9721.sql     0.929   0.938
+  9809.sql     1.731   2.077
+  10308.sql    0.474   0.393
+  10537.sql    0.466   0.466
+  11809.sql    0.725   0.575
+  11858.sql    0.211   0.187
+  12240.sql    1.339   1.221
+  14873.sql    1.124   1.020
+  20180.sql    0.185   0.192
+  20724.sql    2.000   2.371
+  21314.sql    0.735   0.641
+  21729.sql    0.766   0.629
+  21769.sql    0.199   0.198
+  21992.sql    0.553   0.590
+  22635.sql    0.235   0.220
+  23202.sql    0.624   0.516
+  23642.sql    3.765   3.019
+  24052.sql    0.254   0.182
+  24671.sql    4.190   4.508
+  24994.sql    0.716   0.384
+  25967.sql    0.460   0.417
+  30041.sql    0.441   0.380
+  31194.sql    1.464   1.357
+  31484.sql    4.619   4.621
+  31536.sql    0.266   0.258
+  32091.sql    0.054   0.054
+  32639.sql    2.531   1.838
+  33670.sql    1.478   1.472

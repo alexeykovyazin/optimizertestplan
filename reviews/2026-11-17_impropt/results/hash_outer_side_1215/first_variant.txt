@@ -1,0 +1,29 @@
+The first variant of the change chose the method by the rows only: the estimate of the outer side, times 4, is not
+more than the estimate of the inner side. It is not the published one; this file keeps what it showed.
+
+Plans of SQLStorm (the default settings): 1 091 of 17 936 changed, in every one only the method of a hash left join.
+Timed: the 421 of them that finish on the stand build, the builds in turn, 2 runs, the best time.
+  finish on both builds 421; sum A 600.0 s, B 590.0 s (-1.7 %); without 2273.sql (15.0 -> 1.3 s) the sum is larger on B.
+  faster by 10 % and 0.05 s: 92; slower: 53.
+
+The slower queries, timed again (two series of 2 runs, seconds):
+  query      A             B             stored record of the outer side against the one of the inner side
+  1090.sql   3.30 3.43     4.97 5.06     37.8 times longer (1249 and 33 bytes: POSTS, 228 706 rows, against VOTES)
+  26439.sql  0.75 0.76     2.62 2.48     89.4 times longer (17257 bytes: POSTS with a filter against USERS)
+  24431.sql  2.12 1.99     3.27 3.35     37.8 times longer
+  27651.sql  1.61 1.54     2.92 2.92     37.8 times longer
+  22880.sql  0.81 0.84     1.82 1.86     42.2 times longer (1393 and 33 bytes: USERS with a filter against BADGES)
+  9025.sql   3.34 3.42     4.19 4.19     50.0 times longer
+  13352.sql  3.69 3.67     4.62 4.32     8.6 times longer
+
+The reason: the join writes every row of the hashed side into the buffer and copies one stored record back per row
+it returns. A long record of the outer side makes both more expensive than the short records of the inner side,
+whatever the rows are. The published variant adds the condition by the bytes the join moves (the note 4.118):
+185 plans change in place of 1 091, the queries of this list keep the usual method.
+
+The rows of 19 of the 421 queries were different on the two builds. None is an error of the join:
+  16 queries use ROW_NUMBER() with an ORDER BY that has equal values (the join returns the rows in another order, the
+     numbers of the equal rows change). With DENSE_RANK() in place of ROW_NUMBER() the rows are equal on both builds:
+     388 580 1328 1576 1614 2519 3002 3039 4037 4943 7465 22607 22876 23757 23858 24540
+  3671.sql uses LOCALTIMESTAMP in a result column: with a constant in its place (and DENSE_RANK) the rows are equal.
+  10537.sql and 23961.sql: an average of DOUBLE PRECISION values, equal with 9 significant digits.
