@@ -1,0 +1,68 @@
+The order of the left joins (the stage 4): the query as written against the same query with the one-row
+left join moved by hand before the multiplying one. 47 queries of SQLStorm that finish; the best time, s.
+"before": the build of 14 December (before the stages 7, 5, 8), 2 runs. "now": the build with the note 4.119, 3 runs.
+The rows are equal in every pair.
+
+query     written     moved     written     moved
+                     before                   now
+509         0.204     0.199       0.118     0.117
+1021        8.638     4.719       4.367     4.301
+1428       30.429    30.808      25.848    26.201
+1807       10.386    10.213       6.363     6.150
+2451        0.921     0.818       0.705     0.700
+3889        0.111     0.100       0.091     0.089
+4422        0.101     0.109       0.091     0.091
+5646       19.064    15.927      17.974    18.177
+5882        0.446     0.078       0.459     0.062
+7933        0.327     0.325       0.329     0.322
+8409        2.065     2.022       2.040     2.001
+9336        0.067     0.068       0.069     0.068
+9382        0.264     0.256       0.256     0.249
+9630        1.147     1.117       1.123     1.096
+9889        0.038     0.039       0.037     0.037
+10351       0.113     0.113       0.114     0.114
+11274       0.054     0.052       0.049     0.050
+11401       0.632     0.550       0.622     0.538
+11516       0.060     0.063       0.065     0.059
+11608       0.066     0.060       0.058     0.059
+11636       0.179     0.179       0.178     0.176
+11693       0.558     0.475       0.546     0.467
+11759       4.275     4.331       4.298     4.272
+12255       0.063     0.063       0.062     0.063
+12729       1.944     1.942       1.939     1.967
+13356       0.078     0.078       0.076     0.076
+13365       0.060     0.059       0.061     0.059
+13582       3.764     3.753       3.749     3.789
+13632       0.060     0.060       0.059     0.060
+13652       0.057     0.057       0.057     0.057
+13659       0.067     0.066       0.067     0.068
+13834       0.053     0.052       0.054     0.053
+13988       0.088     0.089       0.088     0.087
+14050       0.064     0.063       0.063     0.062
+14992       0.280     0.281       0.289     0.280
+21004      37.138    33.657      33.292    33.320
+22454       1.282     1.353       1.252     1.224
+23107       4.116     5.808       4.244     4.161
+23278       4.329     3.065       2.084     2.106
+27641       2.149     1.221       1.182     1.190
+30583       9.387     7.942       9.421     7.930
+30668      21.740    23.242      25.316    22.942
+30915       0.095     0.096       0.092     0.092
+32217       8.417     8.159       7.722     7.714
+32433      34.592    32.574      30.685    31.315
+33732       0.276     0.271       0.353     0.346
+34204      15.405    15.007      13.526    13.643
+sum         225.6     211.6       201.5     198.0
+
+Now: 201.5 -> 198.0 s (-1.7 %). Faster by more than 10 % and 0.03 s: 30583 (9.3 -> 8.0 s, repeated three times),
+5882 (0.46 -> 0.06 s), 11401 (0.62 -> 0.54 s), 11693 (0.55 -> 0.47 s). Slower: none.
+
+5882 is not a case of the order. The filter of POSTS (a date and a counter, no histogram) is estimated at about
+57 000 rows; the fact is about 100. With this estimate the three left joins are hash joins with full scans. The
+moved text starts with the lookup of USERS by the primary key and the next two joins take the nested loop too:
+the method changes, not the number of the lookups. The cause is the estimate of the filter.
+
+1021 (8.6 -> 4.7 s before) and 27641 (2.1 -> 1.2 s before) have no gain now: the earlier stages took it
+(1021: 4.4 s as written, 27641: 1.2 s as written).
+
+Left for the order itself: 30583, 11401, 11693 - about 1.5 s of 201.5 s, 3 queries of 17 936.
