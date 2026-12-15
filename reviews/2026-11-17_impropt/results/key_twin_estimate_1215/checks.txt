@@ -1,0 +1,24 @@
+Checks of the change (the note 4.119). A: the build before the change (the notes up to 4.118).
+B: A with the change. The local machine, Windows.
+
+Test 120 (tests/120_join_key_range_twin_estimate.sql, 7 cases, the collected extended statistics; show120.py
+fails a case whose estimate is not within 0.5 .. 2 of the fact):
+  A: 3 failed (test120_before.txt): K1 2801 of 10000, K2 1001 of 10000, K3 1200 of 5000
+  B: 0 failed (test120_after.txt)
+  The control K6 (the condition in ON over the inner table only) keeps its estimate: 28004 of 28000.
+
+The regression suite (117 tests): 110 pass on B; the 7 that fail are the known ones and fail on A too
+  (102, 18, 19, 20, 45, 54, 88).
+The differential battery: 1 099 queries x 5 settings, A against B: 0 result differences, 0 plan differences.
+The plans of the catalog suites (TPC-H, JCC-H, DSB, IMDb, STATS: 9 746 queries, two settings): 0 changed.
+The plans of SQLStorm (18 251 queries, the default settings): 0 changed.
+  These runs have no extended statistics: the pair selectivity of the join is not used there.
+
+SQLStorm with the extended statistics (a copy of the database, ALTER DATABASE ADD EXTENDED STATISTICS and
+REFRESH STATISTICS, ExtendedStatistics = true): 17 936 plans on both builds, the status of no query differs.
+  The extended statistics are in use: 8 570 plans differ from the plans without them.
+  A against B: 2 plans changed (22948.sql, 29831.sql). In both a left join of USERS with a condition
+  "u.id < N" goes from the nested loop to the hash join. Both queries run in 0.002 s on both builds;
+  29831 returns no row on both, 22948 ends with the same conversion error on both (an error of the query).
+
+Not checked: the Linux build; the stand.

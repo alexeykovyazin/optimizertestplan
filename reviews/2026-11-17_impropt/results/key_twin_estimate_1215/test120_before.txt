@@ -1,0 +1,8 @@
+K1  fact 10000   estimate 2801       Hash Join          FAILED
+K2  fact 10000   estimate 1001       Hash Join          FAILED
+K3  fact 5000    estimate 1200       Hash Join          FAILED
+K4  fact 10000   estimate 9996       Nested Loop Join   ok
+K5  fact 5       estimate 5          Nested Loop Join   ok
+K6  fact 28000   estimate 28004      Hash Join          ok
+K7  fact 10000   estimate 10000      Nested Loop Join   ok
+failed: 3
