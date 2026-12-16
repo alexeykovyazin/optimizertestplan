@@ -1,0 +1,165 @@
+# the top of the branch 0dfaaa498d (old) against the final build of the review (new); one run, limit 30 s; the queries whose plan the fix of the item 3 changed
+# FAILED = the statement ends with an error after its rows on both builds; DIFF with equal row counts = BLOB ids only
+344.sql    old   30.00   30.00 new    0.35    0.35 rows 0 4 DIFF TIMEOUT b5fa949ccf
+491.sql    old   30.00   30.00 new    2.10    2.10 rows 0 38 DIFF TIMEOUT acf18f576d
+653.sql    old   30.00   30.00 new    3.22    3.22 rows 0 38 DIFF TIMEOUT 30e13f59c7
+787.sql    old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+948.sql    old   30.00   30.00 new    1.25    1.25 rows 0 23 DIFF TIMEOUT d51d4ab66f
+1071.sql   old   30.00   30.00 new    2.10    2.10 rows 0 103 DIFF TIMEOUT eb8617191e
+1266.sql   old    0.18    0.18 new    0.64    0.64 rows 2 2 same
+1281.sql   old   30.00   30.00 new    1.52    1.52 rows 0 253 DIFF TIMEOUT 8c78b39b4d
+1282.sql   old    3.58    3.58 new    1.07    1.07 rows 275 275 same
+1702.sql   old   30.00   30.00 new   18.55   18.55 rows 0 412063 DIFF TIMEOUT b6827a51f2
+1997.sql   old    2.92    2.92 new    1.17    1.17 rows 2108 2108 DIFF c7e6f5aa3a 88a8915f4e
+2197.sql   old   30.00   30.00 new   17.73   17.73 rows 0 52 DIFF TIMEOUT 53519680b5
+2288.sql   old   30.00   30.00 new    4.26    4.26 rows 0 103 DIFF TIMEOUT 5f91d283df
+2386.sql   old    6.92    6.92 new    0.30    0.30 rows 7 7 same
+2609.sql   old    7.07    7.07 new    0.65    0.65 rows 13 13 same
+2720.sql   old    0.18    0.18 new    0.18    0.18 rows 2 2 same
+2733.sql   old   30.00   30.00 new    1.37    1.37 rows 0 13 DIFF TIMEOUT 653a1d899f
+2873.sql   old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+2885.sql   old   30.00   30.00 new    0.86    0.86 rows 0 13 DIFF TIMEOUT a9cdacfc20
+3067.sql   old    0.59    0.59 new    0.56    0.56 rows 2 2 same
+3078.sql   old   30.00   30.00 new    8.51    8.51 rows 0 55 DIFF TIMEOUT a05b20e0e1
+3197.sql   old   30.00   30.00 new    7.76    7.76 rows 0 68488 DIFF TIMEOUT 408e0c2e37
+3252.sql   old   30.00   30.00 new    5.93    5.93 rows 0 53 DIFF TIMEOUT fa6c473c9c
+3360.sql   old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+4003.sql   old    1.20    1.20 new    0.44    0.44 rows 2 2 same
+4165.sql   old   30.00   30.00 new    1.24    1.24 rows 0 53 DIFF TIMEOUT 5defc6d53e
+4454.sql   old   30.00   30.00 new    1.20    1.20 rows 0 207 DIFF TIMEOUT ba6d453cc9
+4499.sql   old   30.00   30.00 new    1.89    1.89 rows 0 12 DIFF TIMEOUT a204acc1f2
+5138.sql   old   30.00   30.00 new    8.95    8.95 rows 0 103 DIFF TIMEOUT cc13a67f88
+5385.sql   old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+5490.sql   old   30.00   30.00 new    4.95    4.95 rows 0 13 DIFF TIMEOUT 09fe454a92
+5668.sql   old   30.00   30.00 new    2.27    2.27 rows 0 38 DIFF TIMEOUT d9c834d814
+5743.sql   old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+5753.sql   old   30.00   30.00 new    1.53    1.53 rows 0 2 DIFF TIMEOUT 76128c6db4
+5820.sql   old    8.19    8.19 new    1.12    1.12 rows 12 12 same
+5850.sql   old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+6033.sql   old   30.00   30.00 new    3.90    3.90 rows 0 13 DIFF TIMEOUT f9e094dcd0
+6081.sql   old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+6132.sql   old   20.83   20.83 new    0.23    0.23 rows 2 2 same
+6212.sql   old   30.00   30.00 new   12.17   12.17 rows 0 20998 DIFF TIMEOUT 30eec99390
+6361.sql   old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+6510.sql   old   30.00   30.00 new   11.23   11.23 rows 0 13 DIFF TIMEOUT 7606b5797f
+6595.sql   old   27.47   27.47 new    2.60    2.60 rows 13 13 same
+6629.sql   old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+6632.sql   old   30.00   30.00 new    0.59    0.59 rows 0 2 DIFF TIMEOUT 30cae547ca
+6759.sql   old   30.00   30.00 new    0.34    0.34 rows 0 13 DIFF TIMEOUT 10cf8d028e
+7224.sql   old    0.15    0.15 new    0.41    0.41 rows 2 2 same
+7236.sql   old   30.00   30.00 new   13.81   13.81 rows 0 13393 DIFF TIMEOUT 80e52300c8
+7287.sql   old    0.22    0.22 new    0.17    0.17 rows 2 2 same
+7663.sql   old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+7667.sql   old   30.00   30.00 new   14.35   14.35 rows 0 103 DIFF TIMEOUT e9dd22c9a6
+7698.sql   old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+7874.sql   old   30.00   30.00 new    0.55    0.55 rows 0 103 DIFF TIMEOUT bda7cd6385
+7875.sql   old    0.21    0.21 new    0.16    0.16 rows 2 2 same
+8059.sql   old   30.00   30.00 new    1.38    1.38 rows 0 38 DIFF TIMEOUT ab82392ff0
+8174.sql   old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+8425.sql   old    8.57    8.57 new    4.90    4.90 rows 2 2 same
+8504.sql   old   30.00   30.00 new   12.53   12.53 rows 0 13 DIFF TIMEOUT 2e02bc601d
+8660.sql   old    0.18    0.18 new    0.17    0.17 rows 2 2 same
+8925.sql   old   13.57   13.57 new   11.44   11.44 rows 6 6 same
+8972.sql   old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+9161.sql   old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+9313.sql   old   30.00   30.00 new    5.65    5.65 rows 0 103 DIFF TIMEOUT 89478b6162
+9325.sql   old    7.02    7.02 new    0.68    0.68 rows 13 13 same
+9395.sql   old   30.00   30.00 new    2.18    2.18 rows 0 32756 DIFF TIMEOUT c5e8aba525
+9780.sql   old   30.00   30.00 new    2.13    2.13 rows 0 53 DIFF TIMEOUT 1e10591f47
+9907.sql   old   30.00   30.00 new    3.46    3.46 rows 0 25 DIFF TIMEOUT e54dc68ee3
+10022.sql  old   30.00   30.00 new   11.76   11.76 rows 0 240025 DIFF TIMEOUT 4168d7120b
+10236.sql  old   30.00   30.00 new   13.90   13.90 rows 0 103 DIFF TIMEOUT 6f5e7c395a
+10249.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+10250.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+10298.sql  old   30.00   30.00 new    0.92    0.92 rows 0 103 DIFF TIMEOUT c7e347c83d
+10625.sql  old   30.00   30.00 new    6.59    6.59 rows 0 103 DIFF TIMEOUT 5557d7e731
+10678.sql  old   30.00   30.00 new    3.49    3.49 rows 0 103 DIFF TIMEOUT 67d3715d49
+10725.sql  old    8.65    8.65 new    2.45    2.45 rows 240025 240025 same
+11640.sql  old   30.00   30.00 new    9.53    9.53 rows 0 103 DIFF TIMEOUT a51b81f901
+11874.sql  old   30.00   30.00 new    9.39    9.39 rows 0 52621 DIFF TIMEOUT afadb83dec
+12014.sql  old   30.00   30.00 new    3.30    3.30 rows 0 22701 DIFF TIMEOUT 1ac165a4dc
+12081.sql  old   30.00   30.00 new   10.83   10.83 rows 0 103 DIFF TIMEOUT a9d296d63b
+12278.sql  old   30.00   30.00 new   15.25   15.25 rows 0 238407 DIFF TIMEOUT FAILED 7adfca29fa
+12675.sql  old   30.00   30.00 new   13.09   13.09 rows 0 240129 DIFF TIMEOUT FAILED fe3fd07a4d
+13252.sql  old    5.62    5.62 new    1.42    1.42 rows 9 9 same
+13586.sql  old   30.00   30.00 new    5.95    5.95 rows 0 245791 DIFF TIMEOUT 88575d29b0
+13914.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+14257.sql  old   30.00   30.00 new   10.53   10.53 rows 0 451 DIFF TIMEOUT 38db5d3fc0
+14264.sql  old   30.00   30.00 new    1.18    1.18 rows 0 103 DIFF TIMEOUT 0f21f5773b
+14315.sql  old   30.00   30.00 new   13.28   13.28 rows 0 240129 DIFF TIMEOUT FAILED 2413348c16
+14360.sql  old   30.00   30.00 new    3.52    3.52 rows 0 22708 DIFF TIMEOUT 84709de0ea
+14483.sql  old   15.35   15.35 new    3.02    3.02 rows 23890 23890 same
+14646.sql  old   30.00   30.00 new    1.47    1.47 rows 0 103 DIFF TIMEOUT 00074cd89e
+14850.sql  old   30.00   30.00 new    1.50    1.50 rows 0 13 DIFF TIMEOUT 3462e89f65
+14880.sql  old   30.00   30.00 new    0.85    0.85 rows 0 2 DIFF TIMEOUT 5b11c957e8
+20025.sql  old   30.00   30.00 new   21.18   21.18 rows 0 53 DIFF TIMEOUT 78e70c4fb0
+20248.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+20834.sql  old   30.00   30.00 new    3.21    3.21 rows 0 662 DIFF TIMEOUT d4e62a68c2
+21818.sql  old   30.00   30.00 new    4.31    4.31 rows 0 2 DIFF TIMEOUT af2c5b82cc
+22470.sql  old    1.09    1.09 new    0.39    0.39 rows 2 2 same
+22845.sql  old   30.00   30.00 new    5.59    5.59 rows 0 26727 DIFF TIMEOUT 40c581fc2b
+23040.sql  old   30.00   30.00 new   16.30   16.30 rows 0 2 DIFF TIMEOUT 4ba2767596
+23268.sql  old    6.38    6.38 new    0.97    0.97 rows 9 9 same
+23409.sql  old   30.00   30.00 new   11.13   11.13 rows 0 28 DIFF TIMEOUT 9562bcd435
+23454.sql  old    0.49    0.49 new    0.49    0.49 rows 2 2 same
+23614.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+23722.sql  old   30.00   30.00 new    1.36    1.36 rows 0 53 DIFF TIMEOUT 4a7245f550
+23835.sql  old    0.16    0.16 new    0.14    0.14 rows 2 2 same
+24848.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+25168.sql  old   30.00   30.00 new    3.21    3.21 rows 0 13 DIFF TIMEOUT 906f034a93
+25209.sql  old   20.39   20.39 new   21.85   21.85 rows 7 7 same
+25231.sql  old    9.59    9.59 new    1.39    1.39 rows 13 13 same
+25275.sql  old   30.00   30.00 new   24.35   24.35 rows 0 1231 DIFF TIMEOUT c3431b22f2
+25382.sql  old   30.00   30.00 new   26.32   26.32 rows 0 6 DIFF TIMEOUT FAILED 49689ca58d
+25541.sql  old   30.00   30.00 new   12.47   12.47 rows 0 6 DIFF TIMEOUT FAILED 8ec3e68662
+25576.sql  old   30.00   30.00 new    6.18    6.18 rows 0 15 DIFF TIMEOUT 67e1055767
+25620.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+25717.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+25728.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+25831.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+25919.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+25984.sql  old    0.16    0.16 new    0.09    0.09 rows 4 4 same
+26078.sql  old   30.00   30.00 new    2.42    2.42 rows 0 110110 DIFF TIMEOUT 491115c909
+26142.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+26220.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+26811.sql  old   12.39   12.39 new    3.79    3.79 rows 13 13 same
+27220.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+27260.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+27292.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+27431.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+27619.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+27685.sql  old   12.89   12.89 new   25.59   25.59 rows 6 6 same
+28079.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+28238.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+28341.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+28342.sql  old   30.00   30.00 new   27.71   27.71 rows 0 3457 DIFF TIMEOUT 69a83d5f52
+28524.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+28553.sql  old   30.00   30.00 new   10.67   10.67 rows 0 50 DIFF TIMEOUT b3b3b4b155
+29059.sql  old   12.15   12.15 new   12.92   12.92 rows 6 6 same
+29222.sql  old   24.28   24.28 new   30.00   30.00 rows 6 0 DIFF FAILED f2132d15f2 TIMEOUT
+29398.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+29483.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+29688.sql  old   30.00   30.00 new   26.75   26.75 rows 0 7 DIFF TIMEOUT FAILED ac40ed1227
+29973.sql  old   28.78   28.78 new   30.00   30.00 rows 7 0 DIFF FAILED 97f542aa10 TIMEOUT
+29996.sql  old   30.00   30.00 new   22.09   22.09 rows 0 2 DIFF TIMEOUT 1c6885269a
+30244.sql  old   30.00   30.00 new    1.50    1.50 rows 0 13 DIFF TIMEOUT 54496c3a41
+30384.sql  old   30.00   30.00 new    3.12    3.12 rows 0 103 DIFF TIMEOUT a9c1ecb208
+30576.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+30595.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+30679.sql  old    2.41    2.41 new    1.01    1.01 rows 425 425 same
+30899.sql  old    0.87    0.87 new    0.10    0.10 rows 2 2 same
+31020.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+31194.sql  old    1.42    1.42 new    1.02    1.02 rows 2 2 same
+31323.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+31376.sql  old   30.00   30.00 new    5.05    5.05 rows 0 6639 DIFF TIMEOUT 89ba1ff12a
+31396.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+31614.sql  old   30.00   30.00 new    1.07    1.07 rows 0 2 DIFF TIMEOUT d99acd6f1d
+31725.sql  old   30.00   30.00 new    0.71    0.71 rows 0 2858 DIFF TIMEOUT 4e77f90d97
+31874.sql  old   30.00   30.00 new    0.23    0.23 rows 0 2 DIFF TIMEOUT 4ba2767596
+32068.sql  old   24.42   24.42 new    2.06    2.06 rows 22 22 same
+32415.sql  old   30.00   30.00 new    0.21    0.21 rows 0 2 DIFF TIMEOUT 6c219b4acb
+32543.sql  old   30.00   30.00 new   30.00   30.00 rows 0 0 same
+32603.sql  old   30.00   30.00 new   12.25   12.25 rows 0 288868 DIFF TIMEOUT FAILED 552f1f5d0f
+32818.sql  old   30.00   30.00 new    3.69    3.69 rows 0 157 DIFF TIMEOUT 2591971b8a
+33136.sql  old   23.59   23.59 new    0.82    0.82 rows 26 26 same
+33968.sql  old   30.00   30.00 new   18.53   18.53 rows 0 1056 DIFF TIMEOUT c3d6250015

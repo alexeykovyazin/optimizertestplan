@@ -1,0 +1,307 @@
+
+Select Expression
+    -> Aggregate
+        -> Filter
+            -> Hash Join (inner) (keys: 1, total key length: 4)
+                -> Hash Join (inner) (keys: 1, total key length: 4)
+                    -> Table "T1" as "Q X" Full Scan
+                    -> Record Buffer (record length: 33)
+                        -> Table "T2" as "Q Y" Full Scan
+                -> Record Buffer (record length: 33)
+                    -> Filter
+                        -> Table "T3" as "Q Z" Access By ID
+                            -> Bitmap
+                                -> Index "RDB$PRIMARY3" Range Scan (lower bound: 1/1)
+
+R1                          22 
+
+
+Select Expression
+    -> Aggregate
+        -> Filter
+            -> Hash Join (inner) (keys: 1, total key length: 4)
+                -> Hash Join (inner) (keys: 1, total key length: 4)
+                    -> Table "T1" as "Q X" Full Scan
+                    -> Record Buffer (record length: 33)
+                        -> Table "T2" as "Q Y" Full Scan
+                -> Record Buffer (record length: 25)
+                    -> Table "T3" as "Q Z" Full Scan
+
+R2                          27 
+
+
+Select Expression
+    -> Aggregate
+        -> Filter
+            -> Hash Join (inner) (keys: 1, total key length: 4)
+                -> Hash Join (inner) (keys: 1, total key length: 4)
+                    -> Table "T1" as "Q X" Full Scan
+                    -> Record Buffer (record length: 33)
+                        -> Table "T2" as "Q Y" Full Scan
+                -> Record Buffer (record length: 58)
+                    -> Nested Loop Join (inner)
+                        -> Filter
+                            -> Table "T4" as "Q W" Full Scan
+                        -> Filter
+                            -> Table "T3" as "Q Z" Access By ID
+                                -> Bitmap
+                                    -> Index "RDB$PRIMARY3" Unique Scan
+
+R3                           5 
+
+
+Select Expression
+    -> Aggregate
+        -> Filter
+            -> Hash Join (inner) (keys: 1, total key length: 4)
+                -> Hash Join (outer) (keys: 1, total key length: 4)
+                    -> Table "T1" as "Q X" Full Scan
+                    -> Record Buffer (record length: 33)
+                        -> Table "T2" as "Q Y" Full Scan
+                -> Record Buffer (record length: 25)
+                    -> Table "T3" as "Q Z" Full Scan
+
+R4                          63 
+
+
+Select Expression
+    -> Aggregate
+        -> Filter
+            -> Hash Join (inner) (keys: 1, total key length: 4)
+                -> Table "T3" as "Q Z" Full Scan
+                -> Record Buffer (record length: 50)
+                    -> First N Records
+                        -> Refetch
+                            -> Top N Sort (top: 5, record length: 52, key length: 16)
+                                -> Hash Join (outer) (keys: 1, total key length: 4)
+                                    -> Table "T1" as "Q D X" Full Scan
+                                    -> Record Buffer (record length: 33)
+                                        -> Table "T2" as "Q D Y" Full Scan
+
+R5                          18 
+
+
+Select Expression
+    -> Aggregate
+        -> Filter
+            -> Hash Join (inner) (keys: 1, total key length: 4)
+                -> Full Outer Join
+                    -> Hash Join (outer) (keys: 1, total key length: 4)
+                        -> Table "T2" as "Q Y" Full Scan
+                        -> Record Buffer (record length: 25)
+                            -> Table "T1" as "Q X" Full Scan
+                    -> Hash Join (anti) (keys: 1, total key length: 4)
+                        -> Table "T1" as "Q X" Full Scan
+                        -> Record Buffer (record length: 33)
+                            -> Table "T2" as "Q Y" Full Scan
+                -> Record Buffer (record length: 25)
+                    -> Table "T3" as "Q Z" Full Scan
+
+R6                          27 
+
+
+Select Expression
+    -> Aggregate
+        -> Filter
+            -> First N Records
+                -> Refetch
+                    -> Top N Sort (top: 5, record length: 52, key length: 16)
+                        -> Hash Join (inner) (keys: 1, total key length: 4)
+                            -> Table "T1" as "Q D X" Full Scan
+                            -> Record Buffer (record length: 33)
+                                -> Table "T2" as "Q D Y" Full Scan
+
+L1                           5 
+
+
+Select Expression
+    -> Aggregate
+        -> Filter
+            -> Skip N Records
+                -> Sort (record length: 60, key length: 16)
+                    -> Hash Join (inner) (keys: 1, total key length: 4)
+                        -> Table "T1" as "Q D X" Full Scan
+                        -> Record Buffer (record length: 33)
+                            -> Table "T2" as "Q D Y" Full Scan
+
+L2                           6 
+
+
+Select Expression
+    -> Aggregate
+        -> Filter
+            -> First N Records
+                -> Skip N Records
+                    -> Refetch
+                        -> Top N Sort (top: 8, record length: 52, key length: 16)
+                            -> Hash Join (inner) (keys: 1, total key length: 4)
+                                -> Table "T1" as "Q D X" Full Scan
+                                -> Record Buffer (record length: 33)
+                                    -> Table "T2" as "Q D Y" Full Scan
+
+L3                           6 
+
+
+Select Expression
+    -> Aggregate
+        -> Filter
+            -> First N Records
+                -> Refetch
+                    -> Top N Sort (top: 5, record length: 52, key length: 16)
+                        -> Hash Join (inner) (keys: 1, total key length: 4)
+                            -> Table "T1" as "Q C X" Full Scan
+                            -> Record Buffer (record length: 33)
+                                -> Table "T2" as "Q C Y" Full Scan
+
+L4                           5 
+
+
+Select Expression
+    -> Aggregate
+        -> Filter
+            -> First N Records
+                -> Refetch
+                    -> Top N Sort (top: 5, record length: 52, key length: 16)
+                        -> Hash Join (inner) (keys: 1, total key length: 4)
+                            -> Table "T1" as "Q D D0 X" Full Scan
+                            -> Record Buffer (record length: 33)
+                                -> Table "T2" as "Q D D0 Y" Full Scan
+
+L5                           5 
+
+
+Select Expression
+    -> Aggregate
+        -> Filter
+            -> First N Records
+                -> Refetch
+                    -> Top N Sort (top: 5, record length: 68, key length: 16)
+                        -> Hash Join (inner) (keys: 1, total key length: 4)
+                            -> Table "T2" as "Q D Y" Full Scan
+                            -> Record Buffer (record length: 25)
+                                -> Table "T3" as "Q D Q" Full Scan
+                            -> Record Buffer (record length: 25)
+                                -> Table "T1" as "Q D X" Full Scan
+
+L6                           5 
+
+
+Select Expression
+    -> Aggregate
+        -> Nested Loop Join (outer)
+            -> Filter
+                -> First N Records
+                    -> Refetch
+                        -> Top N Sort (top: 5, record length: 52, key length: 16)
+                            -> Hash Join (inner) (keys: 1, total key length: 4)
+                                -> Table "T1" as "Q D X" Full Scan
+                                -> Record Buffer (record length: 33)
+                                    -> Table "T2" as "Q D Y" Full Scan
+            -> Filter
+                -> Table "T3" as "Q Z" Access By ID
+                    -> Bitmap
+                        -> Index "RDB$PRIMARY3" Unique Scan
+
+L7                           5 
+
+
+Select Expression
+    -> Aggregate
+        -> Filter
+            -> First N Records
+                -> Refetch
+                    -> Top N Sort (top: 12, record length: 52, key length: 16)
+                        -> Hash Join (inner) (keys: 1, total key length: 4)
+                            -> Table "T1" as "Q D X" Full Scan
+                            -> Record Buffer (record length: 33)
+                                -> Table "T2" as "Q D Y" Full Scan
+
+L8                          10 
+
+
+Select Expression
+    -> Aggregate
+        -> First N Records
+            -> Refetch
+                -> Top N Sort (top: 5, record length: 52, key length: 16)
+                    -> Nested Loop Join (inner)
+                        -> Filter
+                            -> Table "T2" as "Q D Y" Full Scan
+                        -> Filter
+                            -> Table "T1" as "Q D X" Access By ID
+                                -> Bitmap
+                                    -> Index "RDB$PRIMARY1" Unique Scan
+
+L9                           5 
+
+
+Select Expression
+    -> Aggregate
+        -> Nested Loop Join (inner)
+            -> Window
+                -> Window Partition
+                    -> Record Buffer (record length: 50)
+                        -> Sort (record length: 52, key length: 8)
+                            -> Window Partition
+                                -> Window Buffer
+                                    -> Record Buffer (record length: 25)
+                                        -> Table "T1" as "Q RP X" Full Scan
+            -> Hash Aggregate (keys: 1, key length: 5, group length: 80)
+                -> Table "T3" as "Q TU Z" Full Scan
+            -> Filter
+                -> Table "T2" as "Q U" Access By ID
+                    -> Bitmap
+                        -> Index "RDB$PRIMARY2" Unique Scan
+
+J1                           5 
+
+
+Select Expression
+    -> Aggregate
+        -> Nested Loop Join (inner)
+            -> Window
+                -> Window Partition
+                    -> Record Buffer (record length: 50)
+                        -> Sort (record length: 52, key length: 8)
+                            -> Window Partition
+                                -> Window Buffer
+                                    -> Record Buffer (record length: 25)
+                                        -> Table "T1" as "Q RP X" Full Scan
+            -> Hash Aggregate (keys: 1, key length: 5, group length: 80)
+                -> Table "T3" as "Q TU Z" Full Scan
+            -> Filter
+                -> Table "T2" as "Q U" Access By ID
+                    -> Bitmap
+                        -> Index "RDB$PRIMARY2" Unique Scan
+
+J2                           5 
+
+
+Sub-query
+    -> Singularity Check
+        -> Aggregate
+            -> Filter
+                -> Table "T4" as "Q Q" Access By ID
+                    -> Bitmap
+                        -> Index "RDB$PRIMARY4" Unique Scan
+Select Expression
+    -> Aggregate
+        -> Nested Loop Join (inner)
+            -> Window
+                -> Window Partition
+                    -> Record Buffer (record length: 50)
+                        -> Sort (record length: 52, key length: 8)
+                            -> Window Partition
+                                -> Window Buffer
+                                    -> Record Buffer (record length: 25)
+                                        -> Table "T1" as "Q RP X" Full Scan
+            -> Hash Aggregate (keys: 1, key length: 5, group length: 80)
+                -> Table "T3" as "Q TU Z" Full Scan
+            -> Filter
+                -> Filter
+                    -> Table "T2" as "Q U" Access By ID
+                        -> Bitmap
+                            -> Index "RDB$PRIMARY2" Unique Scan
+
+J3                           4 
+

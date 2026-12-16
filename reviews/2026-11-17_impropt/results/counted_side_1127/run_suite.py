@@ -72,6 +72,8 @@ ALIASES = {
     'tstrv21': ES,
     'tstrv22': ES,
     'tstrv23': ES,
+    'tstrv24': [],
+    'tstrv24te': ['TableExpressionJoinByCost = true'],
 }
 
 

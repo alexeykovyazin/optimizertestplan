@@ -1,0 +1,32 @@
+# before 4.126 (old) against the top of the branch 0dfaaa498d (new); two runs, limit 180 s; the 27 queries whose plan the note 4.126 changed
+494.sql    old    6.66    3.71 new    3.77    4.06 rows 503 503 same
+1595.sql   old   32.33   31.52 new   27.68   29.46 rows 8 8 same
+1807.sql   old    8.13    8.05 new    8.44    8.01 rows 8153 8153 same
+2687.sql   old    5.82    5.80 new    6.56    6.65 rows 13 13 same
+2733.sql   old    1.37    1.03 new  180.00  180.00 rows 13 0 DIFF 653a1d899f TIMEOUT
+4007.sql   old  180.00  180.00 new  180.00  180.00 rows 0 0 same
+4499.sql   old    1.25    1.17 new   37.35   37.36 rows 12 12 same
+6125.sql   old    0.33    0.32 new    0.32    0.30 rows 6278 6278 same
+6673.sql   old    0.16    0.14 new    0.16    0.16 rows 2 2 same
+6726.sql   old    3.62    3.71 new    3.66    3.64 rows 2 2 same
+7347.sql   old  180.00  180.00 new  180.00  180.00 rows 0 0 same
+8762.sql   old  180.00  180.00 new    8.09    6.28 rows 0 103 DIFF TIMEOUT ce2e28d245
+8898.sql   old    0.24    0.24 new    0.24    0.24 rows 13 13 same
+9269.sql   old    0.73    0.67 new    0.67    0.67 rows 16541 16541 same
+9451.sql   old    0.21    0.20 new    0.20    0.20 rows 107 107 same
+9605.sql   old  180.00  180.00 new   21.76   15.41 rows 0 60198 DIFF TIMEOUT 1a4ceda250
+9717.sql   old    0.67    0.65 new    0.66    0.66 rows 196 196 same
+10450.sql  old  180.00  180.00 new  180.00  180.00 rows 0 0 same
+10625.sql  old    8.99    7.45 new  180.00  180.00 rows 103 0 DIFF 5557d7e731 TIMEOUT
+20295.sql  old  180.00  180.00 new  180.00  180.00 rows 0 0 same
+23336.sql  old  180.00  180.00 new  180.00  180.00 rows 0 0 same
+23797.sql  old    1.65    1.69 new    1.59    1.70 rows 53 53 same
+23835.sql  old    0.16    0.17 new    0.16    0.17 rows 2 2 same
+28878.sql  old   21.76   25.95 new   29.77   28.24 rows 1044 1044 same
+28909.sql  old  125.50  108.63 new  138.05  118.93 rows 7 7 same
+31037.sql  old    0.17    0.08 new    0.09    0.08 rows 2 2 same
+31323.sql  old   72.37   72.49 new  180.00  180.00 rows 22 0 DIFF 42bfac5ef6 TIMEOUT
+
+# recheck after the fixes: before 4.126 (old) against the final build (new), limit 180 s
+27685.sql  old   12.63   12.63 new   13.65   13.65 rows 6 6 same
+31323.sql  old   66.20   66.20 new   65.71   65.71 rows 22 22 same

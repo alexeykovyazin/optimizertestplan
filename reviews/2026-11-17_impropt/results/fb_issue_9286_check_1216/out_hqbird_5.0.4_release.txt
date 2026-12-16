@@ -1,0 +1,71 @@
+
+PLAN JOIN (ZGKL INDEX (ZGKL_GRUPA), WGKF INDEX (WGK_GRUPA, WGK_RODZ), KT INDEX (RDB$PRIMARY1))
+
+PLAN JOIN (S INDEX (IDX_SMALL_CODE), B INDEX (FK_BIG_SMALL))
+
+PLAN HASH (T_C2 NATURAL, T_C1 NATURAL)
+
+                COUNT 
+===================== 
+                 6000 
+
+Current memory = 551398816
+Delta memory = 98992
+Max memory = 551543408
+Elapsed time = 0.072 sec
+Buffers = 32768
+Reads = 2984
+Writes = 0
+Fetches = 46430
+
+                COUNT 
+===================== 
+                 6000 
+
+Current memory = 551399232
+Delta memory = 416
+Max memory = 551543408
+Elapsed time = 0.037 sec
+Buffers = 32768
+Reads = 0
+Writes = 0
+Fetches = 46399
+
+                COUNT 
+===================== 
+                    0 
+
+Current memory = 551422112
+Delta memory = 22880
+Max memory = 551543408
+Elapsed time = 0.003 sec
+Buffers = 32768
+Reads = 210
+Writes = 0
+Fetches = 1215
+
+                COUNT 
+===================== 
+                    0 
+
+Current memory = 551422112
+Delta memory = 0
+Max memory = 551543408
+Elapsed time = 0.000 sec
+Buffers = 32768
+Reads = 0
+Writes = 0
+Fetches = 1214
+
+                COUNT 
+===================== 
+               279960 
+
+Current memory = 551444304
+Delta memory = 22192
+Max memory = 552623680
+Elapsed time = 0.039 sec
+Buffers = 32768
+Reads = 170
+Writes = 0
+Fetches = 40690
