@@ -1,0 +1,76 @@
+Checks of the review fixes (branch v5.0-impr-opt-review14, note 4.125). Local Windows build.
+Builds: top = d464c644ae; fixed = top + the fixes (d16115614c).
+
+== test 122, top (the statement of the case C1 is skipped: the build stops at it)
+C1  number -1    expected 1     estimate -        FAILED
+C2  number 0     expected 1     estimate -        FAILED
+C3  number 1     expected 1     estimate -        ok
+E1  number 143   expected 143   estimate 143      ok
+E2  number 200   expected 200   estimate 200      ok
+L1  number 0     expected 1     estimate -        FAILED
+T1  number 250   expected 250   estimate 102      FAILED
+N1  number 1     expected 1     estimate 990      FAILED
+N2  number 990   expected 990   estimate 990      ok
+D1  number 2     expected 0     estimate -        FAILED
+D2  number 1     expected 0     estimate -        FAILED
+M1  number 1     expected 0     estimate -        FAILED
+failed: 8
+
+== the statement of the case C1 alone, top: exit code of isql
+create extended statistics s_par on t computed by (n + ?);  -> 139 (the process stops, access violation)
+
+== test 122, fixed
+C1  number 1     expected 1     estimate -        ok
+C2  number 1     expected 1     estimate -        ok
+C3  number 1     expected 1     estimate -        ok
+E1  number 143   expected 143   estimate 143      ok
+E2  number 200   expected 200   estimate 200      ok
+L1  number 1     expected 1     estimate -        ok
+T1  number 250   expected 250   estimate 250      ok
+N1  number 1     expected 1     estimate 1        ok
+N2  number 990   expected 990   estimate 990      ok
+D1  number 0     expected 0     estimate -        ok
+D2  number 0     expected 0     estimate -        ok
+M1  number 0     expected 0     estimate -        ok
+failed: 0
+
+== memory: 20 manual declarations on one table, 300 times (ALTER DATABASE REFRESH STATISTICS; a query), one attachment
+ATT_USED = MON$MEMORY_USED of the attachment, DB_USED / DB_ALLOC = MON$MEMORY_USED / MON$MEMORY_ALLOCATED of the database
+-- top
+TAG m0 	ATT_USED 2524992	DB_USED 21084528	DB_ALLOC 22949888
+TAG m100 	ATT_USED 11357360	DB_USED 30030096	DB_ALLOC 36712448
+TAG m200 	ATT_USED 20557360	DB_USED 39230096	DB_ALLOC 47919104
+TAG m300 	ATT_USED 29757360	DB_USED 48430096	DB_ALLOC 59125760
+-- top, no manual declarations (ATT_USED, ATT_ALLOC)
+TAG m0 	USED 1685808	ALLOC 2359296
+TAG m100 	USED 1717424	ALLOC 2949120
+TAG m300 	USED 1717424	ALLOC 2883584
+-- top, the refresh without queries, with the manual declarations (ATT_USED, ATT_ALLOC)
+TAG m0 	USED 2399680	ALLOC 2686976
+TAG m100 	USED 2101888	ALLOC 3145728
+TAG m300 	USED 2101888	ALLOC 3145728
+-- fixed
+TAG m0 	ATT_USED 2092480	DB_USED 20652016	DB_ALLOC 22163456
+TAG m100 	ATT_USED 2017488	DB_USED 20692048	DB_ALLOC 23212032
+TAG m200 	ATT_USED 2017488	DB_USED 20692048	DB_ALLOC 23212032
+TAG m300 	ATT_USED 2017488	DB_USED 20692048	DB_ALLOC 23212032
+
+== creation checks, fixed (the expression -> the answer)
+(n + ?)  ->  undefined message number
+((select count(*) from t2))  ->  The expression of the extended statistics cannot contain a subquery
+(count(*))  ->  Invalid aggregate reference
+(rdb$db_key)  ->  created
+(gen_id(g, 0))  ->  The expression of the extended statistics must be deterministic
+(current_timestamp)  ->  The expression of the extended statistics must use a column of the table
+(rand())  ->  The expression of the extended statistics must be deterministic
+(t2.x)  ->  Column unknown -T2.X
+(1)  ->  The expression of the extended statistics must use a column of the table
+(cast(name as blob sub_type text))  ->  Cannot collect statistics for a blob expression
+(rdb$record_version)  ->  created
+(next value for g)  ->  The expression of the extended statistics must be deterministic
+(rdb$get_context('SYSTEM', 'SESSION_ID'))  ->  The expression of the extended statistics must use a column of the table
+(bydate - cast('today' as date))  ->  created
+
+== regression suite, fixed: 112 tests pass; failed 102, 18, 19, 20, 45, 54, 88 (the known failures)
+== differential battery (1099 queries, 5 sets of settings), fixed against the build before the note 4.124: 0 result differences, 0 plan differences
+== catalog plans (TPC-H 22, JCC-H 44, DSB 465, IMDb 5834, STATS 3381; two sets of settings) and SQLStorm (17936 plans): 0 changes

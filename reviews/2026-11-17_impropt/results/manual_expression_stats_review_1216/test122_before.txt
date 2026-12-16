@@ -1,0 +1,1496 @@
+
+TAG         REFUSED 
+====== ============ 
+C1               -1 
+C2                0 
+C3                1 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=143.00)
+            -> Table "T" Full Scan (rows=1000.00)
+
+CONSTANT                 COUNT 
+======== ===================== 
+E1                         143 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=200.00)
+            -> Table "T" Full Scan (rows=1000.00)
+
+CONSTANT                 COUNT 
+======== ===================== 
+E2                         200 
+
+
+PLAN (STAT$EXPRESSIONS INDEX (RDB$8))
+
+CONSTANT                 COUNT 
+======== ===================== 
+L1                           0 
+
+
+PLAN (T NATURAL)
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=102.10)
+            -> Table "T6" Full Scan (rows=1021.00)
+
+CONSTANT                 COUNT 
+======== ===================== 
+T1                         250 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=990.00)
+            -> Table "T" Access By ID (rows=990.00)
+                -> Bitmap
+                    -> Index "S_M" Range Scan (full match)
+
+CONSTANT                 COUNT 
+======== ===================== 
+N1                           1 
+
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=990.00)
+            -> Table "T" Full Scan (rows=1000.00)
+
+CONSTANT                 COUNT 
+======== ===================== 
+N2                         990 
+
+
+PLAN (T NATURAL)
+
+PLAN (STAT$EXPRESSIONS INDEX (STAT$EXPR_RELATION))
+PLAN (STAT$STATISTICS INDEX (RDB$PRIMARY7))
+PLAN (RDB$DATABASE NATURAL)
+
+CONSTANT                   ADD 
+======== ===================== 
+D1                           2 
+
+
+TAG         REFUSED 
+====== ============ 
+D2                1 
+
+
+-- line 4, column 3
+PLAN (T NATURAL)
+-- line 5, column 3
+PLAN HASH (M NATURAL, A NATURAL)
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN (T NATURAL)
+
+                COUNT 
+===================== 
+                  990 
+
+
+PLAN HASH (M NATURAL, A NATURAL)
+
+CONSTANT         CASE 
+======== ============ 
+M1                  1 
+

@@ -71,6 +71,7 @@ ALIASES = {
     'tstrv20': [],
     'tstrv21': ES,
     'tstrv22': ES,
+    'tstrv23': ES,
 }
 
 
