@@ -1,0 +1,41 @@
+--- base (v5.0-impr-opt bc68e5a9df)
++++ PR 129 (69b13848ff)
+@@ -55,30 +55,29 @@
+             -> Filter
+                 -> Aggregate
+                     -> Refetch
+                         -> Sort (record length: 32442, key length: 168)
+                             -> Refetch
+                                 -> Unique Sort (record length: 32444, key length: 16176)
+                                     -> Hash Join (semi) (keys: 1, total key length: 160)
+                                         -> Nested Loop Join (inner)
+                                             -> Recursion
+                                                 -> Filter
+                                                     -> Table "POSTS" as "TG D TAGCTE P" Full Scan
+                                                 -> Filter (preliminary)
+-                                            -> Nested Loop Join (inner)
+-                                                -> Filter
+-                                                    -> Table "POSTS" as "TG D P" Access By ID
+-                                                        -> Bitmap
+-                                                            -> Index "PK_POSTS" Unique Scan
+-                                                -> Filter
+-                                                    -> Table "USERS" as "TG D U" Access By ID
+-                                                        -> Bitmap
+-                                                            -> Index "PK_USERS" Unique Scan
++                                            -> Filter
++                                                -> Table "POSTS" as "TG D P" Access By ID
++                                                    -> Bitmap
++                                                        -> Index "PK_POSTS" Unique Scan
++                                            -> Filter
++                                                -> Table "USERS" as "TG D U" Access By ID
++                                                    -> Bitmap
++                                                        -> Index "PK_USERS" Unique Scan
+                                         -> Record Buffer (record length: 193)
+                                             -> Filter
+                                                 -> Aggregate
+                                                     -> Sort (record length: 230, key length: 168)
+                                                         -> Hash Join (inner) (keys: 1, total key length: 4)
+                                                             -> Table "POSTS" as "TG D ELIGIBLEUSERS P" Full Scan
+                                                             -> Record Buffer (record length: 201)
+                                                                 -> Filter
+                                                                     -> Table "USERS" as "TG D ELIGIBLEUSERS U" Full Scan
