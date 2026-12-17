@@ -1,0 +1,6 @@
+queries 301 (base 301, new 301), plan differs 1 ['9660.sql']
+sum of best times: base 4980.1 s, new 5026.2 s, ratio 1.009
+result differs 0 []; error or timeout on one or both builds 71
+slower >1.25x (>0.5 s): 14 ['12244.sql 0.50->1.18', '14602.sql 3.22->4.37', '14668.sql 2.46->3.25', '14670.sql 2.46->3.17', '14763.sql 0.31->0.56', '14804.sql 3.25->4.09', '14825.sql 5.16->6.74', '15128.sql 3.72->4.68', '15132.sql 1.39->1.97', '15348.sql 0.56->0.76', '16482.sql 0.61->0.84', '17041.sql 2.44->3.40', '20654.sql 31.52->42.04', '20662.sql 42.84->60.11']
+faster <0.8x (>0.5 s): 3 ['17562.sql 0.78->0.58', '17626.sql 0.78->0.62', '18078.sql 0.74->0.55']
+plan changed: 9660.sql {'rows': -1, 'h': 'operation was cancelled -Attachment level timeout expired.', 'plan': '1614af8b', 'best': 60.004, 'n': 1} {'rows': -1, 'h': 'operation was cancelled -Attachment level timeout expired.', 'plan': '01386918', 'best': 60.036, 'n': 1}

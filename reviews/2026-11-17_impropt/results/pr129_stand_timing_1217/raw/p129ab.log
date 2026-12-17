@@ -1,0 +1,135 @@
+start 17.12.2026 10:00:40,56
+root pb15_x has r15d
+root pp129_x has p129
+E:\sqlstorm\ab6\pb15_x 0 1 0 s
+E:\sqlstorm\ab6\pb15_x 2000 1992 12 s
+E:\sqlstorm\ab6\pb15_x 4000 3988 24 s
+E:\sqlstorm\ab6\pb15_x 6000 5985 35 s
+E:\sqlstorm\ab6\pb15_x 8000 7984 45 s
+E:\sqlstorm\ab6\pb15_x 10000 9982 54 s
+E:\sqlstorm\ab6\pb15_x 12000 11982 59 s
+E:\sqlstorm\ab6\pb15_x 14000 13981 67 s
+E:\sqlstorm\ab6\pb15_x 16000 15915 80 s
+E:\sqlstorm\ab6\pb15_x 18000 17690 93 s
+E:\sqlstorm\ab6\pb15_x done 18251 ok 17936 94 s
+E:\sqlstorm\ab6\pp129_x 0 1 0 s
+E:\sqlstorm\ab6\pp129_x 2000 1992 3 s
+E:\sqlstorm\ab6\pp129_x 4000 3988 5 s
+E:\sqlstorm\ab6\pp129_x 6000 5985 8 s
+E:\sqlstorm\ab6\pp129_x 8000 7984 10 s
+E:\sqlstorm\ab6\pp129_x 10000 9982 12 s
+E:\sqlstorm\ab6\pp129_x 12000 11982 14 s
+E:\sqlstorm\ab6\pp129_x 14000 13981 16 s
+E:\sqlstorm\ab6\pp129_x 16000 15915 19 s
+E:\sqlstorm\ab6\pp129_x 18000 17690 22 s
+E:\sqlstorm\ab6\pp129_x done 18251 ok 17936 22 s
+plans 18251 18251 changed 1 ['9660.sql'] list 301
+step 1 of 51, 489 s
+step 2 of 51, 766 s
+step 3 of 51, 828 s
+step 4 of 51, 978 s
+step 5 of 51, 1315 s
+step 6 of 51, 1634 s
+step 7 of 51, 2018 s
+step 8 of 51, 2180 s
+step 9 of 51, 2584 s
+step 10 of 51, 2878 s
+step 11 of 51, 3315 s
+step 12 of 51, 3486 s
+step 13 of 51, 3640 s
+step 14 of 51, 3708 s
+step 15 of 51, 3748 s
+step 16 of 51, 4040 s
+step 17 of 51, 4225 s
+step 18 of 51, 4495 s
+step 19 of 51, 4801 s
+step 20 of 51, 5196 s
+step 21 of 51, 5427 s
+step 22 of 51, 5636 s
+step 23 of 51, 5805 s
+step 24 of 51, 6016 s
+step 25 of 51, 6172 s
+step 26 of 51, 6224 s
+step 27 of 51, 6252 s
+step 28 of 51, 6273 s
+step 29 of 51, 6296 s
+step 30 of 51, 6339 s
+step 31 of 51, 6389 s
+step 32 of 51, 6412 s
+step 33 of 51, 6438 s
+step 34 of 51, 6472 s
+step 35 of 51, 6488 s
+step 36 of 51, 6513 s
+step 37 of 51, 6819 s
+step 38 of 51, 7607 s
+step 39 of 51, 8121 s
+step 40 of 51, 8735 s
+step 41 of 51, 9010 s
+step 42 of 51, 9526 s
+step 43 of 51, 10034 s
+step 44 of 51, 10780 s
+step 45 of 51, 11188 s
+step 46 of 51, 11877 s
+step 47 of 51, 12405 s
+step 48 of 51, 12701 s
+step 49 of 51, 13289 s
+step 50 of 51, 13748 s
+step 51 of 51, 13755 s
+ABDONE
+SQLStorm done 17.12.2026 13:51:53,82
+tpch 22
+jcch-norm 22
+jcch-skew 22
+dsb-s1 230
+dsb-s2 235
+job 113
+job-light 70
+job-complex 30
+ceb-imdb-regen 121
+scale 500
+synthetic 5000
+stats-ceb 146
+stats-ceb-single 632
+stats-ceb-subplans 2603
+swapped to r15d for tpch 13:52:08,40
+r15d tpch done 13:54:18,09
+swapped to p129 for tpch 13:54:32,34
+p129 tpch done 13:56:34,77
+swapped to p129 for jcch-norm 13:56:48,99
+p129 jcch-norm done 13:58:38,31
+swapped to r15d for jcch-norm 13:58:52,55
+r15d jcch-norm done 14:00:37,35
+swapped to r15d for jcch-skew 14:00:51,58
+r15d jcch-skew done 14:03:16,80
+swapped to p129 for jcch-skew 14:03:31,02
+p129 jcch-skew done 14:05:57,12
+swapped to p129 for dsb-s1 14:06:11,30
+p129 dsb-s1 done 14:10:24,50
+swapped to r15d for dsb-s1 14:10:38,73
+r15d dsb-s1 done 14:14:39,92
+swapped to r15d for dsb-s2 14:14:54,16
+r15d dsb-s2 done 14:19:10,47
+swapped to p129 for dsb-s2 14:19:24,71
+p129 dsb-s2 done 14:23:41,60
+swapped to p129 for job 14:23:55,86
+p129 job done 14:46:11,23
+swapped to r15d for job 14:46:25,49
+r15d job done 15:08:44,76
+swapped to r15d for job-light 15:08:59,02
+r15d job-light done 15:21:37,15
+swapped to p129 for job-light 15:21:51,37
+p129 job-light done 15:34:05,18
+swapped to p129 for job-complex 15:34:19,41
+p129 job-complex done 15:43:15,09
+swapped to r15d for job-complex 15:43:29,29
+r15d job-complex done 15:52:29,73
+swapped to r15d for ceb-imdb-regen 15:52:43,99
+r15d ceb-imdb-regen done 16:25:16,79
+swapped to p129 for ceb-imdb-regen 16:25:31,01
+p129 ceb-imdb-regen done 16:57:52,78
+swapped to p129 for scale 16:58:07,03
+p129 scale done 17:45:23,94
+swapped to r15d for scale 17:45:38,21
+r15d scale done 18:42:58,36
+swapped to r15d for synthetic 18:43:12,60
+stopped at synthetic r15d 17.12.2026 21:04:31,48  

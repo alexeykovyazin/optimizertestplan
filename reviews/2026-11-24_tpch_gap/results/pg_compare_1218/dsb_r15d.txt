@@ -1,0 +1,64 @@
+queries: firebird 465, postgresql 465
+  firebird statuses: {'ok': 465}
+  postgresql statuses: {'ok': 463, 'timeout': 2}
+measured on both: 463
+  sum: postgresql 5105.5 s, firebird 209.0 s, ratio of the sums 0.04
+  geometric mean of the ratio firebird / postgresql: 0.59, median 0.90
+  dsb-s1: n=229 postgresql 2530.6 s firebird 100.6 s
+  dsb-s2: n=234 postgresql 2574.9 s firebird 108.4 s
+ratio classes (firebird / postgresql), queries measured on both:
+  firebird faster 2 times or more     125   pg 4933.8 s  fb 31.6 s
+  firebird faster, 1.25 - 2 times      75   pg 53.3 s  fb 32.8 s
+  about the same (0.8 - 1.25)         130   pg 83.5 s  fb 80.3 s
+  slower, 1.25 - 2 times               74   pg 22.9 s  fb 37.6 s
+  slower, 2 - 5 times                  46   pg 12.0 s  fb 26.2 s
+  slower, 5 - 20 times                 13   pg 0.1 s  fb 0.5 s
+  slower, 20 times or more              0   pg 0.0 s  fb 0.0 s
+firebird not measured: 0
+postgresql not measured: 2
+  dsb-s1 dsb_092_02 pg=timeout fb=0.42 psql:E:/pgdumps/dsb-s1ref/q_dsb_092_02.sql:3: ERROR:  canceling statement due to statement
+  dsb-s2 dsb_092_02 pg=timeout fb=0.41 psql:E:/pgdumps/dsb-s2ref/q_dsb_092_02.sql:3: ERROR:  canceling statement due to statement
+templates: 55
+the templates with the largest loss of time (firebird - postgresql, a firebird timeout counts as 60 s):
+| template | queries | fb timeouts | postgresql, s | firebird, s | ratio |
+| dsb_023 | 10 | 0 | 8.84 | 15.5 | 1.8 |
+| dsb_100_spj | 10 | 0 | 10.22 | 14.0 | 1.4 |
+| dsb_100 | 10 | 0 | 12.07 | 14.4 | 1.2 |
+| dsb_058 | 5 | 0 | 4.91 | 6.8 | 1.4 |
+| dsb_059 | 10 | 0 | 23.41 | 25.2 | 1.1 |
+| dsb_084 | 10 | 0 | 1.06 | 2.4 | 2.2 |
+| dsb_001 | 10 | 0 | 2.48 | 3.6 | 1.4 |
+| dsb_084_spj | 10 | 0 | 1.06 | 2.0 | 1.8 |
+| dsb_091_spj | 10 | 0 | 0.53 | 1.3 | 2.4 |
+| dsb_091 | 10 | 0 | 0.55 | 1.2 | 2.2 |
+| dsb_075 | 10 | 0 | 3.33 | 3.8 | 1.1 |
+| dsb_050_spj | 10 | 0 | 0.74 | 1.2 | 1.6 |
+| dsb_027_spj | 10 | 0 | 0.06 | 0.4 | 6.8 |
+| dsb_050 | 10 | 0 | 1.58 | 1.9 | 1.2 |
+| dsb_030 | 10 | 0 | 0.60 | 0.9 | 1.5 |
+| dsb_040_spj | 10 | 0 | 0.37 | 0.5 | 1.4 |
+| dsb_040 | 10 | 0 | 0.42 | 0.5 | 1.2 |
+| dsb_054 | 10 | 0 | 0.61 | 0.7 | 1.2 |
+| dsb_085_spj | 10 | 0 | 2.03 | 2.1 | 1.0 |
+| dsb_085 | 10 | 0 | 2.14 | 2.2 | 1.0 |
+| dsb_013 | 10 | 0 | 9.84 | 9.8 | 1.0 |
+| dsb_013_spj | 10 | 0 | 9.73 | 9.6 | 1.0 |
+| dsb_072_spj | 10 | 0 | 4.06 | 3.9 | 1.0 |
+| dsb_083 | 10 | 0 | 1.64 | 1.4 | 0.9 |
+| dsb_099_spj | 10 | 0 | 3.71 | 3.4 | 0.9 |
+the templates where firebird is faster (by the time won):
+| dsb_032 | 10 | 0 | 3116.37 | 7.26 | 0.00 |
+| dsb_092 | 10 | 0 | 1228.97 | 3.16 | 0.00 |
+| dsb_081 | 10 | 0 | 498.78 | 4.42 | 0.01 |
+| dsb_010 | 10 | 0 | 18.31 | 1.81 | 0.10 |
+| dsb_025 | 10 | 0 | 12.37 | 6.32 | 0.51 |
+| dsb_101_spj | 10 | 0 | 9.57 | 3.54 | 0.37 |
+| dsb_101 | 10 | 0 | 9.98 | 4.05 | 0.41 |
+| dsb_064 | 10 | 0 | 5.79 | 1.07 | 0.18 |
+| dsb_069 | 10 | 0 | 7.75 | 3.06 | 0.39 |
+| dsb_025_spj | 10 | 0 | 10.93 | 6.28 | 0.57 |
+| dsb_039_01_1 | 2 | 0 | 3.81 | 0.22 | 0.06 |
+| dsb_039_01_2 | 2 | 0 | 3.61 | 0.19 | 0.05 |
+all the queries postgresql measured, a firebird timeout as 60 s: postgresql 5105.5 s, firebird 209.0 s, ratio 0.0
+row counts that differ: 0
+firebird queries whose checksum differs between the runs: 0 []

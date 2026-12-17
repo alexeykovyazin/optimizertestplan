@@ -1,0 +1,5 @@
+queries 17 (base 17, new 17), plan differs 0 []
+sum of best times: base 102.8 s, new 121.6 s, ratio 1.184
+result differs 0 []; error or timeout on one or both builds 1
+slower >1.25x (>0.5 s): 5 ['12244.sql 0.50->1.20', '20662.sql 44.16->62.77', '17562.sql 0.54->0.68', '17626.sql 0.52->0.76', '18078.sql 0.52->0.73']
+faster <0.8x (>0.5 s): 0 []

@@ -1,0 +1,21 @@
+swapped to p129 for synthetic 21:04:46,61
+p129 synthetic done 21:12:23,01
+swapped to r15d for synthetic 21:12:37,27
+r15d synthetic done 21:20:36,33
+swapped to r15d for stats-ceb 21:20:50,60
+r15d stats-ceb done 21:22:26,55
+swapped to p129 for stats-ceb 21:22:40,79
+p129 stats-ceb done 21:24:15,13
+swapped to p129 for stats-ceb-single 21:24:29,37
+p129 stats-ceb-single done 21:25:39,78
+swapped to r15d for stats-ceb-single 21:25:54,01
+r15d stats-ceb-single done 21:27:02,83
+swapped to r15d for stats-ceb-subplans 21:27:17,07
+r15d stats-ceb-subplans done 21:39:02,53
+swapped to p129 for stats-ceb-subplans 21:39:16,76
+p129 stats-ceb-subplans done 21:50:48,62
+        STATE              : 1  STOPPED 
+RESTORED f2
+RESTORED conf
+11.12.2026  10:57    10ÿ125ÿ049ÿ856 imdb_fb5.fdb
+P129DONE (p129b) 17.12.2026 21:51:10,12

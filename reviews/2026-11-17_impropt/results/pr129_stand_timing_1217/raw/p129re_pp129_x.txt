@@ -1,0 +1,17 @@
+12244.sql rows -1 arithmetic exception, numeric overflow, or string truncation -string right trunc plan e16441cf times 1.201
+14602.sql rows 100 fed41e1c plan cd844cda times 4.996 3.118 3.136
+14668.sql rows 100 e3b7abf6 plan 01d5dac9 times 2.675 2.599 2.512
+14670.sql rows 100 591e2dbf plan cd8067af times 2.326 2.629 2.671
+14763.sql rows 10 74fa18d6 plan 8fd584d0 times 0.541 0.447 0.465
+14804.sql rows 267193 10c44f36 plan 5f6d789b times 3.176 3.089 3.091
+14825.sql rows 267193 1607db17 plan ffd42c6c times 5.193 5.067 5.001
+15128.sql rows 231911 9a0261cc plan 698afb12 times 3.120 3.056 3.200
+15132.sql rows 10 c769aefa plan b6428b8d times 1.282 1.206 1.193
+15348.sql rows 10 71b22513 plan 3a43e4a1 times 0.532 0.547 0.526
+16482.sql rows 10 7ed4fef2 plan 9f381711 times 0.541 0.536 0.557
+17041.sql rows 101883 3481ad35 plan 74844db9 times 2.282 2.339 2.338
+20654.sql rows 20 e9fe5144 plan fe1cc091 times 31.408 34.599 47.979
+20662.sql rows 20 a67baa4a plan fef01d0f times 67.237 62.765 66.960
+17562.sql rows 10 eabcb49a plan 9d914a62 times 0.910 0.764 0.680
+17626.sql rows 10 707c63b4 plan fa3d995f times 0.805 0.762 0.786
+18078.sql rows 10 eabcb49a plan 9d914a62 times 0.727 0.748 0.840

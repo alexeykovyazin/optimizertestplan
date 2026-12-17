@@ -1,0 +1,301 @@
+9660.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 01386918 times 60.036
+137.sql rows 13 692eee71 plan 56611588 times 0.770 0.682 0.682
+394.sql rows 10 9e3a664f plan cebe5bb6 times 0.512 0.530 0.514
+528.sql rows -1 operation was cancelled -Attachment level timeout expired. plan c9e3d0c0 times 60.006
+694.sql rows -1 operation was cancelled -Attachment level timeout expired. plan c0beec10 times 60.023
+741.sql rows -1 operation was cancelled -Attachment level timeout expired. plan dc3a37b9 times 60.056
+802.sql rows 33 2fc5ef87 plan 82d5b396 times 0.432 0.296 0.298
+897.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 8cb7ffd9 times 60.005
+1141.sql rows 100 2b6a3afd plan 7e280602 times 2.594 2.522 2.499
+1222.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 82d867a2 times 60.010
+1431.sql rows 955 82cd40ef plan 0de2517d times 1.941 2.109 2.183
+1452.sql rows 10 27ea0a20 plan c5916848 times 1.524 1.092 1.076
+1480.sql rows 10 29337749 plan c315676d times 3.089 3.418 3.082
+1633.sql rows 50 5608e6d6 plan 1c5a4eb1 times 0.939 0.700 0.684
+1683.sql rows 20 e85a4378 plan 905628d2 times 4.859 4.651 4.631
+2011.sql rows 10 f1847055 plan 85b4f88c times 0.476 0.447 0.453
+2044.sql rows 491 86b668af plan b484e59b times 1.167 1.164 1.177
+2082.sql rows 4 1dec55ee plan 21586672 times 0.087 0.085 0.090
+2165.sql rows 70184 19838e00 plan 5565a6f1 times 4.932 5.026 4.922
+2293.sql rows 39 f80a4fd7 plan a759ebd1 times 10.801 11.553 11.000
+2307.sql rows 20 cebee3e9 plan 422f72b0 times 0.181 0.182 0.190
+2628.sql rows 550 0f34cd60 plan c787b373 times 0.153 0.152 0.158
+2737.sql rows 4916 b8680faa plan 591d5738 times 6.927 6.973 7.381
+2843.sql rows 875 0f342b1c plan 5d094747 times 1.332 1.220 1.228
+2847.sql rows 10 27285702 plan 6b88ce1e times 9.712 10.038 9.776
+2997.sql rows 2688 5fd97566 plan 5c1177d1 times 0.293 0.292 0.313
+3006.sql rows 100 ab48149f plan 4337df23 times 0.214 0.211 0.211
+3090.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 67d9c1d8 times 60.063
+3156.sql rows 26 5e23babc plan 41f00253 times 5.789 5.685 5.686
+3162.sql rows -1 operation was cancelled -Attachment level timeout expired. plan ca652914 times 60.009
+3269.sql rows 10 7f57e162 plan 5878f6e0 times 1.089 0.942 0.958
+3279.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 5da21820 times 75.590
+3309.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 863f9623 times 60.040
+3411.sql rows 10 347d9dcf plan 2bdb0aa8 times 2.834 2.929 3.632
+3813.sql rows 10 e51a94ee plan c4c7dfb8 times 2.909 2.830 2.671
+4072.sql rows 50 15adbbb6 plan 40f77f78 times 1.400 0.291 0.278
+4697.sql rows 100 03824a53 plan dd242bcd times 0.396 0.305 0.312
+4807.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 99af84c0 times 60.054
+4969.sql rows -1 operation was cancelled -Attachment level timeout expired. plan ad79fe25 times 60.033
+4983.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 1350d833 times 60.011
+5018.sql rows 10 1e723d01 plan 5d5d0096 times 0.428 0.482 0.526
+5134.sql rows 100 5e940bd2 plan dac8f0fb times 2.797 2.853 2.830
+5181.sql rows 3620 d750b304 plan e91ed94b times 1.060 1.128 0.917
+5424.sql rows 20 bfd59a23 plan 6a851c87 times 1.089 1.033 0.935
+5648.sql rows 12 348bb527 plan 69d1a930 times 0.115 0.119 0.116
+5691.sql rows 49 eba769ba plan 4cd6a3d9 times 0.253 0.247 0.246
+5841.sql rows -1 operation was cancelled -Attachment level timeout expired. plan d8bc2f04 times 60.174
+5912.sql rows 64927 7f00e658 plan a1d73110 times 4.216 4.175 4.310
+5986.sql rows -1 operation was cancelled -Attachment level timeout expired. plan f2823d44 times 60.024
+6086.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 0ac30676 times 60.046
+6088.sql rows 246 a552b95b plan 2a56f2e0 times 0.048 0.046 0.046
+6243.sql rows -1 operation was cancelled -Attachment level timeout expired. plan b67d4a69 times 60.034
+6262.sql rows 5010 ea3b2c83 plan 9bef1357 times 6.594 6.399 6.449
+6294.sql rows 36 c663177c plan 50cbcc87 times 0.301 0.300 0.311
+6332.sql rows 10 1eca70ec plan a8d59cc7 times 1.902 1.792 1.827
+6360.sql rows 48964 29ee87fe plan 06860161 times 3.461 3.331 3.405
+6655.sql rows 5 c3d311e3 plan 0bd78f65 times 3.023 2.854 2.426
+6710.sql rows 1068772 eb2118a4 plan 14383bd7 times 37.452 38.339 38.405
+6779.sql rows 10 df4a37de plan cbec14d2 times 0.443 0.371 0.462
+6799.sql rows 20 cb2b85f7 plan ea0349e1 times 0.170 0.170 0.171
+6807.sql rows 10 605a66b4 plan a0afea86 times 18.267 18.023 19.485
+6812.sql rows 10 c3a1d71b plan 0f967c45 times 48.102 48.735 49.027
+7034.sql rows 10 314139d6 plan 675d54e2 times 2.647 2.666 2.632
+7046.sql rows 10 b3c8c295 plan a81309ae times 0.124 0.124 0.123
+7053.sql rows 10 a38e692b plan 84973584 times 1.093 1.071 1.103
+7062.sql rows 12 0c1df01a plan 9b4d4ee5 times 1.329 1.352 1.342
+7095.sql rows 10 2ab7ade2 plan c5588fd9 times 0.123 0.085 0.082
+7916.sql rows 50 f161d2f7 plan a475734b times 3.347 3.637 3.586
+7954.sql rows -1 operation was cancelled -Attachment level timeout expired. plan bd603e63 times 60.010
+8081.sql rows 10 aa59090b plan 281f49db times 3.496 3.647 3.394
+8170.sql rows 26 d560579a plan 343fb761 times 0.640 0.651 0.649
+8199.sql rows 2709 0c7f1f58 plan 2b9bf1c1 times 0.714 0.682 0.671
+8229.sql rows 20 89612a67 plan 240f7422 times 0.486 0.322 0.318
+8309.sql rows 920 52996f4f plan 791a1fbc times 2.211 1.948 2.225
+8554.sql rows 0 d7517139 plan 6dae8b50 times 0.048 0.051 0.047
+8592.sql rows -1 operation was cancelled -Attachment level timeout expired. plan a1062e87 times 60.007
+8623.sql rows 50 a9a50d49 plan 3beb1ea7 times 0.767 0.829 0.788
+8759.sql rows 10 40a1f0f3 plan d9615fe7 times 2.303 2.183 2.180
+8925.sql rows 3 b84b8a59 plan ebd30fa2 times 5.248 5.096 5.091
+8933.sql rows 10 1df8d9fd plan 4a8c4abb times 1.775 1.703 1.779
+8956.sql rows 20 26332f88 plan 2cf0820f times 0.219 0.223 0.223
+9027.sql rows 16617 ed1547eb plan 24b0855f times 0.802 0.782 0.777
+9190.sql rows 1 9c273dd2 plan 7de35bcd times 0.277 0.278 0.272
+9206.sql rows 47616 b5ad2f2e plan b0daf0fd times 2.747 2.745 2.769
+9289.sql rows 2105 1d4bf0fc plan 5c031fd2 times 0.643 0.543 0.544
+9519.sql rows 100 c2ed5700 plan 99854868 times 0.337 0.346 0.336
+9574.sql rows 100 de06d562 plan 24f319d5 times 2.093 1.974 1.935
+10029.sql rows 6 6a7b7d14 plan 60ca3409 times 0.216 0.223 0.231
+10099.sql rows 6 2484b8ea plan fcdfb72a times 0.969 0.919 0.891
+10127.sql rows 10 1d70845a plan 4aa51898 times 2.714 2.449 2.317
+10209.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 83d7cfb6 times 60.005
+10227.sql rows 10 346ca920 plan 4a463ef3 times 1.884 1.777 1.672
+10311.sql rows 100 6e452bdc plan 750c9b46 times 5.075 5.153 4.905
+10427.sql rows 8249 d453ff89 plan 75311bef times 0.365 0.341 0.336
+10499.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 2e3fa05f times 60.010
+10634.sql rows 100 982cd7ec plan b5e481ae times 1.294 1.271 1.271
+10650.sql rows 10 cfd0de62 plan 38790a95 times 12.674 12.474 13.621
+10768.sql rows 65122 432ef1f3 plan 9cafe007 times 3.241 3.250 3.112
+10875.sql rows 267193 07cd47f0 plan 59937936 times 4.438 4.476 4.469
+10895.sql rows 100 bccc36d5 plan 8ec8f113 times 0.219 0.202 0.200
+10899.sql rows 8249 088a8921 plan 99a8d965 times 0.317 0.333 0.320
+10952.sql rows 100 b7ad3182 plan d1297cad times 9.056 8.828 9.442
+10976.sql rows -1 operation was cancelled -Attachment level timeout expired. plan a41aa0b3 times 60.009
+11165.sql rows 100 06427eb5 plan a85bffeb times 1.642 1.377 1.465
+11383.sql rows 60342 fe59f2b7 plan 99b33e5f times 2.078 2.037 2.005
+11470.sql rows 6 15df81f4 plan ef073c8a times 0.097 0.090 0.093
+11566.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 2885b7e8 times 60.003
+11575.sql rows 100 565f7733 plan d96f3332 times 1.410 1.224 1.207
+11588.sql rows -1 operation was cancelled -Attachment level timeout expired. plan e1045e84 times 60.048
+11677.sql rows 267193 8d6d70b7 plan 4d1862ae times 5.815 5.912 6.847
+11721.sql rows -1 operation was cancelled -Attachment level timeout expired. plan ead96ab3 times 60.756
+11799.sql rows 3232 6f0cc996 plan e890524a times 0.608 0.578 0.575
+12002.sql rows 1 d943e0a7 plan aa1e0730 times 1.439 0.319 0.393
+12184.sql rows 6 94fb1683 plan 93fe6c95 times 4.143 2.110 2.056
+12244.sql rows -1 arithmetic exception, numeric overflow, or string truncation -string right trunc plan e16441cf times 1.180
+12273.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 88caa9a2 times 60.037
+12317.sql rows -1 operation was cancelled -Attachment level timeout expired. plan ced3fff1 times 60.035
+12393.sql rows 100 6f33188d plan 703be94c times 3.713 3.829 3.456
+12422.sql rows 10 576240d6 plan 4b9c1f41 times 17.707 17.231 16.803
+12507.sql rows 267193 a2c7acf4 plan 46449edd times 4.339 4.345 4.485
+12523.sql rows 6 3c17e2ff plan 7e99ab3e times 1.389 1.175 1.173
+12629.sql rows 10 4c502d77 plan fcab35f3 times 14.505 14.077 13.931
+12709.sql rows 13 7ddc10f8 plan 1a6d4dc3 times 0.677 0.658 0.618
+12866.sql rows 100 d8815a91 plan 3bc3196c times 2.195 1.738 1.819
+12899.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 9e015b6c times 60.045
+13129.sql rows 6 091cf05e plan 3776d0ff times 0.292 0.291 0.288
+13147.sql rows 100 e948c21b plan 8167d55d times 0.114 0.073 0.090
+13308.sql rows 267193 0d5b3ca9 plan a70fbb4a times 5.297 5.130 5.193
+13385.sql rows 100 3723d27e plan c388067b times 0.856 0.832 0.846
+13390.sql rows 100 2ea86ed6 plan f60f6688 times 23.818 24.566 24.454
+13467.sql rows 30 c43ef8d0 plan 809a986e times 2.198 1.992 1.993
+13489.sql rows 100 c9243929 plan 7af74019 times 1.605 1.566 1.556
+13502.sql rows 6 62711605 plan ac6204f7 times 0.596 0.110 0.111
+13658.sql rows 100 d07fc29a plan 868f4166 times 0.590 0.141 0.142
+13701.sql rows 6 5f56411d plan 1797cc76 times 0.134 0.135 0.133
+13706.sql rows 51409 b2b55662 plan 553abd2c times 0.792 0.980 0.900
+13736.sql rows -1 operation was cancelled -Attachment level timeout expired. plan eb830ba8 times 60.704
+14030.sql rows 267193 3c2bf0eb plan fe376914 times 6.175 5.696 7.530
+14061.sql rows 100 e30a03da plan 5a3f04a7 times 3.875 2.607 2.619
+14062.sql rows 1 4e7c357d plan e89225ce times 2.907 1.434 1.491
+14246.sql rows 10 fd4de537 plan 1c6e0221 times 2.889 3.216 3.195
+14383.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 8607d600 times 60.047
+14602.sql rows 100 fed41e1c plan cd844cda times 4.663 4.371 5.684
+14668.sql rows 100 e3b7abf6 plan 01d5dac9 times 3.641 3.252 3.355
+14670.sql rows 100 591e2dbf plan cd8067af times 3.397 3.309 3.168
+14763.sql rows 10 74fa18d6 plan 8fd584d0 times 0.604 0.555 0.572
+14804.sql rows 267193 10c44f36 plan 5f6d789b times 4.782 4.688 4.091
+14825.sql rows 267193 1607db17 plan ffd42c6c times 8.141 8.092 6.744
+14848.sql rows 390732 72de8bcd plan 9ce21a8b times 11.047 9.686 9.930
+14914.sql rows 100 4497bdf3 plan c8f161b2 times 0.181 0.135 0.125
+14930.sql rows 1 c94d0ce8 plan 93d3ef99 times 0.304 0.261 0.241
+15024.sql rows 10 a01b61ae plan 1a0425b6 times 0.216 0.300 0.339
+15043.sql rows 10 ef86da0d plan bec0992a times 0.951 0.717 0.811
+15128.sql rows 231911 9a0261cc plan 698afb12 times 4.742 4.723 4.679
+15132.sql rows 10 c769aefa plan b6428b8d times 1.966 2.001 2.002
+15177.sql rows 10 6a2e4ee0 plan 36c19018 times 0.794 0.759 0.727
+15188.sql rows 10 99d212da plan 217d9c51 times 1.865 1.589 1.394
+15253.sql rows 10 eabcb49a plan 9d914a62 times 0.651 0.695 0.635
+15348.sql rows 10 71b22513 plan 3a43e4a1 times 0.758 0.787 0.789
+15352.sql rows 10 71b22513 plan 3a43e4a1 times 0.798 0.777 0.804
+15412.sql rows 10 86806f96 plan 1a0425b6 times 0.292 0.206 0.235
+15413.sql rows 10 eabcb49a plan 9d914a62 times 0.789 0.656 0.721
+15528.sql rows 10 788bb1ec plan 1fbf93ad times 0.530 0.476 0.418
+15708.sql rows 10 a0413958 plan 1a0425b6 times 0.191 0.213 0.273
+15734.sql rows 10 a15a5a1f plan 1a0425b6 times 0.226 0.298 0.278
+15753.sql rows 10 3c40b0d8 plan 5ebe061f times 0.865 0.713 0.723
+15837.sql rows 10 d35891c8 plan a0c31cf8 times 0.240 0.111 0.096
+15840.sql rows 10 d11fac4f plan 1c8d11fb times 1.361 1.297 1.457
+15941.sql rows 10 48d57eff plan 36c19018 times 1.021 0.584 0.558
+16104.sql rows 10 4952b285 plan 7a490447 times 0.212 0.217 0.233
+16108.sql rows 10 9b913d65 plan 38c370b8 times 1.260 1.002 1.321
+16182.sql rows 10 8ed90600 plan a3e8591f times 0.059 0.060 0.037
+16289.sql rows 10 eabcb49a plan 9d914a62 times 0.681 0.674 0.776
+16355.sql rows 10 f1f67c1f plan f8ddd9de times 0.809 0.763 0.688
+16406.sql rows 10 ef86da0d plan bec0992a times 0.724 0.586 0.537
+16407.sql rows 101563 d726e9d3 plan 51d5736d times 2.861 2.967 3.209
+16482.sql rows 10 7ed4fef2 plan 9f381711 times 0.837 0.904 0.847
+16487.sql rows 10 7811d4f7 plan 1a0425b6 times 0.269 0.300 0.346
+16512.sql rows 10 7ed4fef2 plan 9f381711 times 0.685 0.570 0.690
+16540.sql rows 10 6e41c7fc plan 0b8bdf91 times 1.209 1.333 1.339
+16617.sql rows 10 99d212da plan 217d9c51 times 1.867 1.594 1.547
+16661.sql rows 10 3f0975c1 plan 7a490447 times 0.281 0.314 0.274
+16732.sql rows 10 704afbd4 plan 32bdc897 times 0.817 0.706 0.628
+16989.sql rows 10 f0ef65ab plan 6b96a4b8 times 0.634 0.834 0.743
+17041.sql rows 101883 3481ad35 plan 74844db9 times 3.395 3.592 3.481
+17089.sql rows 10 99d212da plan 217d9c51 times 1.512 1.473 1.458
+17181.sql rows 10 d11fac4f plan 5607bb1c times 1.891 1.262 1.516
+17344.sql rows 10 ee359a90 plan 11a51b27 times 0.268 0.318 0.241
+17548.sql rows 10 ed695af4 plan b2cb306a times 0.259 0.335 0.338
+17562.sql rows 10 eabcb49a plan 9d914a62 times 0.671 0.578 0.835
+17626.sql rows 10 707c63b4 plan fa3d995f times 0.622 0.809 0.825
+17827.sql rows 10 cce185b8 plan 7a490447 times 0.223 0.210 0.199
+17920.sql rows 10 8bdbdc2c plan 7a490447 times 0.294 0.238 0.293
+18049.sql rows 10 ddecf287 plan 9d914a62 times 0.888 0.689 0.774
+18078.sql rows 10 eabcb49a plan 9d914a62 times 0.782 0.552 0.617
+18229.sql rows 10 d3da9b2c plan 8b5d1bc0 times 1.732 2.001 1.667
+18318.sql rows 10 d3e5aab7 plan 1a0425b6 times 0.259 0.241 0.279
+18387.sql rows 10 59bdcecc plan 7a490447 times 0.303 0.294 0.303
+18477.sql rows 10 fbd582a8 plan d633596f times 0.267 0.292 0.203
+18484.sql rows 10 c3118488 plan 1a0425b6 times 0.195 0.255 0.229
+18493.sql rows 10 32ed00e5 plan 4eb85284 times 1.541 1.483 1.417
+18566.sql rows 10 99d212da plan 217d9c51 times 1.472 1.242 1.549
+18575.sql rows 100 42457bb0 plan 21ede691 times 1.799 1.736 2.044
+18580.sql rows 10 99d212da plan c1c75621 times 0.044 0.044 0.060
+18659.sql rows 10 995f3d4b plan 59aa2a27 times 0.968 0.717 0.786
+19096.sql rows 10 cb169903 plan 1a0425b6 times 0.315 0.237 0.317
+19101.sql rows 10 d3e5aab7 plan 1a0425b6 times 0.266 0.269 0.240
+19215.sql rows 10 92e1a275 plan 7a490447 times 0.328 0.344 0.338
+19290.sql rows 10 2faa8556 plan 4dfda9c8 times 1.003 0.734 0.730
+19329.sql rows 0 d7517139 plan 32458275 times 0.005 0.003 0.003
+19421.sql rows 10 4676e3d8 plan 1a0425b6 times 0.422 0.254 0.325
+19510.sql rows 10 f0a90add plan 1a0425b6 times 0.329 0.320 0.320
+19621.sql rows 10 19114cba plan 3c035d47 times 1.614 1.407 1.273
+19812.sql rows 10 71969e08 plan 4db01085 times 1.252 1.381 1.271
+19838.sql rows 10 a01b61ae plan 1a0425b6 times 0.285 0.321 0.307
+19954.sql rows 10 74e4742a plan 1a0425b6 times 0.326 0.305 0.307
+20057.sql rows -1 operation was cancelled -Attachment level timeout expired. plan a7287c79 times 60.043
+20116.sql rows 0 d7517139 plan 2f5a1571 times 2.132 2.233 2.042
+20117.sql rows 9 4d791b28 plan a6cb2b59 times 0.486 0.463 0.514
+20227.sql rows -1 operation was cancelled -Attachment level timeout expired. plan cb242e3e times 60.018
+20389.sql rows 0 d7517139 plan 47b0d084 times 0.075 0.077 0.071
+20482.sql rows 14 58935fe0 plan 8482cd78 times 7.310 8.656 7.637
+20635.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 64b23c86 times 60.036
+20654.sql rows 20 e9fe5144 plan fe1cc091 times 42.042 42.517 45.308
+20662.sql rows -1 operation was cancelled -Attachment level timeout expired. plan fef01d0f times 60.113
+20774.sql rows -1 operation was cancelled -Attachment level timeout expired. plan a367d209 times 60.049
+21241.sql rows -1 operation was cancelled -Attachment level timeout expired. plan acbcc276 times 60.003
+21346.sql rows 44 774edfa7 plan f6b22657 times 2.233 2.200 1.668
+21435.sql rows 7 47d3f4bf plan 12a4b169 times 14.180 14.871 14.027
+21455.sql rows 50 b0c08e87 plan 199eb371 times 0.441 0.432 0.433
+21477.sql rows 10 de97e4f5 plan 886f09b0 times 2.212 2.045 2.025
+21530.sql rows 10 1956c111 plan 00db7610 times 3.046 2.982 2.979
+21645.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 3805275d times 60.042
+21732.sql rows 1287 19440c99 plan f290242b times 46.100 45.758 45.045
+22271.sql rows 20297 ebc6371a plan 4e8cafd3 times 2.349 1.888 1.721
+22488.sql rows -1 operation was cancelled -Attachment level timeout expired. plan a9cf0e0b times 60.187
+22570.sql rows -1 operation was cancelled -Attachment level timeout expired. plan a58cd25c times 60.007
+22863.sql rows -1 operation was cancelled -Attachment level timeout expired. plan e74d5ce5 times 60.004
+23276.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 7b1b93d9 times 60.002
+23413.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 22a7455f times 60.096
+23544.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 3ee500a7 times 60.002
+23824.sql rows 20 639a2395 plan 4d2e2698 times 1.378 1.230 1.245
+23928.sql rows 10 9ca4ca84 plan bee2fdf6 times 0.286 0.235 0.244
+24454.sql rows -1 operation was cancelled -Attachment level timeout expired. plan d70e6555 times 60.030
+24553.sql rows 10 4182e5fb plan ee2dba20 times 3.823 3.941 4.090
+24856.sql rows 0 d7517139 plan 5b17a042 times 0.232 0.242 0.234
+24903.sql rows -1 operation was cancelled -Attachment level timeout expired. plan a9d3639b times 60.641
+25018.sql rows 50 4a0d9c92 plan 80320044 times 5.443 4.316 4.825
+25073.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 2b1f24db times 60.058
+25507.sql rows 4891 6346887f plan 36f9c66e times 1.318 0.779 0.784
+25848.sql rows 58941 17d717ec plan 14a32f9b times 38.884 36.848 35.923
+25928.sql rows 222 0cd82ea5 plan 61bb3c36 times 2.373 2.060 1.946
+26033.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 938effe8 times 60.003
+26185.sql rows 150 6f213fb7 plan 3a96ba56 times 2.491 1.823 1.825
+26261.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 64b145c7 times 60.774
+26407.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 2b3711b7 times 60.683
+26478.sql rows 8410 08dbfcac plan a3ebdd31 times 1.666 1.212 1.224
+26507.sql rows -1 operation was cancelled -Attachment level timeout expired. plan afa8803b times 60.968
+26597.sql rows 202071 67d31047 plan efbedaa6 times 7.437 6.654 6.142
+26618.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 5086eabf times 60.015
+26676.sql rows 32833 b73d7887 plan e24374bc times 15.414 11.259 12.388
+26918.sql rows -1 operation was cancelled -Attachment level timeout expired. plan f870ed8d times 58.255 60.716
+26992.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 79522c62 times 60.576
+27242.sql rows -1 operation was cancelled -Attachment level timeout expired. plan a917e516 times 60.007
+27835.sql rows -1 operation was cancelled -Attachment level timeout expired. plan b99d5c73 times 60.113
+27843.sql rows 10 e561d3b5 plan 341ed306 times 0.937 0.597 0.608
+27981.sql rows 20 220615b7 plan 95f6fa35 times 0.068 0.052 0.053
+28201.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 666805da times 60.738
+28534.sql rows -1 operation was cancelled -Attachment level timeout expired. plan b5af2f0e times 60.006
+28626.sql rows 11 475fc7cf plan bb24a1f1 times 7.258 6.064 6.693
+29091.sql rows 1 7cf5b50f plan 4ff8d669 times 20.609 14.930 14.340
+29165.sql rows 10 1878a254 plan 97941e76 times 10.740 10.297 9.798
+29214.sql rows 50 c9dadc26 plan d539e0a2 times 24.083 23.977 22.987
+29253.sql rows -1 operation was cancelled -Attachment level timeout expired. plan ba474094 times 60.006
+29385.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 0ba8ac12 times 60.644
+29517.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 3b7396f9 times 60.003
+29700.sql rows -1 operation was cancelled -Attachment level timeout expired. plan c72686d0 times 60.061
+29799.sql rows 10 2ce440ac plan 5e6184d3 times 6.570 5.101 5.031
+29991.sql rows -1 operation was cancelled -Attachment level timeout expired. plan d8e477bb times 60.641
+30151.sql rows 20 8d1c7da6 plan adf33812 times 1.947 1.931 1.927
+30462.sql rows -1 operation was cancelled -Attachment level timeout expired. plan be1b3499 times 60.003
+31177.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 63693f85 times 60.203
+31253.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 60fc4d38 times 60.028
+31347.sql rows 10 6983dfba plan 55b512a1 times 2.023 1.914 1.897
+31459.sql rows 5211 88d1245e plan b19f6fc1 times 3.706 3.481 3.495
+32009.sql rows -1 operation was cancelled -Attachment level timeout expired. plan 2d03d5d1 times 60.004
+32228.sql rows 12072 354511ad plan 0282e8c2 times 1.246 1.216 1.211
+32459.sql rows 10 0aadc237 plan da155911 times 2.269 2.235 2.227
+32550.sql rows 10 4596d067 plan 62758563 times 2.339 1.115 1.070
+32674.sql rows 1440 aa1774da plan ca62112a times 0.479 0.498 0.474
+32792.sql rows 30 ed1a6bac plan 2af8f908 times 57.662 54.622 54.474
+33224.sql rows 20 f9a6e8ae plan 89d22524 times 0.097 0.077 0.079
+33306.sql rows -1 operation was cancelled -Attachment level timeout expired. plan e782902c times 60.059
+33388.sql rows -1 operation was cancelled -Attachment level timeout expired. plan f80de4af times 60.469
+34097.sql rows -1 operation was cancelled -Attachment level timeout expired. plan fa3895ac times 60.009
+34102.sql rows 20 73eb9f0c plan 06d97dd3 times 0.599 0.203 0.207
+34305.sql rows 20 e72f087d plan a496f17c times 0.165 0.162 0.163
+34497.sql rows 10 9c5b3329 plan 377be74b times 1.286 0.852 0.882
+34670.sql rows -1 operation was cancelled -Attachment level timeout expired. plan f332a1fd times 60.000
+34831.sql rows 1740 170019c3 plan a8c1a860 times 33.572 34.414 33.812
+34915.sql rows 0 d7517139 plan b4c37849 times 1.010 0.947 0.943
