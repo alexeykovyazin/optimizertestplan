@@ -1,5 +1,5 @@
 -- Test 124: a special join with a raised leading part - a table that takes the key of its index scan
--- from a river (the note 4.128).
+-- from a river (the note 4.129).
 --
 -- Five small tables T1 - T5 (7 - 12 rows, with NULLs and with keys that have no pair), the data of the
 -- test 123. The alias "tstrv25" has SubQueryConversion = true and SpecialJoinOrderByCost = true.
