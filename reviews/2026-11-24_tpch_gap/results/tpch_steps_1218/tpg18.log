@@ -1,0 +1,24 @@
+start 18.12.2026 20:11:07,14
+swapped to tp0 all round 1 20:11:21,50
+tp0 all round 1 done 20:13:15,88
+swapped to tp4 all round 1 20:13:30,13
+tp4 all round 1 done 20:15:09,39
+swapped to tp4 all round 2 20:15:23,60
+tp4 all round 2 done 20:17:04,28
+swapped to tp0 all round 2 20:17:18,53
+tp0 all round 2 done 20:19:13,10
+swapped to tp0 all round 3 20:19:27,38
+tp0 all round 3 done 20:21:23,21
+swapped to tp4 all round 3 20:21:37,49
+tp4 all round 3 done 20:23:16,71
+swapped to tp4 all_dp round 1 20:23:30,93
+tp4 all_dp round 1 done 20:25:06,15
+swapped to tp4 all_dp round 2 20:25:20,38
+tp4 all_dp round 2 done 20:26:54,42
+swapped to tp4 all_dp round 3 20:27:08,63
+tp4 all_dp round 3 done 20:28:44,21
+        STATE              : 1  STOPPED 
+RESTORED f2
+RESTORED conf
+11.12.2026  10:57    10ÿ125ÿ049ÿ856 imdb_fb5.fdb
+TPG18DONE 18.12.2026 20:29:05,69
