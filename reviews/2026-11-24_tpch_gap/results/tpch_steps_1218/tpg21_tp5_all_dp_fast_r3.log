@@ -1,0 +1,61 @@
+keeper connection is open
+trace session 1 is started by fbtracemgr
+=== hash_imdb_ab db=E:/fbdata/impropt_work/TPCH_SF1_FB5.FDB warmup=1 reps=1 watchdog=300s корпус=19
+[tpch_01] prepare: ok 43.5ms
+[tpch_01] warmup: ok 6606.9ms
+[tpch_01] rep1: ok 5957.2ms rows=4 MISMATCH trace_ms=5903 fetches=6260455 reads=0
+[tpch_02] prepare: ok 28.4ms
+[tpch_02] warmup: ok 164.7ms
+[tpch_02] rep1: ok 88.0ms rows=495 MISMATCH trace_ms=62 fetches=265968 reads=0
+[tpch_03] prepare: ok 24.0ms
+[tpch_03] warmup: ok 1378.6ms
+[tpch_03] rep1: ok 1213.6ms rows=11626 MISMATCH trace_ms=953 fetches=2951741 reads=0
+[tpch_04] prepare: ok 22.8ms
+[tpch_04] warmup: ok 590.4ms
+[tpch_04] rep1: ok 511.2ms rows=5 MISMATCH trace_ms=481 fetches=1913522 reads=0
+[tpch_05] prepare: ok 29.1ms
+[tpch_05] warmup: ok 622.0ms
+[tpch_05] rep1: ok 730.6ms rows=5 MISMATCH trace_ms=702 fetches=2125946 reads=0
+[tpch_06] prepare: ok 21.1ms
+[tpch_06] warmup: ok 1244.0ms
+[tpch_06] rep1: ok 1192.0ms rows=1 MISMATCH trace_ms=1169 fetches=6260455 reads=0
+[tpch_07] prepare: ok 26.1ms
+[tpch_07] warmup: ok 1175.1ms
+[tpch_07] rep1: ok 1121.4ms rows=4 MISMATCH trace_ms=1098 fetches=2747679 reads=0
+[tpch_08] prepare: ok 24.8ms
+[tpch_08] warmup: ok 925.7ms
+[tpch_08] rep1: ok 919.7ms rows=2 MISMATCH trace_ms=894 fetches=2713676 reads=0
+[tpch_09] prepare: ok 28.9ms
+[tpch_09] warmup: ok 3138.4ms
+[tpch_09] rep1: ok 3198.2ms rows=175 MISMATCH trace_ms=3136 fetches=9431292 reads=0
+[tpch_10] prepare: ok 27.2ms
+[tpch_10] warmup: ok 1799.2ms
+[tpch_10] rep1: ok 1801.2ms rows=37633 MISMATCH trace_ms=803 fetches=2209197 reads=0
+[tpch_11] prepare: ok 27.9ms
+[tpch_11] warmup: ok 720.5ms
+[tpch_11] rep1: ok 570.9ms rows=839 MISMATCH trace_ms=533 fetches=1700389 reads=0
+[tpch_12] prepare: ok 26.3ms
+[tpch_12] warmup: ok 2005.7ms
+[tpch_12] rep1: ok 1997.1ms rows=2 MISMATCH trace_ms=1969 fetches=6396952 reads=0
+[tpch_13] prepare: ok 25.0ms
+[tpch_13] warmup: ok 1953.6ms
+[tpch_13] rep1: ok 1788.6ms rows=42 MISMATCH trace_ms=1764 fetches=1718606 reads=0
+[tpch_14] prepare: ok 23.0ms
+[tpch_14] warmup: ok 1262.1ms
+[tpch_14] rep1: ok 1222.4ms rows=1 MISMATCH trace_ms=1195 fetches=6469932 reads=0
+[tpch_15] prepare: ok 24.2ms
+[tpch_15] warmup: ok 2348.6ms
+[tpch_15] rep1: ok 2342.4ms rows=1 MISMATCH trace_ms=2317 fetches=12520915 reads=0
+[tpch_16] prepare: ok 26.8ms
+[tpch_16] warmup: ok 871.9ms
+[tpch_16] rep1: ok 853.2ms rows=18150 MISMATCH trace_ms=683 fetches=1264810 reads=0
+[tpch_18] prepare: ok 28.4ms
+[tpch_18] warmup: ok 2026.3ms
+[tpch_18] rep1: ok 1887.9ms rows=10 MISMATCH trace_ms=1860 fetches=7820739 reads=0
+[tpch_19] prepare: ok 24.3ms
+[tpch_19] warmup: ok 2574.4ms
+[tpch_19] rep1: ok 1903.8ms rows=1 MISMATCH trace_ms=1871 fetches=6469932 reads=0
+[tpch_21] prepare: ok 29.1ms
+[tpch_21] warmup: ok 2705.9ms
+[tpch_21] rep1: ok 2908.5ms rows=399 MISMATCH trace_ms=2880 fetches=8289413 reads=0
+=== done
