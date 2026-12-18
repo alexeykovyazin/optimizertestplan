@@ -1,0 +1,3 @@
+20662.sql rows 20 a67baa4a plan fef01d0f times 42.448 42.117
+20654.sql rows 20 e9fe5144 plan fe1cc091 times 29.994 31.547
+14602.sql rows 100 fed41e1c plan cd844cda times 3.299 3.132
