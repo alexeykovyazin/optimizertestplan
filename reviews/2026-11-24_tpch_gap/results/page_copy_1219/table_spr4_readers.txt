@@ -1,0 +1,12 @@
+Several connections run the same query at the same time (script mr.py). spr0 = page copy off, spr4 = page copy on.
+Average time of one execution, ms, 3 executions per connection. Rounds 1 and 2 ran while the stand was disturbed.
+| query | connections | spr0, rounds 1-4 | spr4, rounds 1-4 | spr0 best | spr4 best | % | queries per second spr0 -> spr4 |
+|---|---|---|---|---|---|---|---|
+| scan | 1 | 1844 1802 1471 1205 | 1028 963 760 1036 | 1205 | 760 | -37 | 0.8 -> 1.3 |
+| scan | 2 | 1668 1684 1486 1638 | 1141 1197 921 1022 | 1486 | 921 | -38 | 1.3 -> 2.2 |
+| scan | 4 | 1967 1963 1841 1953 | 1246 1325 1365 1215 | 1841 | 1215 | -34 | 2.2 -> 3.3 |
+| scan | 8 | 2922 3026 2899 2931 | 2042 1985 1835 1984 | 2899 | 1835 | -37 | 2.8 -> 4.4 |
+| index | 1 | 928 922 524 528 | 543 619 384 397 | 524 | 384 | -27 | 1.9 -> 2.6 |
+| index | 2 | 712 1062 957 994 | 565 679 657 607 | 712 | 565 | -21 | 2.8 -> 3.5 |
+| index | 4 | 945 952 852 1116 | 706 823 789 780 | 852 | 706 | -17 | 4.7 -> 5.7 |
+| index | 8 | 1291 1293 1286 1263 | 949 985 936 927 | 1263 | 927 | -27 | 6.3 -> 8.6 |

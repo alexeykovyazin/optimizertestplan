@@ -5,17 +5,21 @@ Prints the time of a full scan in the cases where every record goes the slow way
 back versions for an old snapshot, garbage collection) and where the copy is not made (few records on a page).
 Then the same for reads by index: a loop that changes a record after every record it reads (the copy is lost
 every time), a lookup that is opened once per record, an index order that does not follow the table order.
+The last part is for READ COMMITTED without READ CONSISTENCY (set ReadConsistency = 0 in firebird.conf, else the
+transaction is a READ CONSISTENCY one): the copy is dropped at every commit in the database, so a second
+connection commits as fast as it can while the reader works.
 Run it with FB_PAGE_COPY=0 (old way) and without it (page copy) and compare the times."""
 import os
 import subprocess
 import sys
+import threading
 import time
 
 root, dbfile = sys.argv[1], sys.argv[2]
 os.environ["FIREBIRD"] = root
 os.environ["PATH"] = root + os.pathsep + os.environ["PATH"]
 
-from firebird.driver import connect, driver_config  # noqa: E402
+from firebird.driver import connect, driver_config, tpb, Isolation  # noqa: E402
 
 driver_config.fb_client_library.value = os.path.join(root, "fbclient.dll")
 if os.path.exists(dbfile):
@@ -138,3 +142,38 @@ con.commit()
 print("half deleted, next scans    |", scan(cur, SUM))
 con.commit()
 con.close()
+
+# ------------------------------------------------- READ COMMITTED without READ CONSISTENCY, commits of others
+subprocess.run([os.path.join(root, "gfix.exe"), "-user", "SYSDBA", "-write", "async", dbfile], check=True)
+RANGE = "select count(*), sum(v) from k where id between 1 and %d plan (k index (k_pk))" % K
+rc = connect(dbfile, user="SYSDBA")
+rc.main_transaction.default_tpb = tpb(Isolation.READ_COMMITTED_RECORD_VERSION)
+rcur = rc.cursor()
+print("read committed, scan        |", scan(rcur, SUM, 5))
+print("read committed, index range |", scan(rcur, RANGE, 5))
+rc.commit()
+
+stop = threading.Event()
+commits = [0]
+
+
+def committer():
+    c = connect(dbfile, user="SYSDBA")
+    k = c.cursor()
+    while not stop.is_set():
+        k.execute("update u set v = v + 1")
+        c.commit()
+        commits[0] += 1
+    c.close()
+
+
+th = threading.Thread(target=committer)
+t0 = time.perf_counter()
+th.start()
+print("the same, with commits: scan|", scan(rcur, SUM, 5))
+print("the same, with commits: idx |", scan(rcur, RANGE, 5))
+rc.commit()
+stop.set()
+th.join()
+print("commits of the other connection per second: %d" % (commits[0] / (time.perf_counter() - t0)))
+rc.close()

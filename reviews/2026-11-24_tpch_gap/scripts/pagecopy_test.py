@@ -252,6 +252,21 @@ for mode, mode_tpb in MODES:
     rcur.execute(STATE)
     print("B | %-32s | restored      |" % mode, rcur.fetchall())
     rcon.commit()
+
+    # every record changes and commits while the cursor is open: a cursor that reads the latest
+    # committed state (READ COMMITTED without READ CONSISTENCY) must see all the other records changed
+    rcur.execute("select id, val from t")
+    got = rcur.fetchmany(30)
+    wcur.execute("update t set val = -4")
+    wcon.commit()
+    rows = got + rcur.fetchall()
+    print("B | %-32s | all changed   |" % mode, len(rows), sum(1 for _, v in rows if v == -4))
+    rcon.commit()
+    wcur.execute("update t set val = 1000")
+    wcon.commit()
+    rcur.execute(STATE)
+    print("B | %-32s | restored 2    |" % mode, rcur.fetchall())
+    rcon.commit()
     rcon.close()
 wcon.close()
 
