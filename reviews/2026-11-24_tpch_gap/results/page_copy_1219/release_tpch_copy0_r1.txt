@@ -1,0 +1,401 @@
+===== tpch_01.sql
+Select Expression
+    -> Aggregate
+        -> Sort (record length: 84, key length: 16)
+            -> Filter
+                -> Table "LINEITEM" Full Scan
+TIME tpch_01.sql rows 4 hash 4abdceb4 19.29 12.05
+STAT tpch_01.sql ms=12048 reads=0 writes=0 fetches=6260455 marks=0 rec_seq=6001215 rec_idx=0 | LINEITEM:seq=6001215,idx=0
+===== tpch_02.sql
+Sub-query
+    -> Singularity Check
+        -> Aggregate
+            -> Nested Loop Join (inner)
+                -> Filter
+                    -> Table "PARTSUPP" Access By ID
+                        -> Bitmap
+                            -> Index "PARTSUPP_PK" Range Scan (partial match: 1/2)
+                -> Filter
+                    -> Table "SUPPLIER" Access By ID
+                        -> Bitmap
+                            -> Index "SUPPLIER_PK" Unique Scan
+                -> Filter
+                    -> Table "NATION" Access By ID
+                        -> Bitmap
+                            -> Index "NATION_PK" Unique Scan
+                -> Filter
+                    -> Table "REGION" Access By ID
+                        -> Bitmap
+                            -> Index "REGION_PK" Unique Scan
+Select Expression
+    -> Sort (record length: 1312, key length: 228)
+        -> Filter
+            -> Hash Join (inner)
+                -> Hash Join (inner)
+                    -> Hash Join (inner)
+                        -> Nested Loop Join (inner)
+                            -> Filter
+                                -> Table "PART" Full Scan
+                            -> Filter
+                                -> Table "PARTSUPP" Access By ID
+                                    -> Bitmap
+                                        -> Index "PARTSUPP_PK" Range Scan (partial match: 1/2)
+                        -> Record Buffer (record length: 769)
+                            -> Table "SUPPLIER" Full Scan
+                    -> Record Buffer (record length: 129)
+                        -> Table "NATION" Full Scan
+                -> Record Buffer (record length: 129)
+                    -> Filter
+                        -> Table "REGION" Full Scan
+TIME tpch_02.sql rows 495 hash 9220f106 0.50 0.10
+STAT tpch_02.sql ms=88 reads=0 writes=0 fetches=378952 marks=0 rec_seq=210030 rec_idx=54468 | NATION:seq=25,idx=12816;PART:seq=200000,idx=0;PARTSUPP:seq=0,idx=16020;REGION:seq=5,idx=12816;SUPPLIER:seq=10000,idx=12816
+===== tpch_03.sql
+Select Expression
+    -> Sort (record length: 60, key length: 28)
+        -> Aggregate
+            -> Sort (record length: 164, key length: 24)
+                -> Filter
+                    -> Nested Loop Join (inner)
+                        -> Hash Join (inner)
+                            -> Filter
+                                -> Table "ORDERS" Full Scan
+                            -> Record Buffer (record length: 65)
+                                -> Filter
+                                    -> Table "CUSTOMER" Full Scan
+                        -> Filter
+                            -> Table "LINEITEM" Access By ID
+                                -> Bitmap
+                                    -> Index "LINEITEM_PK" Range Scan (partial match: 1/2)
+TIME tpch_03.sql rows 11626 hash d4861880 3.15 1.33
+STAT tpch_03.sql ms=1125 reads=0 writes=0 fetches=2951741 marks=0 rec_seq=1650000 rec_idx=586916 | CUSTOMER:seq=150000,idx=0;LINEITEM:seq=0,idx=586916;ORDERS:seq=1500000,idx=0
+===== tpch_04.sql
+Sub-query
+    -> Filter
+        -> Table "LINEITEM" Access By ID
+            -> Bitmap
+                -> Index "LINEITEM_PK" Range Scan (partial match: 1/2)
+Select Expression
+    -> Aggregate
+        -> Sort (record length: 100, key length: 64)
+            -> Filter
+                -> Table "ORDERS" Full Scan
+TIME tpch_04.sql rows 5 hash 37914c57 0.86 0.87
+STAT tpch_04.sql ms=866 reads=0 writes=0 fetches=1913522 marks=0 rec_seq=1500000 rec_idx=83906 | LINEITEM:seq=0,idx=83906;ORDERS:seq=1500000,idx=0
+===== tpch_05.sql
+Select Expression
+    -> Sort (record length: 148, key length: 20)
+        -> Aggregate
+            -> Sort (record length: 392, key length: 104)
+                -> Filter
+                    -> Hash Join (inner)
+                        -> Nested Loop Join (inner)
+                            -> Hash Join (inner)
+                                -> Hash Join (inner)
+                                    -> Hash Join (inner)
+                                        -> Filter
+                                            -> Table "ORDERS" Full Scan
+                                        -> Record Buffer (record length: 33)
+                                            -> Table "CUSTOMER" Full Scan
+                                    -> Record Buffer (record length: 129)
+                                        -> Table "NATION" Full Scan
+                                -> Record Buffer (record length: 129)
+                                    -> Filter
+                                        -> Table "REGION" Full Scan
+                            -> Filter
+                                -> Table "LINEITEM" Access By ID
+                                    -> Bitmap
+                                        -> Index "LINEITEM_PK" Range Scan (partial match: 1/2)
+                        -> Record Buffer (record length: 33)
+                            -> Table "SUPPLIER" Full Scan
+TIME tpch_05.sql rows 5 hash 07a8a5cf 0.99 0.97
+STAT tpch_05.sql ms=969 reads=0 writes=0 fetches=2125944 marks=0 rec_seq=1660030 rec_idx=181249 | CUSTOMER:seq=150000,idx=0;LINEITEM:seq=0,idx=181249;NATION:seq=25,idx=0;ORDERS:seq=1500000,idx=0;REGION:seq=5,idx=0;SUPPLIER:seq=10000,idx=0
+===== tpch_06.sql
+Select Expression
+    -> Aggregate
+        -> Filter
+            -> Table "LINEITEM" Full Scan
+TIME tpch_06.sql rows 1 hash 1a65d298 2.71 2.61
+STAT tpch_06.sql ms=2606 reads=0 writes=0 fetches=6260455 marks=0 rec_seq=6001215 rec_idx=0 | LINEITEM:seq=6001215,idx=0
+===== tpch_07.sql
+Select Expression
+    -> Sort (record length: 260, key length: 216)
+        -> Aggregate
+            -> Sort (record length: 400, key length: 216)
+                -> Filter
+                    -> Hash Join (inner)
+                        -> Hash Join (inner)
+                            -> Nested Loop Join (inner)
+                                -> Hash Join (inner)
+                                    -> Hash Join (inner)
+                                        -> Filter
+                                            -> Table "LINEITEM" as "SHIPPING LINEITEM" Full Scan
+                                        -> Record Buffer (record length: 33)
+                                            -> Table "SUPPLIER" as "SHIPPING SUPPLIER" Full Scan
+                                    -> Record Buffer (record length: 129)
+                                        -> Table "NATION" as "SHIPPING N1" Full Scan
+                                -> Filter
+                                    -> Table "ORDERS" as "SHIPPING ORDERS" Access By ID
+                                        -> Bitmap
+                                            -> Index "ORDERS_PK" Unique Scan
+                            -> Record Buffer (record length: 33)
+                                -> Table "CUSTOMER" as "SHIPPING CUSTOMER" Full Scan
+                        -> Record Buffer (record length: 129)
+                            -> Table "NATION" as "SHIPPING N2" Full Scan
+TIME tpch_07.sql rows 4 hash e9c4395e 7.79 7.09
+STAT tpch_07.sql ms=7091 reads=0 writes=0 fetches=13759029 marks=0 rec_seq=6161265 rec_idx=1828450 | CUSTOMER:seq=150000,idx=0;LINEITEM:seq=6001215,idx=0;NATION:seq=50,idx=0;ORDERS:seq=0,idx=1828450;SUPPLIER:seq=10000,idx=0
+===== tpch_08.sql
+Select Expression
+    -> Sort (record length: 68, key length: 8)
+        -> Aggregate
+            -> Sort (record length: 552, key length: 8)
+                -> Filter
+                    -> Hash Join (inner)
+                        -> Hash Join (inner)
+                            -> Hash Join (inner)
+                                -> Nested Loop Join (inner)
+                                    -> Hash Join (inner)
+                                        -> Hash Join (inner)
+                                            -> Hash Join (inner)
+                                                -> Filter
+                                                    -> Table "ORDERS" as "ALL_NATIONS ORDERS" Full Scan
+                                                -> Record Buffer (record length: 33)
+                                                    -> Table "CUSTOMER" as "ALL_NATIONS CUSTOMER" Full Scan
+                                            -> Record Buffer (record length: 33)
+                                                -> Table "NATION" as "ALL_NATIONS N1" Full Scan
+                                        -> Record Buffer (record length: 129)
+                                            -> Filter
+                                                -> Table "REGION" as "ALL_NATIONS REGION" Full Scan
+                                    -> Filter
+                                        -> Table "LINEITEM" as "ALL_NATIONS LINEITEM" Access By ID
+                                            -> Bitmap
+                                                -> Index "LINEITEM_PK" Range Scan (partial match: 1/2)
+                                -> Record Buffer (record length: 33)
+                                    -> Table "SUPPLIER" as "ALL_NATIONS SUPPLIER" Full Scan
+                            -> Record Buffer (record length: 129)
+                                -> Table "NATION" as "ALL_NATIONS N2" Full Scan
+                        -> Record Buffer (record length: 129)
+                            -> Filter
+                                -> Table "PART" as "ALL_NATIONS PART" Full Scan
+TIME tpch_08.sql rows 2 hash 8ba722a4 1.38 1.38
+STAT tpch_08.sql ms=1377 reads=0 writes=0 fetches=2713149 marks=0 rec_seq=1860055 rec_idx=362344 | CUSTOMER:seq=150000,idx=0;LINEITEM:seq=0,idx=362344;NATION:seq=50,idx=0;ORDERS:seq=1500000,idx=0;PART:seq=200000,idx=0;REGION:seq=5,idx=0;SUPPLIER:seq=10000,idx=0
+===== tpch_09.sql
+Select Expression
+    -> Sort (record length: 156, key length: 112)
+        -> Aggregate
+            -> Sort (record length: 536, key length: 112)
+                -> Filter
+                    -> Hash Join (inner)
+                        -> Hash Join (inner)
+                            -> Hash Join (inner)
+                                -> Hash Join (inner)
+                                    -> Nested Loop Join (inner)
+                                        -> Table "ORDERS" as "PROFIT ORDERS" Full Scan
+                                        -> Filter
+                                            -> Table "LINEITEM" as "PROFIT LINEITEM" Access By ID
+                                                -> Bitmap
+                                                    -> Index "LINEITEM_PK" Range Scan (partial match: 1/2)
+                                    -> Record Buffer (record length: 33)
+                                        -> Table "SUPPLIER" as "PROFIT SUPPLIER" Full Scan
+                                -> Record Buffer (record length: 129)
+                                    -> Table "NATION" as "PROFIT NATION" Full Scan
+                            -> Record Buffer (record length: 249)
+                                -> Filter
+                                    -> Table "PART" as "PROFIT PART" Full Scan
+                        -> Record Buffer (record length: 41)
+                            -> Table "PARTSUPP" as "PROFIT PARTSUPP" Full Scan
+TIME tpch_09.sql rows 175 hash 9b022a52 7.94 7.80
+STAT tpch_09.sql ms=7797 reads=0 writes=0 fetches=14688544 marks=0 rec_seq=2510025 rec_idx=6001215 | LINEITEM:seq=0,idx=6001215;NATION:seq=25,idx=0;ORDERS:seq=1500000,idx=0;PART:seq=200000,idx=0;PARTSUPP:seq=800000,idx=0;SUPPLIER:seq=10000,idx=0
+===== tpch_10.sql
+Select Expression
+    -> Sort (record length: 956, key length: 20)
+        -> Aggregate
+            -> Sort (record length: 1074, key length: 940)
+                -> Filter
+                    -> Nested Loop Join (inner)
+                        -> Hash Join (inner)
+                            -> Hash Join (inner)
+                                -> Filter
+                                    -> Table "ORDERS" Full Scan
+                                -> Record Buffer (record length: 833)
+                                    -> Table "CUSTOMER" Full Scan
+                            -> Record Buffer (record length: 129)
+                                -> Table "NATION" Full Scan
+                        -> Filter
+                            -> Table "LINEITEM" Access By ID
+                                -> Bitmap
+                                    -> Index "LINEITEM_PK" Range Scan (partial match: 1/2)
+TIME tpch_10.sql rows 37633 hash 786d9b85 2.85 3.04
+STAT tpch_10.sql ms=2218 reads=0 writes=0 fetches=2209196 marks=0 rec_seq=1650025 rec_idx=225949 | CUSTOMER:seq=150000,idx=0;LINEITEM:seq=0,idx=225949;NATION:seq=25,idx=0;ORDERS:seq=1500000,idx=0
+===== tpch_11.sql
+Sub-query (invariant)
+    -> Singularity Check
+        -> Aggregate
+            -> Filter
+                -> Hash Join (inner)
+                    -> Hash Join (inner)
+                        -> Table "PARTSUPP" Full Scan
+                        -> Record Buffer (record length: 33)
+                            -> Table "SUPPLIER" Full Scan
+                    -> Record Buffer (record length: 129)
+                        -> Filter
+                            -> Table "NATION" Full Scan
+Select Expression
+    -> Sort (record length: 52, key length: 20)
+        -> Filter
+            -> Aggregate
+                -> Filter
+                    -> Hash Join (inner)
+                        -> Hash Join (inner)
+                            -> Table "PARTSUPP" Access By ID
+                                -> Index "PARTSUPP_PK" Full Scan
+                            -> Record Buffer (record length: 33)
+                                -> Table "SUPPLIER" Full Scan
+                        -> Record Buffer (record length: 129)
+                            -> Filter
+                                -> Table "NATION" Full Scan
+TIME tpch_11.sql rows 839 hash e6d36ae3 0.82 0.59
+STAT tpch_11.sql ms=582 reads=0 writes=0 fetches=2471084 marks=0 rec_seq=820050 rec_idx=800000 | NATION:seq=50,idx=0;PARTSUPP:seq=800000,idx=800000;SUPPLIER:seq=20000,idx=0
+===== tpch_12.sql
+Select Expression
+    -> Aggregate
+        -> Sort (record length: 172, key length: 44)
+            -> Nested Loop Join (inner)
+                -> Filter
+                    -> Table "LINEITEM" Full Scan
+                -> Filter
+                    -> Table "ORDERS" Access By ID
+                        -> Bitmap
+                            -> Index "ORDERS_PK" Unique Scan
+TIME tpch_12.sql rows 2 hash 127c919e 1.90 1.98
+STAT tpch_12.sql ms=1975 reads=0 writes=0 fetches=6396952 marks=0 rec_seq=6001215 rec_idx=30883 | LINEITEM:seq=6001215,idx=0;ORDERS:seq=0,idx=30883
+===== tpch_14.sql
+Select Expression
+    -> Aggregate
+        -> Filter
+            -> Hash Join (inner)
+                -> Filter
+                    -> Table "LINEITEM" Full Scan
+                -> Record Buffer (record length: 129)
+                    -> Table "PART" Full Scan
+TIME tpch_14.sql rows 1 hash 513a5aa0 3.37 3.38
+STAT tpch_14.sql ms=3382 reads=0 writes=0 fetches=6469932 marks=0 rec_seq=6201215 rec_idx=0 | LINEITEM:seq=6001215,idx=0;PART:seq=200000,idx=0
+===== tpch_15.sql
+Sub-query (invariant)
+    -> Singularity Check
+        -> Aggregate
+            -> Aggregate
+                -> Sort (record length: 60, key length: 8)
+                    -> Filter
+                        -> Table "LINEITEM" as "REVENUE0 LINEITEM" Full Scan
+Select Expression
+    -> Sort (record length: 396, key length: 8)
+        -> Nested Loop Join (inner)
+            -> Filter
+                -> Aggregate
+                    -> Sort (record length: 60, key length: 8)
+                        -> Filter
+                            -> Table "LINEITEM" as "REVENUE0 LINEITEM" Full Scan
+            -> Filter
+                -> Table "SUPPLIER" Access By ID
+                    -> Bitmap
+                        -> Index "SUPPLIER_PK" Unique Scan
+TIME tpch_15.sql rows 1 hash e9583926 6.75 6.05
+STAT tpch_15.sql ms=6050 reads=0 writes=0 fetches=12520914 marks=0 rec_seq=12002430 rec_idx=1 | LINEITEM:seq=12002430,idx=0;SUPPLIER:seq=0,idx=1
+===== tpch_16.sql
+Sub-query (invariant)
+    -> Filter
+        -> Table "SUPPLIER" Full Scan
+Sub-query
+    -> Filter
+        -> Table "SUPPLIER" Access By ID
+            -> Bitmap Or
+                -> Bitmap
+                    -> Index "SUPPLIER_PK" Unique Scan
+                -> Bitmap
+                    -> Index "SUPPLIER_PK" Unique Scan
+Select Expression
+    -> Sort (record length: 198, key length: 172)
+        -> Aggregate
+            -> Sort (record length: 214, key length: 160)
+                -> Nested Loop Join (inner)
+                    -> Filter
+                        -> Table "PART" Full Scan
+                    -> Filter
+                        -> Table "PARTSUPP" Access By ID
+                            -> Bitmap
+                                -> Index "PARTSUPP_PK" Range Scan (partial match: 1/2)
+TIME tpch_16.sql rows 18150 hash b716e572 0.70 0.67
+STAT tpch_16.sql ms=546 reads=0 writes=0 fetches=1264807 marks=0 rec_seq=200000 rec_idx=236688 | PART:seq=200000,idx=0;PARTSUPP:seq=0,idx=118344;SUPPLIER:seq=0,idx=118344
+===== tpch_18.sql
+Sub-query
+    -> Filter
+        -> Filter
+            -> Aggregate
+                -> Table "LINEITEM" Access By ID
+                    -> Index "LINEITEM_PK" Range Scan (partial match: 1/2)
+Select Expression
+    -> Sort (record length: 172, key length: 20)
+        -> Aggregate
+            -> Sort (record length: 222, key length: 144)
+                -> Filter
+                    -> Nested Loop Join (inner)
+                        -> Hash Join (inner)
+                            -> Filter
+                                -> Table "ORDERS" Full Scan
+                            -> Record Buffer (record length: 129)
+                                -> Table "CUSTOMER" Full Scan
+                        -> Filter
+                            -> Table "LINEITEM" Access By ID
+                                -> Bitmap
+                                    -> Index "LINEITEM_PK" Range Scan (partial match: 1/2)
+TIME tpch_18.sql rows 10 hash 00cb0053 6.16 6.03
+STAT tpch_18.sql ms=6025 reads=0 writes=0 fetches=19789300 marks=0 rec_seq=1650000 rec_idx=6001285 | CUSTOMER:seq=150000,idx=0;LINEITEM:seq=0,idx=6001285;ORDERS:seq=1500000,idx=0
+===== tpch_19.sql
+Select Expression
+    -> Aggregate
+        -> Nested Loop Join (inner)
+            -> Table "LINEITEM" Full Scan
+            -> Filter
+                -> Table "PART" Access By ID
+                    -> Bitmap Or
+                        -> Bitmap Or
+                            -> Bitmap
+                                -> Index "PART_PK" Unique Scan
+                            -> Bitmap
+                                -> Index "PART_PK" Unique Scan
+                        -> Bitmap
+                            -> Index "PART_PK" Unique Scan
+TIME tpch_19.sql rows 1 hash e4d28b71 22.56 23.19
+STAT tpch_19.sql ms=23186 reads=0 writes=0 fetches=72159343 marks=0 rec_seq=6001215 rec_idx=6001215 | LINEITEM:seq=6001215,idx=0;PART:seq=0,idx=6001215
+===== tpch_21.sql
+Sub-query
+    -> Filter
+        -> Table "LINEITEM" as "L2" Access By ID
+            -> Bitmap
+                -> Index "LINEITEM_PK" Range Scan (partial match: 1/2)
+Sub-query
+    -> Filter
+        -> Table "LINEITEM" as "L3" Access By ID
+            -> Bitmap
+                -> Index "LINEITEM_PK" Range Scan (partial match: 1/2)
+Select Expression
+    -> Sort (record length: 140, key length: 116)
+        -> Aggregate
+            -> Sort (record length: 324, key length: 104)
+                -> Filter
+                    -> Hash Join (inner)
+                        -> Hash Join (inner)
+                            -> Nested Loop Join (inner)
+                                -> Filter
+                                    -> Table "ORDERS" Full Scan
+                                -> Filter
+                                    -> Table "LINEITEM" as "L1" Access By ID
+                                        -> Bitmap
+                                            -> Index "LINEITEM_PK" Range Scan (partial match: 1/2)
+                            -> Record Buffer (record length: 129)
+                                -> Table "SUPPLIER" Full Scan
+                        -> Record Buffer (record length: 129)
+                            -> Filter
+                                -> Table "NATION" Full Scan
+TIME tpch_21.sql rows 399 hash a877e3dd 8.00 7.89
+STAT tpch_21.sql ms=7886 reads=0 writes=0 fetches=27286551 marks=0 rec_seq=1510025 rec_idx=8359041 | LINEITEM:seq=0,idx=8359041;NATION:seq=25,idx=0;ORDERS:seq=1500000,idx=0;SUPPLIER:seq=10000,idx=0

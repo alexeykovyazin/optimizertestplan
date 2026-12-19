@@ -1,0 +1,22 @@
+q01 rc=0 TIME tpch_01.sql rows 4 hash 4abdceb4 16.12 10.08 fetches=129637
+q02 rc=0 TIME tpch_02.sql rows 495 hash 9220f106 0.40 0.07 fetches=126981
+q03 rc=0 TIME tpch_03.sql rows 11626 hash d4861880 7.93 1.11 fetches=1143173
+q04 rc=0 TIME tpch_04.sql rows 5 hash 37914c57 1.70 0.70 fetches=383475
+q05 rc=0 TIME tpch_05.sql rows 5 hash 07a8a5cf 3.02 0.82 fetches=428714
+q06 rc=0 TIME tpch_06.sql rows 1 hash 1a65d298 7.03 1.91 fetches=129637
+q07 rc=0 TIME tpch_07.sql rows 4 hash e9c4395e 14.01 5.72 fetches=5650262
+q08 rc=0 TIME tpch_08.sql rows 2 hash 8ba722a4 13.04 1.28 fetches=787580
+q09 rc=0 TIME tpch_09.sql rows 175 hash 9b022a52 18.24 5.95 fetches=6187270
+q10 rc=0 TIME tpch_10.sql rows 37633 hash 786d9b85 3.30 2.46 fetches=519305
+q11 rc=0 TIME tpch_11.sql rows 839 hash e6d36ae3 1.34 0.46 fetches=849484
+q12 rc=0 TIME tpch_12.sql rows 2 hash 127c919e 2.19 1.35 fetches=266134
+q13 rc=124  
+q14 rc=0 TIME tpch_14.sql rows 1 hash 513a5aa0 6.44 2.70 fetches=134383
+q15 rc=0 TIME tpch_15.sql rows 1 hash e9583926 5.89 5.88 fetches=259278
+q16 rc=0 TIME tpch_16.sql rows 18150 hash b716e572 1.74 0.68 fetches=1016033
+q17 rc=124  
+q18 rc=0 TIME tpch_18.sql rows 10 hash 00cb0053 12.03 5.21 fetches=12168604
+q19 rc=0 TIME tpch_19.sql rows 1 hash e4d28b71 22.13 20.82 fetches=66028525
+q20 rc=124  
+q21 rc=0 TIME tpch_21.sql rows 399 hash a877e3dd 13.43 6.57 fetches=17638489
+q22 rc=124  

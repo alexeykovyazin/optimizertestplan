@@ -1,0 +1,19 @@
+| query | fetches, old way | fetches, page copy | time, old way, s | time, page copy, s | change | same result |
+|---|---|---|---|---|---|---|
+| q1 | 2093925 | 46978 | 0.180 | 0.078 | -57 % | yes |
+| q2 | 2093926 | 46979 | 0.249 | 0.146 | -41 % | yes |
+| q3 | 2093926 | 46979 | 0.985 | 0.883 | -10 % | yes |
+| q4 | 2538905 | 1051043 | 0.557 | 0.478 | -14 % | yes |
+| q5 | 607451 | 14464 | 0.126 | 0.095 | -25 % | yes |
+| q6 | 607466 | 14531 | 0.128 | 0.094 | -27 % | yes |
+| q7 | 401285 | 242458 | 0.105 | 0.094 | -10 % | yes |
+| q8 | 2012453 | 1024172 | 0.267 | 0.217 | -19 % | yes |
+
+q1 PLAN (CHILD NATURAL)
+q2 PLAN (CHILD NATURAL)
+q3 PLAN SORT (CHILD NATURAL)
+q4 PLAN JOIN (P NATURAL, C INDEX (CHILD_FK))
+q5 PLAN (CHILD INDEX (CHILD_PK))
+q6 PLAN (CHILD INDEX (CHILD_FK))
+q7 PLAN JOIN (C INDEX (CHILD_FK), P INDEX (PARENT_PK))
+q8 PLAN (CHILD ORDER CHILD_PK)
