@@ -1,0 +1,24 @@
+start 19.12.2026 18:07:56,63
+swapped to spr0 round 1 18:08:10,89
+spr0 dsb-s1 round 1 done 18:08:31,23
+spr0 dsb-s2 round 1 done 18:08:31,23
+swapped to spr4 round 1 18:25:53,81
+spr4 dsb-s1 round 1 done 18:26:14,09
+spr4 dsb-s2 round 1 done 18:26:14,09
+swapped to spr4 round 2 18:42:16,42
+spr4 dsb-s1 round 2 done 18:42:36,72
+spr4 dsb-s2 round 2 done 18:42:36,72
+swapped to spr0 round 2 18:58:43,13
+spr0 dsb-s1 round 2 done 18:59:03,45
+spr0 dsb-s2 round 2 done 18:59:03,45
+swapped to spr0 round 3 19:16:16,47
+spr0 dsb-s1 round 3 done 19:16:36,76
+spr0 dsb-s2 round 3 done 19:16:36,76
+swapped to spr4 round 3 19:33:50,11
+spr4 dsb-s1 round 3 done 19:34:10,40
+spr4 dsb-s2 round 3 done 19:34:10,40
+        STATE              : 1  STOPPED 
+RESTORED f2
+RESTORED conf
+11.12.2026  10:57    10ÿ125ÿ049ÿ856 imdb_fb5.fdb
+SPRDDONE 19.12.2026 19:50:13,80

@@ -1,0 +1,83 @@
+queries: 465; rounds: [1, 2, 3]
+  spr0: measured 465, not measured -
+  spr4: measured 465, not measured -
+measured on both builds: 465; different checksums: 0 []; different plans: 0 []
+all queries                  n=465  spr0   207.3 s  spr4   173.9 s  (-16.2 %)  fetches 640431964 -> 124534442
+  with a postgresql time     n=463  postgresql  5105.5 s  spr0   206.4 s  spr4   173.0 s; firebird / postgresql: sums 0.04 -> 0.03, geometric mean 0.58 -> 0.50, median 0.88 -> 0.69
+without 032/081/092          n=435  spr0   191.6 s  spr4   160.4 s  (-16.2 %)  fetches 590104054 -> 110902202
+  with a postgresql time     n=435  postgresql   261.4 s  spr0   191.6 s  spr4   160.4 s; firebird / postgresql: sums 0.73 -> 0.61, geometric mean 0.80 -> 0.69, median 0.93 -> 0.74
+only 032/081/092             n= 30  spr0    15.8 s  spr4    13.4 s  (-15.1 %)  fetches 50327910 -> 13632240
+  with a postgresql time     n= 28  postgresql  4844.1 s  spr0    14.8 s  spr4    12.5 s; firebird / postgresql: sums 0.00 -> 0.00, geometric mean 0.00 -> 0.00, median 0.01 -> 0.00
+dsb-s1                       n=230  spr0    99.9 s  spr4    83.5 s  (-16.4 %)  fetches 308445340 -> 58156593
+  with a postgresql time     n=229  postgresql  2530.6 s  spr0    99.4 s  spr4    83.1 s; firebird / postgresql: sums 0.04 -> 0.03, geometric mean 0.57 -> 0.49, median 0.87 -> 0.68
+dsb-s2                       n=235  spr0   107.5 s  spr4    90.3 s  (-15.9 %)  fetches 331986624 -> 66377849
+  with a postgresql time     n=234  postgresql  2574.9 s  spr0   107.0 s  spr4    89.9 s; firebird / postgresql: sums 0.04 -> 0.03, geometric mean 0.59 -> 0.51, median 0.89 -> 0.72
+sums by round (queries measured in every round of both builds):
+  round 1: spr0   211.8 s  spr4   177.7 s  (-16.1 %)
+  round 2: spr0   211.9 s  spr4   178.2 s  (-15.9 %)
+  round 3: spr0   211.4 s  spr4   175.7 s  (-16.9 %)
+change of one query (spr4 against spr0, medians), queries of 0.1 s or more with the copy off:
+  faster by 30 % or more       33
+  faster by 15 - 30 %         158
+  faster by 5 - 15 %          117
+  no change (-5 .. +5 %)       59
+  slower by 5 - 15 %            7
+  slower by 15 % or more        4
+  median change -15.4 %, queries 378
+  the largest slowdowns: s1 dsb_023_04 +41 % (0.24 -> 0.34 s; rounds off 0.24/0.24/0.24 on 0.34/0.34/0.27), s1 dsb_018_spj_02 +27 % (0.18 -> 0.23 s; rounds off 0.18/0.18/0.19 on 0.24/0.18/0.23), s2 dsb_023_01 +27 % (0.37 -> 0.47 s; rounds off 0.38/0.37/0.37 on 0.38/0.47/0.50), s1 dsb_032_03 +16 % (0.72 -> 0.83 s; rounds off 0.71/0.75/0.72 on 0.83/0.89/0.63), s1 dsb_025_spj_04 +15 % (0.55 -> 0.64 s; rounds off 0.55/0.56/0.55 on 0.64/0.50/0.68), s2 dsb_102_02 +12 % (0.15 -> 0.17 s; rounds off 0.15/0.15/0.15 on 0.16/0.18/0.17), s2 dsb_072_04 +10 % (0.29 -> 0.32 s; rounds off 0.29/0.29/0.28 on 0.27/0.38/0.32), s1 dsb_100_05 +9 % (0.92 -> 1.01 s; rounds off 1.33/0.90/0.92 on 1.31/1.01/0.89)
+ratio classes (firebird / postgresql), queries with a postgresql time:
+  firebird faster 2 times or more    spr0  128   spr4  141
+  firebird faster, 1.25 - 2 times    spr0   78   spr4  136
+  about the same (0.8 - 1.25)        spr0  124   spr4   76
+  slower, 1.25 - 2 times             spr0   76   spr4   76
+  slower, 2 - 5 times                spr0   41   spr4   18
+  slower, 5 times or more            spr0   16   spr4   16
+templates (sum of the queries of both suites), sorted by the time saved:
+| template | queries | postgresql, s | copy off, s | copy on, s | change | off / postgresql | on / postgresql |
+|---|---|---|---|---|---|---|---|
+| 059 | 10 | 23.41 | 24.67 | 20.15 | -18 % | 1.05 | 0.86 |
+| 065 | 10 | 18.33 | 16.07 | 12.27 | -24 % | 0.88 | 0.67 |
+| 023 | 10 | 8.84 | 15.41 | 11.66 | -24 % | 1.74 | 1.32 |
+| 013 | 10 | 9.84 | 9.88 | 7.51 | -24 % | 1.00 | 0.76 |
+| 013_spj | 10 | 9.73 | 9.54 | 7.75 | -19 % | 0.98 | 0.80 |
+| 094 | 10 | 5.49 | 4.36 | 2.98 | -32 % | 0.79 | 0.54 |
+| 058 | 5 | 4.91 | 6.83 | 5.79 | -15 % | 1.39 | 1.18 |
+| 032 | 10 | 3116.37 | 8.09 | 7.06 | -13 % | 0.00 | 0.00 |
+| 099_spj | 10 | 3.70 | 3.27 | 2.25 | -31 % | 0.88 | 0.61 |
+| 099 | 10 | 3.77 | 3.34 | 2.37 | -29 % | 0.89 | 0.63 |
+| 072_spj | 10 | 4.06 | 3.90 | 2.99 | -23 % | 0.96 | 0.74 |
+| 001 | 10 | 2.47 | 3.33 | 2.43 | -27 % | 1.34 | 0.98 |
+| 072 | 10 | 4.27 | 3.96 | 3.09 | -22 % | 0.93 | 0.73 |
+| 081 | 10 | 498.78 | 4.66 | 3.85 | -18 % | 0.01 | 0.01 |
+| 069 | 10 | 7.75 | 3.11 | 2.29 | -26 % | 0.40 | 0.30 |
+| 101 | 10 | 9.98 | 3.61 | 2.97 | -18 % | 0.36 | 0.30 |
+| 100 | 10 | 12.07 | 13.96 | 13.33 | -4 % | 1.16 | 1.10 |
+| 084_spj | 10 | 1.06 | 1.91 | 1.36 | -29 % | 1.80 | 1.28 |
+| 084 | 10 | 1.06 | 1.87 | 1.33 | -29 % | 1.76 | 1.24 |
+| 092 | 10 | - | 3.03 | 2.50 | -18 % | - | - |
+| 050 | 10 | 1.58 | 1.89 | 1.39 | -27 % | 1.20 | 0.88 |
+| 025 | 10 | 12.37 | 6.31 | 5.85 | -7 % | 0.51 | 0.47 |
+| 100_spj | 10 | 10.22 | 14.05 | 13.60 | -3 % | 1.37 | 1.33 |
+| 101_spj | 10 | 9.57 | 3.51 | 3.11 | -11 % | 0.37 | 0.32 |
+| 025_spj | 10 | 10.94 | 5.85 | 5.45 | -7 % | 0.53 | 0.50 |
+| 039 | 20 | 25.81 | 2.05 | 1.71 | -16 % | 0.08 | 0.07 |
+| 010 | 10 | 18.31 | 1.85 | 1.59 | -14 % | 0.10 | 0.09 |
+| 075 | 10 | 3.32 | 3.84 | 3.58 | -7 % | 1.15 | 1.08 |
+| 083 | 10 | 1.64 | 1.25 | 1.01 | -19 % | 0.76 | 0.62 |
+| 050_spj | 10 | 0.74 | 1.11 | 0.88 | -21 % | 1.50 | 1.19 |
+| 091_spj | 10 | 0.53 | 1.27 | 1.05 | -17 % | 2.40 | 1.99 |
+| 085 | 10 | 2.14 | 2.05 | 1.86 | -9 % | 0.96 | 0.87 |
+| 085_spj | 10 | 2.03 | 1.96 | 1.77 | -9 % | 0.96 | 0.87 |
+| 091 | 10 | 0.55 | 1.22 | 1.04 | -15 % | 2.21 | 1.88 |
+| 102_spj | 10 | 3.19 | 1.38 | 1.31 | -5 % | 0.43 | 0.41 |
+| 019 | 10 | 5.39 | 2.67 | 2.61 | -2 % | 0.50 | 0.49 |
+| 019_spj | 10 | 5.51 | 2.63 | 2.58 | -2 % | 0.48 | 0.47 |
+| 040 | 10 | 0.42 | 0.55 | 0.51 | -7 % | 1.30 | 1.20 |
+| 040_spj | 10 | 0.37 | 0.55 | 0.51 | -7 % | 1.51 | 1.40 |
+| 030 | 10 | 0.60 | 0.94 | 0.91 | -3 % | 1.57 | 1.51 |
+| 102 | 10 | 3.42 | 1.36 | 1.33 | -2 % | 0.40 | 0.39 |
+| 031 | 10 | 1.48 | 0.66 | 0.63 | -4 % | 0.44 | 0.43 |
+| 054 | 10 | 0.61 | 0.71 | 0.71 | -0 % | 1.17 | 1.17 |
+| 064 | 10 | 5.79 | 0.99 | 0.99 | +0 % | 0.17 | 0.17 |
+| 027_spj | 10 | 0.06 | 0.38 | 0.39 | +1 % | 6.68 | 6.78 |
+| 018_spj | 10 | 4.07 | 1.52 | 1.55 | +2 % | 0.37 | 0.38 |
