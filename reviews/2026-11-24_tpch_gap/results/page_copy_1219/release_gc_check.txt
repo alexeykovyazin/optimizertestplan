@@ -1,0 +1,23 @@
+before:  Average record length: 50.44, total records: 200000  Average version length: 9.00, total versions: 200000, max versions: 1 
+ 200000 20000300000  Elapsed time = 0.318 sec Fetches = 1014277 
+after:   Average record length: 50.44, total records: 200000  Average version length: 0.00, total versions: 0, max versions: 0 
+== case all, page copy 1
+before:  Average record length: 50.44, total records: 200000  Average version length: 9.00, total versions: 200000, max versions: 1 
+ 200000 20000300000  Elapsed time = 0.316 sec Fetches = 1014294 
+after:   Average record length: 50.44, total records: 200000  Average version length: 0.00, total versions: 0, max versions: 0 
+== case part, page copy 0
+before:  Average record length: 50.44, total records: 200000  Average version length: 9.00, total versions: 10000, max versions: 1 
+ 200000 20000110000  Elapsed time = 0.076 sec Fetches = 254275 
+after:   Average record length: 50.44, total records: 200000  Average version length: 0.00, total versions: 0, max versions: 0 
+== case part, page copy 1
+before:  Average record length: 50.44, total records: 200000  Average version length: 9.00, total versions: 10000, max versions: 1 
+ 200000 20000110000  Elapsed time = 0.068 sec Fetches = 59576 
+after:   Average record length: 50.44, total records: 200000  Average version length: 0.00, total versions: 0, max versions: 0 
+== case del, page copy 0
+before:  Average record length: 48.37, total records: 200000  Average version length: 50.44, total versions: 10000, max versions: 1 
+ 190000 19000000000  Elapsed time = 0.093 sec Fetches = 274315 
+after:   Average record length: 50.44, total records: 190000  Average version length: 0.00, total versions: 0, max versions: 0 
+== case del, page copy 1
+before:  Average record length: 48.37, total records: 200000  Average version length: 50.44, total versions: 10000, max versions: 1 
+ 190000 19000000000  Elapsed time = 0.083 sec Fetches = 79616 
+after:   Average record length: 50.44, total records: 190000  Average version length: 0.00, total versions: 0, max versions: 0 

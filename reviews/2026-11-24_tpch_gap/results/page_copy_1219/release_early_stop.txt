@@ -1,0 +1,18 @@
+query (pagecopy_early.sql), rows, fetches copy off -> on, best time of 3 runs copy off -> on
+FULL_1     rows 1        fetches         4 ->         4   time 0.000 -> 0.000  same result
+FULL_8     rows 8        fetches        10 ->        10   time 0.000 -> 0.000  same result
+FULL_9     rows 9        fetches        11 ->        10   time 0.000 -> 0.000  same result
+FULL_100   rows 100      fetches       106 ->        12   time 0.000 -> 0.000  same result
+FULL_1000  rows 1000     fetches      1046 ->        31   time 0.000 -> 0.000  same result
+IDX_1      rows 1        fetches        13 ->        13   time 0.000 -> 0.000  same result
+IDX_8      rows 8        fetches        26 ->        26   time 0.000 -> 0.000  same result
+IDX_9      rows 9        fetches        28 ->        27   time 0.000 -> 0.000  same result
+IDX_100    rows 100      fetches       211 ->       120   time 0.000 -> 0.000  same result
+IDX_1000   rows 1000     fetches      2022 ->      1042   time 0.000 -> 0.000  same result
+LOOP_F1    rows 200000   fetches    200002 ->    200002   time 0.071 -> 0.069  same result
+LOOP_F10   rows 2000000  fetches   2000002 ->   1600002   time 0.404 -> 0.390  same result
+LOOP_F100  rows 2000000  fetches   2080002 ->    180002   time 0.366 -> 0.275  same result
+LOOP_I1    rows 200000   fetches   1016465 ->    832890   time 0.389 -> 0.391  same result
+LOOP_I10   rows 2000000  fetches   4617935 ->   2641397   time 1.081 -> 0.988  same result
+LOOP_I100  rows 2000000  fetches   4062912 ->   2123014   time 0.758 -> 0.676  same result
+LOOP_K4    rows 800000   fetches   1609874 ->    819240   time 0.408 -> 0.382  same result
