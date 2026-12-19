@@ -1,0 +1,91 @@
+"""pagecopy_worst.py <firebird root> <database file> - the price of the data page copy when it does not help
+(branch feature/singlepageread, see PAGE-REFETCH-STUDY-2026-12-19.md).
+
+Prints the time of a full scan in the cases where every record goes the slow way (own not committed versions,
+back versions for an old snapshot, garbage collection) and where the copy is not made (few records on a page).
+Run it with FB_PAGE_COPY=0 (old way) and without it (page copy) and compare the times."""
+import os
+import subprocess
+import sys
+import time
+
+root, dbfile = sys.argv[1], sys.argv[2]
+os.environ["FIREBIRD"] = root
+os.environ["PATH"] = root + os.pathsep + os.environ["PATH"]
+
+from firebird.driver import connect, driver_config  # noqa: E402
+
+driver_config.fb_client_library.value = os.path.join(root, "fbclient.dll")
+if os.path.exists(dbfile):
+    os.remove(dbfile)
+subprocess.run([os.path.join(root, "isql.exe"), "-q", "-user", "SYSDBA"], text=True, check=True,
+               input="create database '%s' page_size 8192 default character set none;\n" % dbfile)
+
+N = 1000000
+con = connect(dbfile, user="SYSDBA")
+cur = con.cursor()
+cur.execute("create table w (id integer not null, v bigint, pad varchar(40))")
+cur.execute("create table wide (id integer not null, v bigint, pad varchar(1800))")
+con.commit()
+cur.execute("""execute block as
+declare i integer = 1;
+begin
+  while (i <= %d) do
+  begin
+    insert into w (id, v, pad) values (:i, 1, 'p' || :i);
+    i = i + 1;
+  end
+end""" % N)
+cur.execute("""execute block as
+declare i integer = 1;
+begin
+  while (i <= 100000) do
+  begin
+    insert into wide (id, v, pad) values (:i, 1, rpad('', 1800, uuid_to_char(gen_uuid())));
+    i = i + 1;
+  end
+end""")
+con.commit()
+
+
+def scan(c, sql, n=3):
+    best, rows = None, None
+    for _ in range(n):
+        t = time.perf_counter()
+        c.execute(sql)
+        rows = c.fetchall()
+        t = time.perf_counter() - t
+        best = t if best is None else min(best, t)
+    return "%.3f s %s" % (best, rows)
+
+
+SUM = "select count(*), sum(v) from w"
+print("clean, committed            |", scan(cur, SUM))
+print("wide records, no copy       |", scan(cur, "select count(*), sum(v) from wide"))
+con.commit()
+
+old = connect(dbfile, user="SYSDBA")
+ocur = old.cursor()
+ocur.execute("select count(*) from w")
+ocur.fetchall()
+
+cur.execute("update w set v = v + 1")
+print("own not committed versions  |", scan(cur, SUM))
+con.commit()
+print("back version, old snapshot  |", scan(ocur, SUM))
+print("new version, new snapshot   |", scan(cur, SUM))
+con.commit()
+old.commit()
+old.close()
+print("garbage collection scan     |", scan(cur, SUM, 1))
+con.commit()
+print("after garbage collection    |", scan(cur, SUM))
+con.commit()
+
+cur.execute("delete from w where mod(id, 2) = 0")
+con.commit()
+print("half deleted, first scan    |", scan(cur, SUM, 1))
+con.commit()
+print("half deleted, next scans    |", scan(cur, SUM))
+con.commit()
+con.close()
