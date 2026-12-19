@@ -3,6 +3,8 @@
 
 Prints the time of a full scan in the cases where every record goes the slow way (own not committed versions,
 back versions for an old snapshot, garbage collection) and where the copy is not made (few records on a page).
+Then the same for reads by index: a loop that changes a record after every record it reads (the copy is lost
+every time), a lookup that is opened once per record, an index order that does not follow the table order.
 Run it with FB_PAGE_COPY=0 (old way) and without it (page copy) and compare the times."""
 import os
 import subprocess
@@ -26,6 +28,9 @@ con = connect(dbfile, user="SYSDBA")
 cur = con.cursor()
 cur.execute("create table w (id integer not null, v bigint, pad varchar(40))")
 cur.execute("create table wide (id integer not null, v bigint, pad varchar(1800))")
+cur.execute("create table k (id integer not null, r integer, v bigint, pad varchar(40), "
+            "constraint k_pk primary key (id))")
+cur.execute("create table u (id integer, v bigint)")
 con.commit()
 cur.execute("""execute block as
 declare i integer = 1;
@@ -45,6 +50,19 @@ begin
     i = i + 1;
   end
 end""")
+K = 200000
+cur.execute("""execute block as
+declare i integer = 1;
+begin
+  insert into u (id, v) values (1, 0);
+  while (i <= %d) do
+  begin
+    insert into k (id, r, v, pad) values (:i, mod(:i * 7919, %d), 1, 'p' || :i);
+    i = i + 1;
+  end
+end""" % (K, K))
+con.commit()
+cur.execute("create index k_r on k (r)")
 con.commit()
 
 
@@ -58,6 +76,37 @@ def scan(c, sql, n=3):
         best = t if best is None else min(best, t)
     return "%.3f s %s" % (best, rows)
 
+
+def block(source, body):
+    return """execute block returns (c integer, s bigint) as
+declare i integer; declare x bigint;
+begin
+  c = 0; s = 0;
+  %s
+  begin
+    %s
+    c = c + 1; s = s + x;
+  end
+  suspend;
+end""" % (source, body)
+
+
+WRITE = "update u set v = v + 1;"
+FOR_SCAN = "for select id, v from w where id <= %d into :i, :x do" % K
+FOR_RANGE = "for select id, v from k where id between 1 and %d plan (k index (k_pk)) into :i, :x do" % K
+LOOKUP = "i = 0; while (i < %d) do" % K
+LOOKUP_BODY = "i = i + 1; select v from k where id = :i into :x;"
+print("scan, loop                  |", scan(cur, block(FOR_SCAN, "")))
+print("scan, loop, own write       |", scan(cur, block(FOR_SCAN, WRITE)))
+print("index range                 |", scan(cur, "select count(*), sum(v) from k where id between 1 and %d "
+                                              "plan (k index (k_pk))" % K))
+print("index range, loop           |", scan(cur, block(FOR_RANGE, "")))
+print("index range, loop, own write|", scan(cur, block(FOR_RANGE, WRITE)))
+print("index lookup loop           |", scan(cur, block(LOOKUP, LOOKUP_BODY)))
+print("index lookup loop, own write|", scan(cur, block(LOOKUP, LOOKUP_BODY + " " + WRITE)))
+print("index order, random pages   |", scan(cur, "select count(*), sum(v) from (select v from k "
+                                              "plan (k order k_r) order by r)"))
+con.commit()
 
 SUM = "select count(*), sum(v) from w"
 print("clean, committed            |", scan(cur, SUM))
