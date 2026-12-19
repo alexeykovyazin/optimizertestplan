@@ -1,0 +1,27 @@
+start 19.12.2026 19:50:25,27
+swapped to spr0 round 1 19:51:09,82
+spr0 round 1 done 20:07:30,13
+swapped to spr4 round 1 20:07:44,36
+spr4 round 1 done 20:22:18,42
+swapped to spr4 round 2 20:22:32,68
+spr4 round 2 done 20:36:52,16
+swapped to spr0 round 2 20:37:06,41
+spr0 round 2 done 20:53:14,23
+swapped to spr0 round 3 20:53:28,48
+spr0 round 3 done 21:09:38,78
+swapped to spr4 round 3 21:09:53,05
+spr4 round 3 done 21:24:11,35
+        STATE              : 1  STOPPED 
+RESTORED f2
+RESTORED conf
+11.12.2026  10:57    10ÿ125ÿ049ÿ856 imdb_fb5.fdb
+FB PART DONE 19.12.2026 21:24:32,85
+pg ser round 0 done 21:39:11,59
+pg ser round 1 done 21:53:44,52
+pg ser round 2 done 22:08:34,39
+pg ser round 3 done 22:23:05,51
+pg par round 0 done 22:41:35,72
+pg par round 1 done 22:59:35,98
+pg par round 2 done 23:20:20,46
+pg par round 3 done 23:46:26,31
+SPRJDONE 19.12.2026 23:46:26,31

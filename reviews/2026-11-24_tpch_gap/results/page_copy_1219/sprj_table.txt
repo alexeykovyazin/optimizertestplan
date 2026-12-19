@@ -1,0 +1,92 @@
+queries: 70; Firebird rounds: 1,2,3
+not ok: []
+result differences between builds: []
+plan differences between builds: []
+PostgreSQL results against Firebird results: equal 552, different 0
+PostgreSQL errors (not timeouts): []
+
+== Firebird: sum of times, s ==
+round 1: copy off   357.7  copy on   303.5  -15.1 %
+round 2: copy off   355.1  copy on   297.9  -16.1 %
+round 3: copy off   351.7  copy on   302.6  -14.0 %
+median : copy off   352.8  copy on   299.1  -15.2 %
+fetches: copy off 913,889,118  copy on 108,964,478  -88.1 %
+
+== change of one query (copy off >= 0.1 s): 55 queries, median -14.8 % ==
+faster >= 30 %     2
+faster 15-30 %     25
+faster 5-15 %      19
+no change (+-5 %)  9
+slower 5-15 %      0
+slower >= 15 %     0
+largest gains and the other end (times by round, copy off | copy on):
+  job_light_016  -44.8 %  1.16 1.14 1.16 | 0.64 0.66 0.64
+  job_light_036  -31.3 %  2.90 1.89 2.31 | 1.61 1.58 1.59
+  job_light_006  -29.2 %  5.51 6.22 5.50 | 3.95 3.90 3.85
+  job_light_010  -26.9 %  0.76 0.75 0.81 | 0.55 0.55 0.57
+  job_light_056  -26.2 %  2.63 2.39 2.39 | 1.76 1.78 1.74
+  job_light_027  -25.6 %  4.47 4.11 4.89 | 3.61 3.30 3.32
+  job_light_005   +2.3 %  0.21 0.21 0.33 | 0.21 0.21 0.21
+  job_light_055   +2.6 %  0.17 0.17 0.17 | 0.17 0.18 0.19
+  job_light_044   +3.6 %  5.38 5.47 5.77 | 5.66 5.41 5.77
+  job_light_053   +4.0 %  0.13 0.13 0.16 | 0.14 0.14 0.14
+
+== PostgreSQL mode 'par': rounds 0,1,2,3 (round 0 = warm-up) ==
+round 0: 70 queries, sum  1103.9 s, timeouts 1
+round 1: 70 queries, sum  1074.5 s, timeouts 1
+round 2: 70 queries, sum  1237.7 s, timeouts 1
+round 3: 70 queries, sum  1559.3 s, timeouts 1
+timeout in PostgreSQL: ['job_light_060']; Firebird there: job_light_060 off 8.00 on 6.46
+69 queries: PostgreSQL 258.2 s, copy off 344.8 s, copy on 292.7 s
+Firebird / PostgreSQL by sums: copy off 1.34, copy on 1.13
+copy off: geometric mean 1.43, median 1.87; classes [faster >=2x, faster 1.25-2x, same, slower 1.25-2x, slower 2-5x, slower >=5x] = [13, 3, 8, 11, 25, 9]
+copy on: geometric mean 1.25, median 1.48; classes [faster >=2x, faster 1.25-2x, same, slower 1.25-2x, slower 2-5x, slower >=5x] = [13, 5, 11, 10, 23, 7]
+longest in PostgreSQL (PostgreSQL | copy off | copy on, s):
+  job_light_058    59.10 |   6.35 |   4.89
+  job_light_043    19.23 |   4.49 |   3.58
+  job_light_061    18.78 |  16.54 |  13.23
+  job_light_041    16.29 |   3.96 |   3.63
+  job_light_039    13.37 |   4.81 |   4.32
+  job_light_070     9.63 |  15.23 |  12.97
+  job_light_042     6.89 |   3.33 |   2.48
+  job_light_066     6.49 |   2.90 |   2.55
+largest Firebird / PostgreSQL ratios with the copy on (PostgreSQL | copy off | copy on, s):
+  job_light_045     0.48 |   6.52 |   6.16  x12.74
+  job_light_020     0.71 |   8.59 |   8.36  x11.71
+  job_light_047     1.41 |  16.14 |  14.01  x9.97
+  job_light_021     0.22 |   2.20 |   1.90  x8.71
+  job_light_062     4.22 |  26.76 |  23.78  x5.64
+  job_light_044     1.05 |   5.47 |   5.66  x5.41
+  job_light_064     2.18 |  13.88 |  11.53  x5.30
+  job_light_046     1.10 |   5.86 |   5.40  x4.91
+
+== PostgreSQL mode 'ser': rounds 0,1,2,3 (round 0 = warm-up) ==
+round 0: 70 queries, sum   872.5 s, timeouts 1
+round 1: 70 queries, sum   867.5 s, timeouts 1
+round 2: 70 queries, sum   884.1 s, timeouts 1
+round 3: 70 queries, sum   865.2 s, timeouts 1
+timeout in PostgreSQL: ['job_light_060']; Firebird there: job_light_060 off 8.00 on 6.46
+69 queries: PostgreSQL 559.8 s, copy off 344.8 s, copy on 292.7 s
+Firebird / PostgreSQL by sums: copy off 0.62, copy on 0.52
+copy off: geometric mean 0.87, median 1.01; classes [faster >=2x, faster 1.25-2x, same, slower 1.25-2x, slower 2-5x, slower >=5x] = [17, 10, 14, 8, 16, 4]
+copy on: geometric mean 0.76, median 0.83; classes [faster >=2x, faster 1.25-2x, same, slower 1.25-2x, slower 2-5x, slower >=5x] = [19, 15, 9, 9, 14, 3]
+longest in PostgreSQL (PostgreSQL | copy off | copy on, s):
+  job_light_058   184.16 |   6.35 |   4.89
+  job_light_043    37.95 |   4.49 |   3.58
+  job_light_061    34.71 |  16.54 |  13.23
+  job_light_041    31.93 |   3.96 |   3.63
+  job_light_051    21.06 |  14.91 |  12.27
+  job_light_070    17.74 |  15.23 |  12.97
+  job_light_066    15.77 |   2.90 |   2.55
+  job_light_049    15.61 |   7.40 |   6.35
+largest Firebird / PostgreSQL ratios with the copy on (PostgreSQL | copy off | copy on, s):
+  job_light_045     0.66 |   6.52 |   6.16  x9.38
+  job_light_020     1.06 |   8.59 |   8.36  x7.90
+  job_light_044     1.05 |   5.47 |   5.66  x5.40
+  job_light_021     0.38 |   2.20 |   1.90  x4.96
+  job_light_046     1.24 |   5.86 |   5.40  x4.35
+  job_light_047     3.25 |  16.14 |  14.01  x4.31
+  job_light_017     0.01 |   0.02 |   0.03  x3.71
+  job_light_018     0.01 |   0.02 |   0.03  x3.45
+
+written ../sprj_queries.csv
