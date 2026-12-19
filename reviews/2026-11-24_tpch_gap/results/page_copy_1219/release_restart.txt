@@ -1,0 +1,10 @@
+== FB_PAGE_COPY=0
+subquery in SET,   no conflict: trigger fired 4 times, fetches   8375820, values [1960000, 1920000, 1880000, 1840000]
+subquery in SET,   conflict:    trigger fired 7 times, fetches  14657696, values [1960000, 1920000, 1880000, 1840000]
+subquery in WHERE, no conflict: trigger fired 4 times, fetches   8375821, values [1, 1, 1, 1]
+subquery in WHERE, conflict:    trigger fired 7 times, fetches  16751620, values [1, 1, 0, 1]
+== FB_PAGE_COPY=1
+subquery in SET,   no conflict: trigger fired 4 times, fetches    188032, values [1960000, 1920000, 1880000, 1840000]
+subquery in SET,   conflict:    trigger fired 7 times, fetches    329067, values [1960000, 1920000, 1880000, 1840000]
+subquery in WHERE, no conflict: trigger fired 4 times, fetches    188033, values [1, 1, 1, 1]
+subquery in WHERE, conflict:    trigger fired 7 times, fetches   2422991, values [1, 1, 0, 1]
