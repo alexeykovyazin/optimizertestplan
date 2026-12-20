@@ -86,8 +86,11 @@ STATS_KEYS = ("copies", "taken", "nottaken", "lostown", "lostcommit", "offstarts
 
 def page_copy_stats(cur):
     """Counters of the test build (process-wide), or None for a build without them."""
-    cur.execute("select rdb$get_context('SYSTEM', 'PAGE_COPY_STATS') from rdb$database")
-    value = cur.fetchone()[0]
+    try:
+        cur.execute("select rdb$get_context('SYSTEM', 'PAGE_COPY_STATS') from rdb$database")
+        value = cur.fetchone()[0]
+    except Exception:            # noqa: BLE001 - a vanilla build has no such variable
+        return None
     if not value:
         return None
     return {k: int(v) for k, v in (item.split("=") for item in value.split())}
