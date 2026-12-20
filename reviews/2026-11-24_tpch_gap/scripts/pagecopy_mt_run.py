@@ -49,7 +49,7 @@ for v in variants:
         gout = (g.stdout + g.stderr).strip()
         res.setdefault("info", {})["gfix"] = {"rc": g.returncode, "out": gout[:300]}
         # warnings (for example orphan back versions after a dropped connection) are reported, errors fail
-        gerr = [x for x in gout.splitlines() if x.strip() and "record level warnings" not in x
+        gerr = [x for x in gout.splitlines() if x.strip() and "warnings" not in x
                 and "Summary of validation errors" not in x]
         if g.returncode != 0 or gerr:
             res["ok"] = False
@@ -72,7 +72,11 @@ for v in variants:
 ok = True
 for v, res in results.items():
     if v.startswith("break:"):
-        if res.get("ok"):
+        # caught: the run failed, or its exact lines differ from the run with the copy off
+        if res.get("ok") and "off" in results and res.get("exact") and \
+                res.get("exact") != results["off"].get("exact"):
+            print("BREAK %s caught by the exact lines (oracle O5)" % v)
+        elif res.get("ok"):
             print("BREAK %s NOT CAUGHT: the test passed on a broken engine" % v)
             ok = False
     elif not res.get("ok"):
