@@ -48,7 +48,10 @@ for v in variants:
                             "-user", "SYSDBA", db], capture_output=True, text=True, env=env)
         gout = (g.stdout + g.stderr).strip()
         res.setdefault("info", {})["gfix"] = {"rc": g.returncode, "out": gout[:300]}
-        if g.returncode != 0 or gout:
+        # warnings (for example orphan back versions after a dropped connection) are reported, errors fail
+        gerr = [x for x in gout.splitlines() if x.strip() and "record level warnings" not in x
+                and "Summary of validation errors" not in x]
+        if g.returncode != 0 or gerr:
             res["ok"] = False
     res["variant"] = v
     res["wall"] = round(time.time() - t0, 1)

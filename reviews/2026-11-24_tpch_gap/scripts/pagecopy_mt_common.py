@@ -95,8 +95,12 @@ def stats_delta(after, before):
     return {k: after[k] - before[k] for k in STATS_KEYS}
 
 
+STOP_AT = [0.0]
+
+
 def stop_time(seconds):
-    return time.time() + seconds
+    STOP_AT[0] = time.time() + seconds
+    return STOP_AT[0]
 
 
 class Report:
@@ -218,3 +222,108 @@ def parse_args(argv, defaults):
         d = defaults[k]
         opts[k] = type(d)(v) if not isinstance(d, (list, tuple)) else v.split(",")
     return argv[1], argv[2], opts
+
+
+# ---------------------------------------------------------------- services in this process
+# Embedded Super holds the database file while it is open: gfix and gstat of another process cannot open it.
+# The service manager of this process can.
+
+def services():
+    return DRV.connect_server("service_mgr", user=DB_USER)
+
+
+def sweep(db, workers=None):
+    with services() as srv:
+        srv.database.sweep(database=db, parallel_workers=workers)
+
+
+def record_versions(db, tables):
+    """Total back versions of the tables (gstat -r): {table: versions}."""
+    lines = []
+    with services() as srv:
+        srv.database.get_statistics(database=db, flags=DRV.SrvStatFlag.RECORD_VERSIONS,
+                                    tables=[t.upper() for t in tables], callback=lines.append)
+    result, table = {}, None
+    for line in lines:
+        s = line.strip()
+        if s and "(" in s and ")" in s and s.split(" (")[0].upper() in [t.upper() for t in tables]:
+            table = s.split(" (")[0].upper()
+        if table and "total versions:" in s:
+            result[table] = int(s.split("total versions:")[1].split(",")[0])
+            table = None
+    return result
+
+
+# ---------------------------------------------------------------- sentinel: a stale copy detector for any test
+class Sentinel:
+    """Table SENT_X: 12 neighbouring keys on one data page; a toucher adds 1000 to V of all 12 records in one
+    transaction every `period` seconds (a page with back versions is not copied: between the touches the garbage
+    collection cleans the page and the readers copy it again). check(c, iso) reads the 12 records with an
+    explicit PSQL cursor (no copy) and then with a prepared statement that keeps its copy: in SNAPSHOT both
+    must be equal, in READ COMMITTED the later read can not show fewer touches. A stale copy fails this.
+    Use: s = Sentinel(con, report) after the database is made; s.toucher as a thread target;
+    s.check(connection, iso) from the readers (it keeps its own cursors per connection)."""
+
+    Q = "select count(*), sum(v) from sent_x where id between ? and ? plan (sent_x index (sent_x_pk))"
+    REF = """execute block (a integer = ?, b integer = ?) returns (c integer, s bigint) as
+      declare x bigint; declare cr cursor for (select v from sent_x where id between :a and :b);
+    begin c = 0; s = 0; open cr;
+      while (1 = 1) do begin fetch cr into :x; if (row_count = 0) then leave; c = c + 1; s = s + x; end
+      close cr; suspend; end"""
+
+    def __init__(self, con, report, db, period=3.0, create=True):
+        self.rep, self.db, self.period = report, db, period
+        k = con.cursor()
+        if create:
+            k.execute("create table sent_x (id integer not null, v bigint, pad varchar(300), "
+                      "constraint sent_x_pk primary key (id))")
+            con.commit()
+            k.execute("""execute block as declare i integer = 0; begin
+                while (i < 2000) do begin
+                  insert into sent_x values (:i, :i, lpad('', 250, uuid_to_char(gen_uuid()))); i = i + 1; end end""")
+            con.commit()
+        k.execute("select id, rdb$db_key from sent_x where id between 500 and 800 order by id")
+        run = []
+        for key, dbk in k.fetchall():
+            recno = int.from_bytes(dbk[4:8], "little")
+            if run and (key != run[-1][0] + 1 or recno != run[-1][1] + 1):
+                run = []
+            run.append((key, recno))
+            if len(run) == 14:
+                break
+        con.commit()
+        self.lo, self.hi = run[1][0], run[12][0]
+        self.base = sum(range(self.lo, self.hi + 1))
+        self.cursors = {}
+
+    def toucher(self):
+        c = connect(self.db)
+        c.main_transaction.default_tpb = tpb("RCC")
+        k = c.cursor()
+        while time.time() < STOP_AT[0]:
+            time.sleep(self.period)
+            try:
+                k.execute("update sent_x set v = v + 1000 where id between ? and ?", (self.lo, self.hi))
+                c.commit()
+                self.rep.count("sentinel_touches")
+            except Exception as exc:     # noqa: BLE001
+                self.rep.error("sentinel toucher", exc)
+                c.rollback()
+        c.close()
+
+    def check(self, c, iso):
+        ks = self.cursors.get(id(c))
+        if ks is None:
+            ks = self.cursors[id(c)] = (c.cursor(), c.cursor())
+        kref, kq = ks
+        kref.execute(self.REF, (self.lo, self.hi))
+        ref = tuple(kref.fetchone())
+        kq.execute(self.Q, (self.lo, self.hi))
+        row = tuple(kq.fetchone())
+        n_ref, r1 = divmod(int(ref[1]) - self.base, 12000)
+        n_copy, r2 = divmod(int(row[1]) - self.base, 12000)
+        if ref[0] != 12 or row[0] != 12 or r1 or r2:
+            self.rep.violation("sentinel O1", (iso, ref, row))
+        elif (iso == "SN" and n_copy != n_ref) or n_copy < n_ref:
+            self.rep.violation("sentinel stale copy", (iso, n_ref, n_copy))
+        self.rep.count("sentinel_checks")
