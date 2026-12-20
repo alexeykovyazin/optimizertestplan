@@ -1,0 +1,1 @@
+Total: 40609, Success: 73.0%, TPS: 5.4, Lat: avg=4.685s min=10ms max=30s p50=2s p95=30s p99=30s, Workers: 0/16, Conns: 0, Profile: oltp-emul

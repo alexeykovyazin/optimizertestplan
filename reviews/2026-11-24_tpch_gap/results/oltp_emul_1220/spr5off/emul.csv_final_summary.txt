@@ -1,0 +1,254 @@
+=== FINAL DETAILED SUMMARY ===
+Generated: 2026-12-20T12:31:51+01:00  Version: -
+Config: dsn=SYSDBA:***@localhost:3056/E:\fbdata\oltp\oltpemul_run.fdb profile=oltp-emul conns=16..16 tx-timeout=10s extended=false noLimbo=false hardDrop=false(3000ms)
+
+Totals:
+  Elapsed: 2h5m22.468369s  Units: 39745 total, 29050 OK (73.1%), 10695 err  TPS: 5.3
+  Score (main phase): 212 ops/min
+
+Latency:
+  avg=4.754s min=10ms max=30s p50=2s p95=30s p99=30s
+  <25ms: 1
+  <50ms: 65
+  <100ms: 486
+  <250ms: 1739
+  <500ms: 4418
+  <1000ms: 9650
+  <2000ms: 10560
+  <5000ms: 3618
+  <10000ms: 2636
+  <30000ms: 6572
+
+Concurrency:
+  Workers cur/max: 0/16  Conns cur/min/max: 0/1/16  Pool rebuilds ok/failed: 0/0
+
+Phases (actual):
+  warmup   10:26:29 -> 10:31:29 (5m0.4641672s)
+  main     10:31:29 -> 12:31:29 (1h59m59.9985609s)
+  cooldown 12:31:29 -> 12:31:49 (20.0008297s)
+
+Teardown:
+  stopFailures=0 reaped=2 drain=0s
+
+Errors:
+  taxonomy: total=4126 expected=4126 UNEXPECTED=0 retryable=1432
+  kind deadlock:                1432
+  kind unknown_error:           2694
+  top messages:
+      14x unit sp_supplier_order: rejected: unit sp_supplier_order: exception 10 EX_CANT_FIND_ROW_FOR_QDISTR no rows found for FIFO-distribution: optype=1200, rows in tmp$shopping_cart=1 At procedure 'SP_MAKE_Q…
+         first=10:26:30 last=12:10:56
+      13x unit sp_supplier_invoice: rejected: unit sp_supplier_invoice: exception 10 EX_CANT_FIND_ROW_FOR_QDISTR no rows found for FIFO-distribution: optype=2000, rows in tmp$shopping_cart=1 At procedure 'SP_MA…
+         first=10:26:35 last=10:57:21
+      10x unit sp_customer_reserve: rejected: unit sp_customer_reserve: exception 10 EX_CANT_FIND_ROW_FOR_QDISTR no rows found for FIFO-distribution: optype=3300, rows in tmp$shopping_cart=1 At procedure 'SP_MA…
+         first=10:28:26 last=11:38:48
+       8x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 4805 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:26:40 last=10:26:42
+       8x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 7337 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:27:59 last=10:28:05
+       8x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 9165 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:29:30 last=10:29:35
+       7x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 7784 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:28:18 last=10:28:25
+       7x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 8344 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:28:53 last=10:28:54
+       6x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 6866 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:27:42 last=10:27:51
+       6x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 8981 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:29:20 last=10:29:27
+       5x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 5262 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:26:51 last=10:26:52
+       5x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 5473 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:26:56 last=10:26:59
+       5x unit sp_supplier_invoice: rejected: unit sp_supplier_invoice: exception 10 EX_CANT_FIND_ROW_FOR_QDISTR no rows found for FIFO-distribution: optype=2000, rows in tmp$shopping_cart=2 At procedure 'SP_MA…
+         first=10:26:35 last=10:28:35
+       4x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 3815 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:26:29 last=10:26:29
+       4x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 4188 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:26:33 last=10:26:34
+       4x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 8437 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:28:57 last=10:29:00
+       4x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 9476 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:29:49 last=10:29:54
+       3x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 5671 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:27:00 last=10:27:02
+       3x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 6384 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:27:31 last=10:27:33
+       3x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 8052 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:28:31 last=10:28:31
+       3x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 8715 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:29:05 last=10:29:10
+       3x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 9331 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:29:38 last=10:29:45
+       3x unit sp_supplier_order: rejected: unit sp_supplier_order: exception 10 EX_CANT_FIND_ROW_FOR_QDISTR no rows found for FIFO-distribution: optype=1200, rows in tmp$shopping_cart=2 At procedure 'SP_MAKE_Q…
+         first=10:26:30 last=10:26:39
+       2x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 4067 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:26:32 last=10:26:32
+       2x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 4398 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:26:35 last=10:26:35
+       2x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 4579 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:26:37 last=10:26:37
+       2x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 5395 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:26:54 last=10:26:54
+       2x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 6059 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:27:14 last=10:27:14
+       2x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 6408 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:27:31 last=10:27:31
+       2x unit sp_add_invoice_to_stock: conflict: unit sp_add_invoice_to_stock: deadlock update conflicts with concurrent update concurrent transaction number is 6623 At procedure 'SP_LOCK_SELECTED_DOC' line: 8…
+         first=10:27:37 last=10:27:38
+
+Units (top 20 by failure):
+  unit                               attempts       ok  conflict  rejected  failure    avgMs    maxMs
+  sp_add_invoice_to_stock                3073      352       478         4     2239     8058    10047
+  sp_supplier_order                      3291     1544         0        19     1728     7675    10078
+  sp_supplier_invoice                    3191     1571         0        18     1602     7491    10055
+  sp_customer_reserve                     954      543         0        11      400     6526    10046
+  sp_cancel_supplier_order                445       62        61         0      322     8172    10031
+  sp_cancel_adding_invoice                488      271        35         0      182     6202    10042
+  sp_cancel_client_order                 1496     1402        15         0       79     4318    10011
+  sp_cancel_supplier_invoice              465      383        65         0       17     3592    10021
+  srv_recalc_idx_stat                    4746     3722         0      1024        0      795     3065
+  sp_client_order                        4609     4609         0         0        0     1112     2840
+  sp_reserve_write_off                   3780     2105       640      1035        0      998     4871
+  sp_pay_from_customer                   3496     3496         0         0        0      946     3249
+  sp_pay_to_supplier                     3188     3188         0         0        0      869     3136
+  srv_make_invnt_saldo                   1739     1523         0       216        0      916     2795
+  srv_make_money_saldo                   1604     1469         0       135        0      849     2638
+  sp_cancel_write_off                     971      968         3         0        0     1259     2999
+  sp_cancel_customer_reserve              739      384       125       230        0     1069     5323
+  sp_cancel_pay_from_customer             724      722         2         0        0      987     2419
+  sp_cancel_pay_to_supplier               493      485         8         0        0      973     2271
+  srv_aggregate_perf_data                 253      251         0         2        0      804     1937
+
+Emul:
+  units ok=29049/39744  score=212/min  workingMode=-
+  invariants: verdict=ok disabled=false checks=125 ok=73 transient=52 hard=0
+  invariants last reason: emul: invariant SRV_MAKE_MONEY_SALDO failed: exception 8 EX_CANT_LOCK_SEMAPHORE_RECORD 2026-12-20T12:30:31.1700 ATT_38 TRA_87884 can`t lock semaphores.id=1, deferred At procedure 'SRV_MAKE_MONEY_SALDO…
+  memory peaks: db=412MB att=2MB trn=0MB stmt=0MB
+
+Timeline (per-minute OK/err, avg ms):
+  m1   ok=1405   err=154    avg=692ms
+  m2   ok=773    err=100    avg=1382ms
+  m3   ok=547    err=84     avg=2022ms
+  m4   ok=416    err=81     avg=2839ms
+  m5   ok=424    err=87     avg=2823ms
+  m6   ok=440    err=73     avg=2692ms
+  m7   ok=415    err=85     avg=3002ms
+  m8   ok=411    err=85     avg=2920ms
+  m9   ok=362    err=65     avg=3445ms
+  m10  ok=314    err=67     avg=3962ms
+  m11  ok=340    err=69     avg=3594ms
+  m12  ok=352    err=73     avg=3561ms
+  m13  ok=265    err=67     avg=4384ms
+  m14  ok=387    err=73     avg=3293ms
+  m15  ok=352    err=68     avg=3279ms
+  m16  ok=337    err=60     avg=3564ms
+  m17  ok=286    err=65     avg=4245ms
+  m18  ok=307    err=85     avg=3953ms
+  m19  ok=296    err=60     avg=4143ms
+  m20  ok=326    err=82     avg=3832ms
+  m21  ok=315    err=75     avg=3752ms
+  m22  ok=227    err=72     avg=5195ms
+  m23  ok=289    err=67     avg=4269ms
+  m24  ok=312    err=74     avg=3760ms
+  m25  ok=259    err=73     avg=4575ms
+  m26  ok=282    err=73     avg=4102ms
+  m27  ok=289    err=78     avg=4060ms
+  m28  ok=250    err=87     avg=4721ms
+  m29  ok=266    err=82     avg=4404ms
+  m30  ok=223    err=75     avg=4879ms
+  m31  ok=214    err=79     avg=5562ms
+  m32  ok=248    err=82     avg=4649ms
+  m33  ok=250    err=77     avg=4729ms
+  m34  ok=277    err=84     avg=3901ms
+  m35  ok=196    err=71     avg=5707ms
+  m36  ok=235    err=78     avg=4984ms
+  m37  ok=241    err=78     avg=4718ms
+  m38  ok=247    err=95     avg=4394ms
+  m39  ok=206    err=102    avg=4763ms
+  m40  ok=208    err=99     avg=5094ms
+  m41  ok=255    err=94     avg=4160ms
+  m42  ok=203    err=99     avg=5172ms
+  m43  ok=215    err=85     avg=4942ms
+  m44  ok=234    err=91     avg=4487ms
+  m45  ok=231    err=85     avg=4842ms
+  m46  ok=232    err=91     avg=4566ms
+  m47  ok=195    err=97     avg=5296ms
+  m48  ok=199    err=78     avg=5371ms
+  m49  ok=186    err=96     avg=5389ms
+  m50  ok=196    err=96     avg=5311ms
+  m51  ok=229    err=84     avg=4793ms
+  m52  ok=199    err=86     avg=5153ms
+  m53  ok=184    err=92     avg=5695ms
+  m54  ok=221    err=88     avg=4850ms
+  m55  ok=186    err=81     avg=5940ms
+  m56  ok=182    err=77     avg=6145ms
+  m57  ok=184    err=86     avg=5616ms
+  m58  ok=179    err=98     avg=5695ms
+  m59  ok=189    err=89     avg=5491ms
+  m60  ok=211    err=97     avg=5224ms
+  m61  ok=178    err=80     avg=5788ms
+  m62  ok=180    err=108    avg=5553ms
+  m63  ok=180    err=94     avg=5503ms
+  m64  ok=154    err=87     avg=6149ms
+  m65  ok=199    err=92     avg=5318ms
+  m66  ok=200    err=84     avg=5556ms
+  m67  ok=190    err=83     avg=5654ms
+  m68  ok=169    err=89     avg=5785ms
+  m69  ok=185    err=90     avg=5621ms
+  m70  ok=177    err=80     avg=5964ms
+  m71  ok=162    err=98     avg=5980ms
+  m72  ok=174    err=93     avg=5773ms
+  m73  ok=177    err=98     avg=5855ms
+  m74  ok=174    err=89     avg=5666ms
+  m75  ok=190    err=79     avg=5462ms
+  m76  ok=195    err=93     avg=5213ms
+  m77  ok=190    err=96     avg=5146ms
+  m78  ok=189    err=113    avg=5115ms
+  m79  ok=189    err=92     avg=5404ms
+  m80  ok=206    err=93     avg=5071ms
+  m81  ok=193    err=92     avg=5332ms
+  m82  ok=163    err=91     avg=5830ms
+  m83  ok=175    err=98     avg=5854ms
+  m84  ok=198    err=104    avg=4852ms
+  m85  ok=214    err=114    avg=4818ms
+  m86  ok=175    err=87     avg=5885ms
+  m87  ok=184    err=86     avg=5528ms
+  m88  ok=142    err=96     avg=6744ms
+  m89  ok=168    err=85     avg=5785ms
+  m90  ok=170    err=88     avg=6262ms
+  m91  ok=183    err=85     avg=5637ms
+  m92  ok=173    err=84     avg=6083ms
+  m93  ok=165    err=79     avg=6203ms
+  m94  ok=157    err=87     avg=6231ms
+  m95  ok=185    err=100    avg=5312ms
+  m96  ok=168    err=84     avg=5707ms
+  m97  ok=158    err=89     avg=6418ms
+  m98  ok=151    err=76     avg=6478ms
+  m99  ok=158    err=87     avg=6356ms
+  m100 ok=160    err=81     avg=6695ms
+  m101 ok=143    err=73     avg=7142ms
+  m102 ok=136    err=71     avg=7456ms
+  m103 ok=168    err=82     avg=6160ms
+  m104 ok=164    err=101    avg=5831ms
+  m105 ok=159    err=83     avg=6118ms
+  m106 ok=152    err=85     avg=6321ms
+  m107 ok=154    err=86     avg=6617ms
+  m108 ok=155    err=91     avg=6018ms
+  m109 ok=150    err=82     avg=6895ms
+  m110 ok=166    err=75     avg=6241ms
+  m111 ok=189    err=76     avg=5294ms
+  m112 ok=163    err=91     avg=6196ms
+  m113 ok=161    err=83     avg=5831ms
+  m114 ok=140    err=92     avg=6865ms
+  m115 ok=188    err=82     avg=5614ms
+  m116 ok=157    err=60     avg=6727ms
+  m117 ok=170    err=86     avg=5993ms
+  m118 ok=159    err=83     avg=6402ms
+  m119 ok=167    err=78     avg=6402ms
+  m120 ok=171    err=95     avg=5566ms
+  m121 ok=157    err=89     avg=6278ms
+  m122 ok=165    err=85     avg=5961ms
+  m123 ok=152    err=98     avg=6448ms
+  m124 ok=152    err=81     avg=6765ms
+  m125 ok=166    err=72     avg=6079ms
+  m126 ok=49     err=17     avg=4754ms

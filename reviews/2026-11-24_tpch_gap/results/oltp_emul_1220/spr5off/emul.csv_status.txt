@@ -1,0 +1,6 @@
+System Status:
+  Profile:             oltp-emul
+  Scheduler:           Phase: cooldown (100.0%), Workers: 0, Elapsed: 2h5m20.4623339s
+  Cache:               
+  Test Duration:       2h5m22.4705982s
+  Last Report:         0s ago

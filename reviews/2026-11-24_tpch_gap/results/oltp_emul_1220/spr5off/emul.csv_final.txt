@@ -1,0 +1,57 @@
+
+=== FINAL LOAD TEST REPORT ===
+
+Summary:
+Total: 39745, Success: 73.1%, TPS: 5.3, Lat: avg=4.754s min=10ms max=30s p50=2s p95=30s p99=30s, Workers: 0/16, Conns: 0, Profile: oltp-emul
+
+Operation Distribution:
+  sp_pay_to_supplier: 3188
+  sp_cancel_pay_from_customer: 724
+  srv_make_invnt_saldo: 1739
+  sp_cancel_pay_to_supplier: 493
+  sp_supplier_invoice: 3191
+  sp_customer_reserve: 954
+  sp_pay_from_customer: 3496
+  sp_cancel_supplier_order: 445
+  sp_add_invoice_to_stock: 3073
+  sp_reserve_write_off: 3780
+  sp_client_order: 4609
+  sp_cancel_write_off: 971
+  sp_cancel_customer_reserve: 739
+  sp_supplier_order: 3291
+  srv_aggregate_perf_data: 253
+  sp_cancel_client_order: 1496
+  srv_make_money_saldo: 1604
+  sp_cancel_supplier_invoice: 465
+  srv_recalc_idx_stat: 4746
+  sp_cancel_adding_invoice: 488
+
+
+Error Distribution:
+  unknown_error: 2694
+  deadlock: 1432
+
+
+Latency Distribution:
+  <5ms: 0 (0.0%)
+  <10ms: 0 (0.0%)
+  <25ms: 1 (0.0%)
+  <50ms: 65 (0.2%)
+  <100ms: 486 (1.2%)
+  <250ms: 1739 (4.4%)
+  <500ms: 4418 (11.1%)
+  <1000ms: 9650 (24.3%)
+  <2000ms: 10560 (26.6%)
+  <5000ms: 3618 (9.1%)
+  <10000ms: 2636 (6.6%)
+  <30000ms: 6572 (16.5%)
+  <60000ms: 0 (0.0%)
+  >=60000ms: 0 (0.0%)
+
+
+System Configuration:
+  Profile: oltp-emul
+  Scheduler: Phase: cooldown (100.0%), Workers: 0, Elapsed: 2h5m20.4623339s
+  Cache: 
+
+Test Duration: 2h5m22.4689229s

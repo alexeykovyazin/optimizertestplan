@@ -1,0 +1,14 @@
+Performance Summary:
+  Total Operations:    40609
+  Successful:          29655 (73.0%)
+  Failed:              10954
+  Total TPS:           5.4
+  Interval TPS:        0.0
+  Average Latency:     4.685s
+  50th Percentile:     2s
+  95th Percentile:     30s
+  99th Percentile:     30s
+  Min Latency:         10ms
+  Max Latency:         30s
+  Max Workers:         16
+  Current Workers:     0
