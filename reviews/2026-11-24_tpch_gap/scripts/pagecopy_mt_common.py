@@ -56,6 +56,10 @@ def create_db(path, page_size=8192):
         os.remove(path)
     subprocess.run([tool("isql"), "-q", "-user", DB_USER], text=True, check=True, stdout=subprocess.DEVNULL,
                    input="create database '%s' page_size %d default character set utf8;\n" % (path, page_size))
+    # forced writes off: with forced writes a sweep after heavy updates writes the pages one by one to disk
+    # (seen on Linux: 36 GB of writes in 40 minutes for a database of 500 MB); the copy does not depend on it
+    subprocess.run([tool("gfix"), "-write", "async", "-user", DB_USER, path], check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def connect(db):
