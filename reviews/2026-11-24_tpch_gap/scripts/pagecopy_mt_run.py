@@ -23,7 +23,9 @@ limit = seconds * 3 + 600
 
 results = {}
 for v in variants:
-    env = dict(os.environ)
+    env = dict(os.environ, FIREBIRD=os.path.abspath(root))
+    if os.name != "nt":                  # gfix of the root needs its libraries
+        env["LD_LIBRARY_PATH"] = os.path.join(os.path.abspath(root), "lib")
     env.pop("FB_PAGE_COPY", None)
     env.pop("FB_PAGE_COPY_BREAK", None)
     if v == "off":
