@@ -1,0 +1,23 @@
+# Classic, page copy OFF, 5 repeats: previous PR build (mt_pr1) and new build (mt)
+mt_pr1 15_cancel 1 ok=True    38.2s violations=0 
+mt_pr1 06_gc 1 ok=False   33.6s violations=1       1 "detail": "page N, page Ntype 4 lock denied" 
+mt 15_cancel 1 ok=False   31.6s violations=1       1 "detail": "operation was cancelled" 
+mt 06_gc 1 ok=False   42.1s violations=1       1 "detail": "transaction marked invalid and cannot be committed" 
+mt_pr1 15_cancel 2 ok=False   31.6s violations=1       1 "detail": "operation was cancelled" 
+mt_pr1 06_gc 2 ok=True    33.2s violations=0 
+mt 15_cancel 2 ok=False   31.7s violations=1       1 "detail": "operation was cancelled" 
+mt 06_gc 2 ok=False   41.9s violations=1       1 "detail": "page N, page Ntype 5 lock denied" 
+mt_pr1 15_cancel 3 ok=True    31.7s violations=0 
+mt_pr1 06_gc 3 ok=True    32.7s violations=0 
+mt 15_cancel 3 ok=True    35.9s violations=0 
+mt 06_gc 3 ok=False   18.4s violations=0 
+mt_pr1 15_cancel 4 ok=False   31.7s violations=1       1 "detail": "operation was cancelled" 
+mt_pr1 06_gc 4 ok=False   35.8s violations=1       1 "detail": "transaction marked invalid and cannot be committed" 
+mt 15_cancel 4 ok=True    31.6s violations=0 
+mt 06_gc 4 ok=False   33.5s violations=2       1 "detail": "page N, page Ntype 4 lock conversion denied"       1 "detail": "page N, page Ntype 5 lock denied" 
+mt_pr1 15_cancel 5 ok=True    31.6s violations=0 
+mt_pr1 06_gc 5 ok=True    33.6s violations=0 
+mt 15_cancel 5 ok=True    31.7s violations=0 
+mt 06_gc 5 ok=False   28.3s violations=0 
+
+[exited with code 0]

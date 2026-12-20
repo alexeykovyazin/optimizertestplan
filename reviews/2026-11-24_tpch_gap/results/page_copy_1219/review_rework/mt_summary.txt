@@ -1,0 +1,25 @@
+# multi-thread tests, new build, 30 s, variants: copy off / copy on. root: ss = SuperServer, cl = Classic, sc = SuperClassic,
+# *0 = ReadConsistency 0, ss_bg / ss_coop = GCPolicy background / cooperative
+cl0_02  off ok=True 39.3s violations=0; on ok=True 41.8s violations=0; PASS
+cl_03  off ok=True 31.8s violations=0; on ok=True 32.6s violations=0; PASS
+cl_04  off ok=True 31.1s violations=0; on ok=True 31.1s violations=0; PASS
+cl_05  off ok=True 34.3s violations=0; on ok=True 34.6s violations=0; PASS
+cl_06  off ok=False 33.6s violations=50; on ok=True 32.8s violations=0; FAIL
+cl_11  off ok=True 16.8s violations=0; on ok=True 16.7s violations=0; PASS
+cl_13  off ok=True 31.4s violations=0; on ok=True 31.5s violations=0; PASS
+cl_14  off ok=True 31.0s violations=0; on ok=True 31.0s violations=0; PASS
+cl_15  off ok=False 31.8s violations=1; on ok=True 31.8s violations=0; FAIL
+sc0_02  off ok=True 37.2s violations=0; on ok=True 39.1s violations=0; PASS
+sc_11  off ok=True 16.4s violations=0; on ok=True 17.1s violations=0; PASS
+ss0_02  off ok=True 39.0s violations=0; on ok=True 39.6s violations=0; PASS
+ss_01  off ok=True 32.7s violations=0; on ok=True 32.5s violations=0; PASS
+ss_04  off ok=True 31.1s violations=0; on ok=True 31.0s violations=0; PASS
+ss_05  off ok=True 35.8s violations=0; on ok=True 35.7s violations=0; PASS
+ss_06  off ok=True 40.7s violations=0; on ok=True 36.3s violations=0; PASS
+ss_11  off ok=True 15.8s violations=0; on ok=True 15.4s violations=0; PASS
+ss_12  off ok=True 38.3s violations=0; on ok=True 40.4s violations=0; PASS
+ss_13  off ok=True 31.4s violations=0; on ok=True 31.3s violations=0; PASS
+ss_14  off ok=True 31.0s violations=0; on ok=True 30.9s violations=0; PASS
+ss_15  off ok=True 31.8s violations=0; on ok=True 41.3s violations=0; PASS
+ss_bg_06  off ok=True 38.0s violations=0; on ok=True 36.2s violations=0; PASS
+ss_coop_06  off ok=True 32.7s violations=0; on ok=True 34.0s violations=0; PASS

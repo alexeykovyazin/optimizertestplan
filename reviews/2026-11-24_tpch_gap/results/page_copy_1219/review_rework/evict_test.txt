@@ -1,0 +1,3 @@
+# evict test, 100 cursors, 60 rounds: mode, copy, digest
+# (SuperServer: SN RCV RCN RCC; Classic: SN) - all digests 0a2e6cec2141812f700784a23c8fb100066faef4, copy off = copy on
+# test-only build, invalidation by own change switched off: digest b399c8e7fed456bfc6d1f3546e45632cf26208f7 (wrong, 879356 rows)

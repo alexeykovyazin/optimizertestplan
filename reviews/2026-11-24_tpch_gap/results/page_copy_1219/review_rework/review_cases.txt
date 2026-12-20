@@ -1,0 +1,72 @@
+previous PR build | ins (snapshot)               copy off    1.697 s     3084230 fetches  
+previous PR build | loop (snapshot)              copy off    0.332 s     1208087 fetches  
+previous PR build | scan (snapshot)              copy off    0.439 s     2093929 fetches  [(2000000, 51000000)]
+previous PR build | scan (rcv, alone)            copy off    0.437 s     2093929 fetches  [(2000000, 51000000)]
+previous PR build | range (rcv, alone)           copy off    0.434 s     1518708 fetches  [(1500000, 38250000)]
+previous PR build | join (rcv, alone)            copy off    0.737 s     2021514 fetches  [(500000, 3950000)]
+previous PR build | scan (rcv, commits)          copy off    0.498 s     2093929 fetches  [(2000000, 51000000)]
+previous PR build | range (rcv, commits)         copy off    0.506 s     1518708 fetches  [(1500000, 38250000)]
+previous PR build | join (rcv, commits)          copy off    0.834 s     2021514 fetches  [(500000, 3950000)]
+previous PR build | ins (snapshot)               copy on     0.843 s     3084230 fetches  
+previous PR build | loop (snapshot)              copy on     0.345 s     1206947 fetches  
+previous PR build | scan (snapshot)              copy on     0.287 s       46982 fetches  [(2000000, 51000000)]
+previous PR build | scan (rcv, alone)            copy on     0.290 s       46982 fetches  [(2000000, 51000000)]
+previous PR build | range (rcv, alone)           copy on     0.332 s       36303 fetches  [(1500000, 38250000)]
+previous PR build | join (rcv, alone)            copy on     0.651 s     1010777 fetches  [(500000, 3950000)]
+previous PR build | scan (rcv, commits)          copy on     0.316 s       48105 fetches  [(2000000, 51000000)]
+previous PR build | range (rcv, commits)         copy on     0.367 s       40080 fetches  [(1500000, 38250000)]
+previous PR build | join (rcv, commits)          copy on     0.729 s     1020067 fetches  [(500000, 3950000)]
+new build         | ins (snapshot)               copy off    0.750 s     3141611 fetches  
+new build         | loop (snapshot)              copy off    0.324 s     1208087 fetches  
+new build         | scan (snapshot)              copy off    0.428 s     2093929 fetches  [(2000000, 51000000)]
+new build         | scan (rcv, alone)            copy off    0.431 s     2093929 fetches  [(2000000, 51000000)]
+new build         | range (rcv, alone)           copy off    0.431 s     1518708 fetches  [(1500000, 38250000)]
+new build         | join (rcv, alone)            copy off    0.651 s     2021514 fetches  [(500000, 3950000)]
+new build         | scan (rcv, commits)          copy off    0.487 s     2093929 fetches  [(2000000, 51000000)]
+new build         | range (rcv, commits)         copy off    0.511 s     1518708 fetches  [(1500000, 38250000)]
+new build         | join (rcv, commits)          copy off    0.774 s     2021515 fetches  [(500000, 3950000)]
+new build         | ins (snapshot)               copy on     0.698 s     2100787 fetches  
+new build         | loop (snapshot)              copy on     0.311 s     1010037 fetches  
+new build         | scan (snapshot)              copy on     0.286 s       46982 fetches  [(2000000, 51000000)]
+new build         | scan (rcv, alone)            copy on     0.259 s       46982 fetches  [(2000000, 51000000)]
+new build         | range (rcv, alone)           copy on     0.331 s       36303 fetches  [(1500000, 38250000)]
+new build         | join (rcv, alone)            copy on     0.617 s     1010777 fetches  [(500000, 3950000)]
+new build         | scan (rcv, commits)          copy on     0.308 s       46982 fetches  [(2000000, 51000000)]
+new build         | range (rcv, commits)         copy on     0.353 s       44533 fetches  [(1500000, 38250000)]
+new build         | join (rcv, commits)          copy on     0.672 s     1015112 fetches  [(500000, 3950000)]
+previous PR build | ins (snapshot)               copy off    0.743 s     3141611 fetches  
+previous PR build | loop (snapshot)              copy off    0.323 s     1208087 fetches  
+previous PR build | scan (snapshot)              copy off    0.422 s     2093929 fetches  [(2000000, 51000000)]
+previous PR build | scan (rcv, alone)            copy off    0.424 s     2093929 fetches  [(2000000, 51000000)]
+previous PR build | range (rcv, alone)           copy off    0.432 s     1518708 fetches  [(1500000, 38250000)]
+previous PR build | join (rcv, alone)            copy off    0.668 s     2021514 fetches  [(500000, 3950000)]
+previous PR build | scan (rcv, commits)          copy off    0.467 s     2093929 fetches  [(2000000, 51000000)]
+previous PR build | range (rcv, commits)         copy off    0.500 s     1518708 fetches  [(1500000, 38250000)]
+previous PR build | join (rcv, commits)          copy off    0.803 s     2021514 fetches  [(500000, 3950000)]
+previous PR build | ins (snapshot)               copy on     0.750 s     3141611 fetches  
+previous PR build | loop (snapshot)              copy on     0.332 s     1207365 fetches  
+previous PR build | scan (snapshot)              copy on     0.277 s       46982 fetches  [(2000000, 51000000)]
+previous PR build | scan (rcv, alone)            copy on     0.277 s       46982 fetches  [(2000000, 51000000)]
+previous PR build | range (rcv, alone)           copy on     0.343 s       36303 fetches  [(1500000, 38250000)]
+previous PR build | join (rcv, alone)            copy on     0.645 s     1010777 fetches  [(500000, 3950000)]
+previous PR build | scan (rcv, commits)          copy on     0.342 s       48000 fetches  [(2000000, 51000000)]
+previous PR build | range (rcv, commits)         copy on     0.371 s       39994 fetches  [(1500000, 38250000)]
+previous PR build | join (rcv, commits)          copy on     0.759 s     1020078 fetches  [(500000, 3950000)]
+new build         | ins (snapshot)               copy off    0.735 s     3089075 fetches  
+new build         | loop (snapshot)              copy off    0.322 s     1207733 fetches  
+new build         | scan (snapshot)              copy off    0.429 s     2093929 fetches  [(2000000, 51000000)]
+new build         | scan (rcv, alone)            copy off    0.428 s     2093929 fetches  [(2000000, 51000000)]
+new build         | range (rcv, alone)           copy off    0.431 s     1518708 fetches  [(1500000, 38250000)]
+new build         | join (rcv, alone)            copy off    0.695 s     2021514 fetches  [(500000, 3950000)]
+new build         | scan (rcv, commits)          copy off    0.468 s     2093929 fetches  [(2000000, 51000000)]
+new build         | range (rcv, commits)         copy off    0.485 s     1518708 fetches  [(1500000, 38250000)]
+new build         | join (rcv, commits)          copy off    0.767 s     2021514 fetches  [(500000, 3950000)]
+new build         | ins (snapshot)               copy on     0.709 s     2153323 fetches  
+new build         | loop (snapshot)              copy on     0.315 s     1010395 fetches  
+new build         | scan (snapshot)              copy on     0.294 s       46982 fetches  [(2000000, 51000000)]
+new build         | scan (rcv, alone)            copy on     0.286 s       46982 fetches  [(2000000, 51000000)]
+new build         | range (rcv, alone)           copy on     0.335 s       36303 fetches  [(1500000, 38250000)]
+new build         | join (rcv, alone)            copy on     0.631 s     1010777 fetches  [(500000, 3950000)]
+new build         | scan (rcv, commits)          copy on     0.317 s       46982 fetches  [(2000000, 51000000)]
+new build         | range (rcv, commits)         copy on     0.400 s       36303 fetches  [(1500000, 38250000)]
+new build         | join (rcv, commits)          copy on     0.725 s     1010778 fetches  [(500000, 3950000)]
