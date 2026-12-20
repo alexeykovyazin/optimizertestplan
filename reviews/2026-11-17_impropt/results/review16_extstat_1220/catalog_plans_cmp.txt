@@ -1,0 +1,12 @@
+off_tpch: queries 22/22 (22 common), plans 22 -> 22, status differs 0, changed 0 (replayed 0), structural 0
+off_jcch: queries 44/44 (44 common), plans 44 -> 44, status differs 0, changed 0 (replayed 0), structural 0
+off_dsb: queries 465/465 (465 common), plans 465 -> 465, status differs 0, changed 0 (replayed 0), structural 0
+off_imdb: queries 5834/5834 (5834 common), plans 5834 -> 5834, status differs 0, changed 0 (replayed 0), structural 0
+off_stats: queries 3381/3381 (3381 common), plans 3381 -> 3381, status differs 0, changed 0 (replayed 0), structural 0
+ss_off: queries 18251/18251 (18251 common), plans 17936 -> 17936, status differs 0, changed 0 (replayed 0), structural 0
+all_tpch: queries 22/22 (22 common), plans 22 -> 22, status differs 0, changed 0 (replayed 0), structural 0
+all_jcch: queries 44/44 (44 common), plans 44 -> 44, status differs 0, changed 0 (replayed 0), structural 0
+all_dsb: queries 465/465 (465 common), plans 465 -> 465, status differs 0, changed 0 (replayed 0), structural 0
+all_imdb: queries 5834/5834 (5834 common), plans 5834 -> 5834, status differs 0, changed 0 (replayed 0), structural 0
+all_stats: queries 3381/3381 (3381 common), plans 3381 -> 3381, status differs 0, changed 0 (replayed 0), structural 0
+ss_all: queries 18251/18251 (18251 common), plans 17936 -> 17936, status differs 0, changed 0 (replayed 0), structural 0

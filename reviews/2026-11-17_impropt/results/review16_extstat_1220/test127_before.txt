@@ -1,0 +1,115 @@
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (inner) (keys: 2, total key length: 8, counted streams: 1) (rows=1.00)
+            -> Table "SU" as "S1" Full Scan (rows=50.00)
+            -> Record Buffer (record length: 33) (rows=50.00)
+                -> Table "SU" as "S2" Full Scan (rows=50.00)
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (inner) (keys: 2, total key length: 8, counted streams: 1) (rows=2480.62)
+            -> Table "E" as "E1" Full Scan (rows=81.00)
+            -> Record Buffer (record length: 33) (rows=81.00)
+                -> Table "E" as "E2" Full Scan (rows=81.00)
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (inner) (keys: 2, total key length: 8, counted streams: 1) (rows=1.00)
+            -> Table "T" as "T1" Full Scan (rows=1000.00)
+            -> Record Buffer (record length: 33) (rows=1000.00)
+                -> Table "T" as "T2" Full Scan (rows=1000.00)
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Hash Join (inner) (keys: 2, total key length: 8, counted streams: 1) (rows=80189.10)
+            -> Table "T" as "T1" Full Scan (rows=1000.00)
+            -> Record Buffer (record length: 33) (rows=1000.00)
+                -> Table "T" as "T2" Full Scan (rows=1000.00)
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Nested Loop Join (semi) (rows=7000.00)
+            -> Table "L" Full Scan (rows=10000.00)
+            -> Filter (rows=1.00)
+                -> Table "S" Access By ID (rows=1.00)
+                    -> Bitmap
+                        -> Index "S_AB" Range Scan (full match)
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Nested Loop Join (anti) (rows=3000.00)
+            -> Table "L" Full Scan (rows=10000.00)
+            -> Filter (rows=1.00)
+                -> Table "S" Access By ID (rows=1.00)
+                    -> Bitmap
+                        -> Index "S_AB" Range Scan (full match)
+
+PLAN HASH (S1 NATURAL, S2 NATURAL)
+
+Q                          C 
+====== ===================== 
+E01                       50 
+
+
+PLAN HASH (E1 NATURAL, E2 NATURAL)
+
+Q                          C 
+====== ===================== 
+E02                      100 
+
+
+PLAN HASH (T1 NATURAL, T2 NATURAL)
+
+Q                          C 
+====== ===================== 
+E03                    81100 
+
+
+PLAN HASH (T1 NATURAL, T2 NATURAL)
+
+Q                          C 
+====== ===================== 
+E04                    81100 
+
+
+PLAN JOIN (L NATURAL, S INDEX (S_AB))
+
+Q                          C 
+====== ===================== 
+E05                    10000 
+
+
+PLAN JOIN (L NATURAL, S INDEX (S_AB))
+
+Q                          C 
+====== ===================== 
+E06                        0 
+
+
+PLAN (STAT$MULTI_COLUMNS INDEX (RDB$5))
+PLAN (RDB$DATABASE NATURAL)
+
+Q                 S_DUP_ROWS 
+====== ===================== 
+D01                        1 
+
+
+PLAN (STAT$MULTI_COLUMNS INDEX (STAT$MC_RELATION))
+
+Q      G_ND                             G_READ  
+====== ================================ ======= 
+N01    NOT SCALED: 20000                SAMPLED 
+
+
+PLAN HASH (P NATURAL, R INDEX (RDB$INDEX_0))
+PLAN (STAT$MULTI_COLUMNS INDEX (RDB$5))
+
+Q      W_ND             W_POINTER_PAGES 
+====== ========== ===================== 
+N02    NOT STORED                     2 
+
+
+real	0m2.567s
+user	0m0.015s
+sys	0m0.015s
