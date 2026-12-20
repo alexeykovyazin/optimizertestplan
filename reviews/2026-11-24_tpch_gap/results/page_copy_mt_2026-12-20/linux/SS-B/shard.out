@@ -1,0 +1,15 @@
+2026-12-20 13:40:26 job 1/6 MT-06 ss off,on START
+2026-12-20 14:13:55 job 1/6 MT-06 ss off,on END rc=0 SUMMARY pagecopy_mt_06_gc.py PASS
+2026-12-20 14:13:55 job 1/6 MT-06 ss break:s,break:t START
+2026-12-20 14:18:24 job 1/6 MT-06 ss break:s,break:t END rc=0 SUMMARY pagecopy_mt_06_gc.py PASS
+2026-12-20 14:18:24 job 2/6 MT-07 ss_bg off,on START
+2026-12-20 16:07:54 job 2/6 MT-07 ss_bg off,on END rc=1 SUMMARY pagecopy_mt_06_gc.py FAIL
+2026-12-20 16:07:54 job 3/6 MT-07 ss_coop off,on START
+2026-12-20 16:38:04 job 3/6 MT-07 ss_coop off,on END rc=0 SUMMARY pagecopy_mt_06_gc.py PASS
+2026-12-20 16:38:04 job 4/6 MT-08 ss_par off,on START
+2026-12-20 17:08:20 job 4/6 MT-08 ss_par off,on END rc=0 SUMMARY pagecopy_mt_06_gc.py PASS
+2026-12-20 17:08:20 job 5/6 MT-09 ss off,on START
+2026-12-20 17:38:32 job 5/6 MT-09 ss off,on END rc=1 SUMMARY pagecopy_mt_06_gc.py FAIL
+2026-12-20 17:38:32 job 6/6 MT-10 ss off,on START
+2026-12-20 17:38:50 job 6/6 MT-10 ss off,on END rc=0 SUMMARY pagecopy_mt_10_limbo.py PASS
+2026-12-20 17:38:50 SHARD SS-B END failed_jobs=2

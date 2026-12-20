@@ -1,0 +1,58 @@
+SS-A MT-01 ss | off:ok/0/916s on:ok/0/927s
+SS-A MT-01 ss | break:s:ok/0/147s break:t:FAIL/50/134s
+SS-A MT-02 ss0 | off:ok/0/907s on:ok/0/906s
+SS-A MT-02 ss0 | break:c:FAIL/50/127s
+SS-A MT-04 ss | off:ok/0/904s on:ok/0/903s
+SS-A MT-04 ss | break:s:FAIL/50/122s break:t:FAIL/50/124s
+SS-A MT-05 ss | off:ok/0/932s on:ok/0/910s
+SS-A MT-05 ss | break:s:FAIL/50/130s break:t:FAIL/50/135s
+SS-B MT-06 ss | off:ok/0/1015s on:ok/0/992s
+SS-B MT-06 ss | break:s:FAIL/50/132s break:t:FAIL/50/137s
+SS-B MT-07 ss_bg | off:FAIL/0/3300s[CRASH -9 HANG] on:ok/0/3269s
+SS-B MT-07 ss_coop | off:ok/0/904s on:ok/0/905s
+SS-B MT-08 ss_par | off:ok/0/911s on:ok/0/904s
+SS-B MT-09 ss | off:FAIL/20/905s{O1 table: ('SN', 'select count(*), sum(amount) from acc wh',} on:FAIL/17/907s{O1 table: ('RCC', 'select count(*), sum(amount) from acc wh'}
+SS-B MT-10 ss | off:ok/0/8s on:ok/0/8s
+SS-C MT-11 ss | off:ok/0/171s on:ok/0/159s
+SS-C MT-11 ss | break:o:FAIL/50/172s
+SS-C MT-12 ss | off:ok/0/909s on:ok/0/912s
+SS-C MT-13 ss | off:ok/0/903s on:ok/0/901s
+SS-C MT-13 ss | break:s:FAIL/50/121s break:t:FAIL/50/121s
+SS-C MT-14 ss | off:ok/0/903s on:ok/0/901s
+SS-C MT-15 ss | off:FAIL/38/902s{reader error: operation was cancelled", "t": 16.1}, {"what": "re} on:FAIL/50/902s{reader error: operation was cancelled", "t": 5.2}, {"what": "rea}
+SS-C MT-15 ss | break:s:FAIL/50/123s break:t:FAIL/50/122s
+CS-A MT-01 cl | off:ok/0/953s on:ok/0/958s
+CS-A MT-01 cl | break:s:FAIL/4/211s break:t:FAIL/50/131s
+CS-A MT-02 cl0 | off:ok/0/911s on:ok/0/907s
+CS-A MT-02 cl0 | break:c:FAIL/50/128s
+CS-A MT-03 cl | off:FAIL/43/906s{writer error: page 3865, page type 4 lock conversion denied", "t} on:FAIL/8/909s{Q error: page 245, page type 7 lock denied", "t": 349.5}, {}
+CS-A MT-03 cl | break:t:FAIL/24/128s
+CS-A MT-04 cl | off:ok/0/909s on:ok/0/903s
+CS-A MT-04 cl | break:s:FAIL/50/130s break:t:FAIL/50/131s
+CS-A MT-05 cl | off:FAIL/1/1007s{writer error: page 39048, page type 5 lock denied\n-At block lin} on:FAIL/2/903s{writer error: page 11064, page type 5 lock denied\n-At block lin}
+CS-A MT-05 cl | break:s:FAIL/50/123s break:t:FAIL/50/123s
+CS-B MT-06 cl | off:FAIL/0/81s[CRASH -6 terminate] on:FAIL/0/93s[CRASH -6 terminate]
+CS-B MT-06 cl | break:s:FAIL/50/133s break:t:FAIL/0/75s[CRASH -6 terminate]
+CS-B MT-08 cl | off:FAIL/0/198s[CRASH -6 terminate] on:FAIL/0/50s[CRASH -6 terminate]
+CS-B MT-09 cl | off:FAIL/0/3300s[CRASH -9 HANG] on:FAIL/0/3300s[CRASH -9 HANG]
+CS-B MT-10 cl | off:ok/0/16s on:ok/0/17s
+CS-C MT-11 cl | off:ok/0/204s on:ok/0/200s
+CS-C MT-11 cl | break:o:FAIL/50/229s
+CS-C MT-12 cl | off:ok/0/914s on:ok/0/924s
+CS-C MT-13 cl | off:ok/0/903s on:ok/0/901s
+CS-C MT-13 cl | break:s:FAIL/50/121s break:t:FAIL/50/121s
+CS-C MT-14 cl | off:ok/0/900s on:ok/0/901s
+CS-C MT-15 cl | off:FAIL/50/903s{reader error: operation was cancelled", "t": 27.8}, {"what": "re} on:FAIL/50/903s{reader error: operation was cancelled", "t": 3.7}, {"what": "rea}
+CS-C MT-15 cl | break:s:FAIL/50/121s break:t:FAIL/50/121s
+SC MT-01 sc | off:ok/0/305s on:ok/0/299s
+SC MT-02 sc0 | off:ok/0/302s on:ok/0/301s
+SC MT-04 sc | off:ok/0/304s on:ok/0/303s
+SC MT-05 sc | off:ok/0/300s on:FAIL/1/300s{writer error: page 8641, page type 4 lock conversion denied\n-At}
+SC MT-06 sc | off:FAIL/0/242s[CRASH -6 terminate] on:FAIL/9/299s{writer error: page 3975, page type 5 lock denied", "t": 19.8}, {}
+SC MT-09 sc | off:FAIL/0/1491s[CRASH -9 HANG] on:FAIL/0/1491s[CRASH -9 HANG]
+SC MT-10 sc | off:ok/0/10s on:ok/0/9s
+SC MT-11 sc | off:ok/0/209s on:ok/0/208s
+SC MT-12 sc | off:ok/0/366s on:ok/0/360s
+SC MT-13 sc | off:ok/0/298s on:ok/0/298s
+SC MT-14 sc | off:ok/0/299s on:ok/0/298s
+SC MT-15 sc | off:FAIL/20/301s{reader error: operation was cancelled", "t": 41.8}, {"what": "re} on:FAIL/13/298s{reader error: operation was cancelled", "t": 38.8}, {"what": "re}

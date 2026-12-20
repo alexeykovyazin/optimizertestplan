@@ -1,0 +1,63 @@
+
+### MT-01 cl /root/pmt/scripts/pagecopy_mt_01_transfer.py /root/w/roots/cl /root/out/CS-A/db/MT01_cl.fdb /root/out/CS-A/CS-A.jsonl off,on seconds=900
+pagecopy_mt_01_transfer.py   off        ok=True   953.4s violations=0 counts={"reads_block_SN": 131712, "o2_checks": 131712, "writer_move": 22476, "writer_commit": 67033, "reads_join_SN": 10977, "writer_rollback": 7479, "reads_full_SN": 1760, "reads_block_RCC": 174312, "reads_join_RCC": 14528, "reads_full_RCC": 2328}
+pagecopy_mt_01_transfer.py   on         ok=True   958.2s violations=0 counts={"writer_move": 23246, "writer_commit": 69375, "reads_block_SN": 138675, "writer_rollback": 7728, "o2_checks": 138675, "reads_block_RCC": 186087, "reads_join_SN": 11559, "reads_join_RCC": 15509, "reads_full_RCC": 2482, "reads_full_SN": 1850}
+SUMMARY pagecopy_mt_01_transfer.py PASS
+
+### MT-01 cl /root/pmt/scripts/pagecopy_mt_01_transfer.py /root/w/roots/cl /root/out/CS-A/db/MT01_cl.fdb /root/out/CS-A/CS-A.jsonl break:s,break:t seconds=120
+pagecopy_mt_01_transfer.py   break:s    ok=False  211.4s violations=4 counts={"writer_commit": 10678, "reads_block_SN": 20487, "writer_move": 3634, "o2_checks": 20487, "reads_block_RCC": 30405, "reads_join_SN": 1709, "reads_join_RCC": 2536, "writer_rollback": 1179, "reads_full_SN": 276, "reads_full_RCC": 408, "violations": 4}
+   first violations: [{"what": "O1 hot block", "detail": "('RCC', 125, (17, Decimal('17070'), Decimal('8629980408')))", "t": 134.4}, {"what": "O1 hot join", "detail": "('RCC', (513, Decimal('512931')), (512, 512000))", "t": 144.9}, {"what": "O1 hot join", "detail": "('RCC', (512, Decimal('512025')), (512, 512000))", "t": 145.0}]
+pagecopy_mt_01_transfer.py   break:t    ok=False  131.4s violations=50 counts={"writer_move": 3698, "reads_block_SN": 22734, "o2_checks": 22734, "writer_commit": 10922, "reads_join_SN": 1897, "writer_rollback": 1194, "reads_block_RCC": 33237, "reads_join_RCC": 2772, "reads_full_SN": 306, "reads_full_RCC": 447, "violations": 3141}
+   first violations: [{"what": "O2 hot block", "detail": "('SN', 100, (16, Decimal('16000'), Decimal('7670676862')), (16, 16000, 7690575723))", "t": 12.8}, {"what": "O2 hot block", "detail": "('SN', 100, (16, Decimal('16000'), Decimal('7670676862')), (16, 16000, 7690575723))", "t": 12.8}, {"what": "O2 hot block", "detail": "('SN', 100, (16, Decimal('16000'), Decimal('7670676862')), (16, 16000, 7690575723))", "t": 12.8}]
+SUMMARY pagecopy_mt_01_transfer.py PASS
+
+### MT-02 cl0 /root/pmt/scripts/pagecopy_mt_02_latest.py /root/w/roots/cl0 /root/out/CS-A/db/MT02_cl0.fdb /root/out/CS-A/CS-A.jsonl off,on seconds=900
+pagecopy_mt_02_latest.py     off        ok=True   911.4s violations=0 counts={"writer_commit": 77011, "ticks": 80070, "poison_rollback": 19215, "reads_RCV0": 457, "reads_RCV": 524, "reads_RCN": 610, "reads_RCN0": 287}
+pagecopy_mt_02_latest.py     on         ok=True   907.3s violations=0 counts={"writer_commit": 88681, "ticks": 90908, "reads_RCV0": 930, "poison_rollback": 22069, "reads_RCN": 1070, "reads_RCN0": 719, "reads_RCV": 1153}
+SUMMARY pagecopy_mt_02_latest.py PASS
+
+### MT-02 cl0 /root/pmt/scripts/pagecopy_mt_02_latest.py /root/w/roots/cl0 /root/out/CS-A/db/MT02_cl0.fdb /root/out/CS-A/CS-A.jsonl break:c seconds=120
+pagecopy_mt_02_latest.py     break:c    ok=False  128.0s violations=50 counts={"writer_commit": 15867, "ticks": 16863, "poison_rollback": 3981, "reads_RCN": 190, "violations": 198, "reads_RCV0": 136, "reads_RCV": 144, "reads_RCN0": 95}
+   first violations: [{"what": "O4 poison seen hot", "detail": "('RCV0', 1062, -1000000)", "t": 2.2}, {"what": "O4 poison seen hot", "detail": "('RCV', 1062, -1000000)", "t": 2.2}, {"what": "O4 poison seen hot", "detail": "('RCV0', 1050, -1000000)", "t": 2.2}]
+SUMMARY pagecopy_mt_02_latest.py PASS
+
+### MT-03 cl /root/pmt/scripts/pagecopy_mt_03_shared_snapshot.py /root/w/roots/cl /root/out/CS-A/db/MT03_cl.fdb /root/out/CS-A/CS-A.jsonl off,on seconds=900
+pagecopy_mt_03_shared_snapshot.py off        ok=False  906.9s violations=43 counts={"writer_commit": 259745, "writer_move": 86886, "o3_checks": 573, "violations": 43}
+   first violations: [{"what": "writer error", "detail": "page 3865, page type 4 lock conversion denied", "t": 161.4}, {"what": "writer error", "detail": "page 3865, page type 4 lock conversion denied", "t": 171.3}, {"what": "writer error", "detail": "page 4268, page type 5 lock denied", "t": 299.3}]
+   info: {"stats": {"copies": 0, "taken": 0, "nottaken": 0, "lostown": 0, "lostcommit": 0, "offstarts": 0, "offcalls": 0}, "firebird_log": [], "gfix": {"rc": 0, "out": "Summary of validation errors\n\tNumber of pointer page warnings\t: 7"}}
+pagecopy_mt_03_shared_snapshot.py on         ok=False  909.3s violations=8 counts={"writer_commit": 314407, "writer_move": 105094, "o3_checks": 721, "violations": 8}
+   first violations: [{"what": "Q error", "detail": "page 245, page type 7 lock denied", "t": 349.5}, {"what": "writer error", "detail": "page 245, page type 7 lock denied", "t": 349.5}, {"what": "writer error", "detail": "page 1924, page type 4 lock conversion denied", "t": 733.2}]
+   info: {"stats": {"copies": 18042054, "taken": 324578641, "nottaken": 4756065, "lostown": 0, "lostcommit": 0, "offstarts": 1073, "offcalls": 1358495}, "firebird_log": [], "gfix": {"rc": 0, "out": "Summary of validation errors\n\tNumber of pointer page warnings\t: 3"}}
+SUMMARY pagecopy_mt_03_shared_snapshot.py FAIL
+
+### MT-03 cl /root/pmt/scripts/pagecopy_mt_03_shared_snapshot.py /root/w/roots/cl /root/out/CS-A/db/MT03_cl.fdb /root/out/CS-A/CS-A.jsonl break:t seconds=120
+pagecopy_mt_03_shared_snapshot.py break:t    ok=False  128.0s violations=24 counts={"writer_commit": 35173, "writer_move": 11822, "o3_checks": 113, "violations": 24}
+   first violations: [{"what": "O3 hot_join", "detail": "(8600, 103, ['516', '516349', '264448477789'], ['512', '512000', '261299592585'])", "t": 28.9}, {"what": "O3 hot_join", "detail": "(8600, 103, ['516', '516349', '264448477789'], ['512', '512000', '261299592585'])", "t": 28.9}, {"what": "O3 hot_join", "detail": "(9956, 107, ['515', '515166', '264300056581'], ['512', '512000', '262678567721'])", "t": 31.8}]
+SUMMARY pagecopy_mt_03_shared_snapshot.py PASS
+
+### MT-04 cl /root/pmt/scripts/pagecopy_mt_04_page_reuse.py /root/w/roots/cl /root/out/CS-A/db/MT04_cl.fdb /root/out/CS-A/CS-A.jsonl off,on seconds=900
+pagecopy_mt_04_page_reuse.py off        ok=True   909.5s violations=0 counts={"o2_checks": 65301, "small_checks": 339975, "reads_SN": 65301, "touches": 296, "reads_RCC": 48024, "region_empty": 103379, "generations": 142, "page_groups_reused": 3975}
+pagecopy_mt_04_page_reuse.py on         ok=True   903.5s violations=0 counts={"o2_checks": 81980, "small_checks": 434826, "touches": 299, "reads_SN": 81980, "reads_RCC": 62962, "region_empty": 132954, "generations": 182, "page_groups_reused": 5095}
+SUMMARY pagecopy_mt_04_page_reuse.py PASS
+
+### MT-04 cl /root/pmt/scripts/pagecopy_mt_04_page_reuse.py /root/w/roots/cl /root/out/CS-A/db/MT04_cl.fdb /root/out/CS-A/CS-A.jsonl break:s,break:t seconds=120
+pagecopy_mt_04_page_reuse.py break:s    ok=False  130.2s violations=50 counts={"o2_checks": 11068, "small_checks": 57189, "touches": 40, "reads_SN": 11068, "region_empty": 17547, "reads_RCC": 7995, "violations": 534, "generations": 22, "page_groups_reused": 615}
+   first violations: [{"what": "O2 small range", "detail": "('RCC', 2, Decimal('1'))", "t": 5.2}, {"what": "O2 small range", "detail": "('RCC', 2, Decimal('1'))", "t": 5.2}, {"what": "O2 small range", "detail": "('RCC', 2, Decimal('1'))", "t": 5.2}]
+pagecopy_mt_04_page_reuse.py break:t    ok=False  131.2s violations=50 counts={"touches": 40, "small_checks": 61818, "o2_checks": 11420, "reads_RCC": 9186, "region_empty": 19756, "reads_SN": 11420, "generations": 26, "page_groups_reused": 727, "violations": 29261}
+   first violations: [{"what": "O2 small range", "detail": "('SN', 5, Decimal('4'))", "t": 15.6}, {"what": "O2 small range", "detail": "('SN', 5, Decimal('4'))", "t": 15.6}, {"what": "O2 small range", "detail": "('SN', 5, Decimal('4'))", "t": 15.6}]
+SUMMARY pagecopy_mt_04_page_reuse.py PASS
+
+### MT-05 cl /root/pmt/scripts/pagecopy_mt_05_fragments.py /root/w/roots/cl /root/out/CS-A/db/MT05_cl.fdb /root/out/CS-A/CS-A.jsonl off,on seconds=900
+pagecopy_mt_05_fragments.py  off        ok=False 1007.9s violations=1 counts={"writer_commit": 42106, "sentinel_checks": 3140, "range_reads": 3140, "grow_cycles": 1078, "sentinel_touches": 293, "reads_RCC": 94, "reads_SN": 63, "o2_checks": 11, "violations": 1}
+   first violations: [{"what": "writer error", "detail": "page 39048, page type 5 lock denied\n-At block line: 7, col: 3", "t": 859.1}]
+pagecopy_mt_05_fragments.py  on         ok=False  903.7s violations=2 counts={"writer_commit": 245903, "sentinel_checks": 45400, "range_reads": 45400, "grow_cycles": 1384, "reads_RCC": 1266, "reads_SN": 1004, "o2_checks": 297, "sentinel_touches": 298, "violations": 2}
+   first violations: [{"what": "writer error", "detail": "page 11064, page type 5 lock denied\n-At block line: 7, col: 3", "t": 841.4}, {"what": "writer error", "detail": "page 8641, page type 4 lock conversion denied\n-At block line: 7, col: 3", "t": 841.4}]
+   info: {"stats": {"copies": 196622, "taken": 489986, "nottaken": 1789552, "lostown": 0, "lostcommit": 0, "offstarts": 53694, "offcalls": 107641620}, "firebird_log": [], "gfix": {"rc": 0, "out": "Summary of validation errors\n\tNumber of record level warnings\t: 1\n\tNumber of database page warnings\t: 1"}}
+SUMMARY pagecopy_mt_05_fragments.py FAIL
+
+### MT-05 cl /root/pmt/scripts/pagecopy_mt_05_fragments.py /root/w/roots/cl /root/out/CS-A/db/MT05_cl.fdb /root/out/CS-A/CS-A.jsonl break:s,break:t seconds=120
+pagecopy_mt_05_fragments.py  break:s    ok=False  123.3s violations=50 counts={"writer_commit": 31533, "sentinel_checks": 6080, "range_reads": 6080, "grow_cycles": 184, "reads_RCC": 170, "reads_SN": 134, "o2_checks": 32, "sentinel_touches": 40, "violations": 739}
+   first violations: [{"what": "sentinel stale copy", "detail": "('RCC', 1, 0)", "t": 4.0}, {"what": "sentinel stale copy", "detail": "('RCC', 1, 0)", "t": 4.1}, {"what": "sentinel stale copy", "detail": "('RCC', 1, 0)", "t": 4.1}]
+pagecopy_mt_05_fragments.py  break:t    ok=False  123.5s violations=50 counts={"writer_commit": 30966, "sentinel_checks": 6160, "range_reads": 6160, "grow_cycles": 185, "reads_RCC": 176, "reads_SN": 132, "o2_checks": 32, "sentinel_touches": 40, "violations": 2480}
+   first violations: [{"what": "sentinel stale copy", "detail": "('SN', 1, 0)", "t": 6.0}, {"what": "sentinel stale copy", "detail": "('SN', 1, 0)", "t": 6.1}, {"what": "sentinel stale copy", "detail": "('SN', 1, 0)", "t": 6.1}]
+SUMMARY pagecopy_mt_05_fragments.py PASS

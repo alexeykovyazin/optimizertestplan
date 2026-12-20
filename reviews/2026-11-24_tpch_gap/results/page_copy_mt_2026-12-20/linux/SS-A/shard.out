@@ -1,0 +1,17 @@
+2026-12-20 13:40:26 job 1/4 MT-01 ss off,on START
+2026-12-20 14:11:10 job 1/4 MT-01 ss off,on END rc=0 SUMMARY pagecopy_mt_01_transfer.py PASS
+2026-12-20 14:11:10 job 1/4 MT-01 ss break:s,break:t START
+2026-12-20 14:15:52 job 1/4 MT-01 ss break:s,break:t END rc=1 BREAK break:s NOT CAUGHT: the test passed on a broken engine | SUMMARY pagecopy_mt_01_transfer.py FAIL
+2026-12-20 14:15:52 job 2/4 MT-02 ss0 off,on START
+2026-12-20 14:46:05 job 2/4 MT-02 ss0 off,on END rc=0 SUMMARY pagecopy_mt_02_latest.py PASS
+2026-12-20 14:46:05 job 2/4 MT-02 ss0 break:c START
+2026-12-20 14:48:13 job 2/4 MT-02 ss0 break:c END rc=0 SUMMARY pagecopy_mt_02_latest.py PASS
+2026-12-20 14:48:13 job 3/4 MT-04 ss off,on START
+2026-12-20 15:18:21 job 3/4 MT-04 ss off,on END rc=0 SUMMARY pagecopy_mt_04_page_reuse.py PASS
+2026-12-20 15:18:21 job 3/4 MT-04 ss break:s,break:t START
+2026-12-20 15:22:27 job 3/4 MT-04 ss break:s,break:t END rc=0 SUMMARY pagecopy_mt_04_page_reuse.py PASS
+2026-12-20 15:22:27 job 4/4 MT-05 ss off,on START
+2026-12-20 15:53:11 job 4/4 MT-05 ss off,on END rc=0 SUMMARY pagecopy_mt_05_fragments.py PASS
+2026-12-20 15:53:11 job 4/4 MT-05 ss break:s,break:t START
+2026-12-20 15:57:36 job 4/4 MT-05 ss break:s,break:t END rc=0 SUMMARY pagecopy_mt_05_fragments.py PASS
+2026-12-20 15:57:36 SHARD SS-A END failed_jobs=1

@@ -1,0 +1,11 @@
+2026-12-20 16:33:25 job 1/4 MT-06 cl off,on START
+2026-12-20 16:36:20 job 1/4 MT-06 cl off,on END rc=1 SUMMARY pagecopy_mt_06_gc.py FAIL
+2026-12-20 16:36:20 job 1/4 MT-06 cl break:s,break:t START
+2026-12-20 16:39:49 job 1/4 MT-06 cl break:s,break:t END rc=0 SUMMARY pagecopy_mt_06_gc.py PASS
+2026-12-20 16:39:49 job 2/4 MT-08 cl off,on START
+2026-12-20 16:43:58 job 2/4 MT-08 cl off,on END rc=1 SUMMARY pagecopy_mt_06_gc.py FAIL
+2026-12-20 16:43:58 job 3/4 MT-09 cl off,on START
+2026-12-20 18:33:58 job 3/4 MT-09 cl off,on END rc=1 SUMMARY pagecopy_mt_06_gc.py FAIL
+2026-12-20 18:33:58 job 4/4 MT-10 cl off,on START
+2026-12-20 18:34:32 job 4/4 MT-10 cl off,on END rc=0 SUMMARY pagecopy_mt_10_limbo.py PASS
+2026-12-20 18:34:32 SHARD CS-B END failed_jobs=3

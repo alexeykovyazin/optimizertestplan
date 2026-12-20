@@ -1,0 +1,46 @@
+
+### MT-11 cl /root/pmt/scripts/pagecopy_mt_11_own_writes.py /root/w/roots/cl /root/out/CS-C/db/MT11_cl.fdb /root/out/CS-C/CS-C.jsonl off,on seconds=900 rounds=300
+pagecopy_mt_11_own_writes.py off        ok=True   204.2s violations=0 counts={"writer_commit": 69906, "psql_cases": 12000, "client_cases": 3600, "rounds": 1200}
+pagecopy_mt_11_own_writes.py on         ok=True   200.8s violations=0 counts={"writer_commit": 72998, "psql_cases": 12000, "client_cases": 3600, "rounds": 1200}
+SUMMARY pagecopy_mt_11_own_writes.py PASS
+
+### MT-11 cl /root/pmt/scripts/pagecopy_mt_11_own_writes.py /root/w/roots/cl /root/out/CS-C/db/MT11_cl.fdb /root/out/CS-C/CS-C.jsonl break:o seconds=120 rounds=300
+pagecopy_mt_11_own_writes.py break:o    ok=False  229.7s violations=50 counts={"violations": 5361, "psql_cases": 12000, "writer_commit": 70394, "client_cases": 3600, "rounds": 1200}
+   first violations: [{"what": "own writes not seen", "detail": "(2, 0, ('update_ahead', 'for'), 'RCV', 16)", "t": 0.5}, {"what": "own writes not seen", "detail": "(0, 0, ('update_ahead', 'for'), 'SN', 16)", "t": 0.6}, {"what": "own writes not seen", "detail": "(3, 0, ('update_ahead', 'for'), 'SN', 16)", "t": 0.6}]
+SUMMARY pagecopy_mt_11_own_writes.py PASS
+
+### MT-12 cl /root/pmt/scripts/pagecopy_mt_12_restart.py /root/w/roots/cl /root/out/CS-C/db/MT12_cl.fdb /root/out/CS-C/CS-C.jsonl off,on seconds=900 threads=4
+pagecopy_mt_12_restart.py    off        ok=True   914.6s violations=0 counts={"ok_del_ins": 54, "err_with_lock": 6, "ok_merge": 31, "ok_src_in": 46, "ok_self_in": 42, "err_self_in": 5, "err_merge": 11, "ok_with_lock": 42, "err_del_ins": 4, "err_src_in": 2}
+pagecopy_mt_12_restart.py    on         ok=True   924.3s violations=0 counts={"ok_del_ins": 64, "err_with_lock": 6, "ok_merge": 40, "ok_src_in": 56, "ok_self_in": 52, "err_self_in": 7, "err_merge": 18, "ok_with_lock": 51, "err_src_in": 6, "err_del_ins": 4}
+SUMMARY pagecopy_mt_12_restart.py PASS
+
+### MT-13 cl /root/pmt/scripts/pagecopy_mt_13_recursive.py /root/w/roots/cl /root/out/CS-C/db/MT13_cl.fdb /root/out/CS-C/CS-C.jsonl off,on seconds=900
+pagecopy_mt_13_recursive.py  off        ok=True   903.2s violations=0 counts={"writer_commit": 364762, "sentinel_checks": 61176, "q_self_join": 15294, "q_corr": 15294, "o2_checks": 7111, "q_cte": 15294, "q_cte_join": 15294, "reads_RCC": 8183, "reads_SN": 7111, "sentinel_touches": 298}
+pagecopy_mt_13_recursive.py  on         ok=True   901.1s violations=0 counts={"writer_commit": 399337, "sentinel_checks": 40580, "q_self_join": 10145, "o2_checks": 4682, "q_cte": 10145, "q_corr": 10145, "q_cte_join": 10145, "reads_RCC": 5463, "reads_SN": 4682, "sentinel_touches": 297}
+SUMMARY pagecopy_mt_13_recursive.py PASS
+
+### MT-13 cl /root/pmt/scripts/pagecopy_mt_13_recursive.py /root/w/roots/cl /root/out/CS-C/db/MT13_cl.fdb /root/out/CS-C/CS-C.jsonl break:s,break:t seconds=120
+pagecopy_mt_13_recursive.py  break:s    ok=False  121.9s violations=50 counts={"writer_commit": 56850, "sentinel_checks": 4972, "q_self_join": 1243, "q_corr": 1243, "q_cte": 1243, "q_cte_join": 1243, "o2_checks": 574, "reads_RCC": 669, "reads_SN": 574, "sentinel_touches": 40, "violations": 228}
+   first violations: [{"what": "sentinel stale copy", "detail": "('RCC', 1, 0)", "t": 3.7}, {"what": "sentinel stale copy", "detail": "('RCC', 1, 0)", "t": 3.7}, {"what": "sentinel stale copy", "detail": "('RCC', 1, 0)", "t": 3.8}]
+pagecopy_mt_13_recursive.py  break:t    ok=False  121.6s violations=50 counts={"sentinel_checks": 5008, "writer_commit": 56777, "q_self_join": 1252, "q_cte_join": 1252, "q_corr": 1252, "q_cte": 1252, "o2_checks": 580, "reads_RCC": 672, "reads_SN": 580, "sentinel_touches": 40, "violations": 4424}
+   first violations: [{"what": "sentinel stale copy", "detail": "('SN', 1, 0)", "t": 3.7}, {"what": "sentinel stale copy", "detail": "('SN', 1, 0)", "t": 3.7}, {"what": "sentinel stale copy", "detail": "('SN', 1, 0)", "t": 3.8}]
+SUMMARY pagecopy_mt_13_recursive.py PASS
+
+### MT-14 cl /root/pmt/scripts/pagecopy_mt_14_gtt.py /root/w/roots/cl /root/out/CS-C/db/MT14_cl.fdb /root/out/CS-C/CS-C.jsonl off,on seconds=900
+pagecopy_mt_14_gtt.py        off        ok=True   900.9s violations=0 counts={"sentinel_checks": 112447, "rounds": 112447, "sentinel_touches": 299}
+pagecopy_mt_14_gtt.py        on         ok=True   901.8s violations=0 counts={"sentinel_checks": 148771, "rounds": 148771, "sentinel_touches": 300}
+SUMMARY pagecopy_mt_14_gtt.py PASS
+
+### MT-15 cl /root/pmt/scripts/pagecopy_mt_15_cancel.py /root/w/roots/cl /root/out/CS-C/db/MT15_cl.fdb /root/out/CS-C/CS-C.jsonl off,on seconds=900
+pagecopy_mt_15_cancel.py     off        ok=False  903.4s violations=50 counts={"writer_commit": 300676, "q_ok": 169271, "sentinel_checks": 169187, "reads_RCC": 28156, "reads_SN": 28223, "cancel_sent": 420, "sentinel_touches": 299, "drop_sent": 85, "dropped": 85, "violations": 50, "cancelled": 89}
+   first violations: [{"what": "reader error", "detail": "operation was cancelled", "t": 27.8}, {"what": "reader error", "detail": "operation was cancelled", "t": 32.9}, {"what": "reader error", "detail": "operation was cancelled", "t": 53.9}]
+pagecopy_mt_15_cancel.py     on         ok=False  903.0s violations=50 counts={"writer_commit": 282223, "q_ok": 190898, "sentinel_checks": 190784, "reads_SN": 31808, "reads_RCC": 31767, "cancel_sent": 421, "violations": 71, "sentinel_touches": 299, "dropped": 85, "drop_sent": 85, "cancelled": 55}
+   first violations: [{"what": "reader error", "detail": "operation was cancelled", "t": 3.7}, {"what": "reader error", "detail": "operation was cancelled", "t": 32.9}, {"what": "reader error", "detail": "operation was cancelled", "t": 51.3}]
+SUMMARY pagecopy_mt_15_cancel.py FAIL
+
+### MT-15 cl /root/pmt/scripts/pagecopy_mt_15_cancel.py /root/w/roots/cl /root/out/CS-C/db/MT15_cl.fdb /root/out/CS-C/CS-C.jsonl break:s,break:t seconds=120
+pagecopy_mt_15_cancel.py     break:s    ok=False  121.8s violations=50 counts={"writer_commit": 40664, "q_ok": 24071, "sentinel_checks": 24055, "reads_SN": 4018, "reads_RCC": 3997, "cancel_sent": 55, "cancelled": 8, "sentinel_touches": 40, "violations": 78, "drop_sent": 13, "dropped": 13}
+   first violations: [{"what": "sentinel stale copy", "detail": "('RCC', 1, 0)", "t": 4.0}, {"what": "sentinel stale copy", "detail": "('RCC', 1, 0)", "t": 4.0}, {"what": "sentinel stale copy", "detail": "('RCC', 1, 0)", "t": 4.0}]
+pagecopy_mt_15_cancel.py     break:t    ok=False  121.8s violations=50 counts={"writer_commit": 41143, "q_ok": 23878, "sentinel_checks": 23864, "reads_RCC": 3970, "reads_SN": 3981, "cancel_sent": 55, "violations": 11079, "cancelled": 10, "sentinel_touches": 40, "drop_sent": 13, "dropped": 13}
+   first violations: [{"what": "O1 slow", "detail": "('SN', 0, (1024, Decimal('1023904')), (1024, 1024000))", "t": 3.6}, {"what": "O1 hot", "detail": "('SN', 0, (64, Decimal('63955')), (64, 64000))", "t": 3.7}, {"what": "sentinel stale copy", "detail": "('SN', 1, 0)", "t": 4.1}]
+SUMMARY pagecopy_mt_15_cancel.py PASS

@@ -1,0 +1,39 @@
+
+### MT-06 cl /root/pmt/scripts/pagecopy_mt_06_gc.py /root/w/roots/cl /root/out/CS-B/db/MT06_cl.fdb /root/out/CS-B/CS-B.jsonl off,on seconds=900
+pagecopy_mt_06_gc.py         off        ok=False   81.5s violations=0 counts={}
+   CRASH rc=-6 stderr=terminate called after throwing an instance of 'Firebird::status_exception'
+
+pagecopy_mt_06_gc.py         on         ok=False   93.7s violations=0 counts={}
+   CRASH rc=-6 stderr=terminate called after throwing an instance of 'Firebird::status_exception'
+
+SUMMARY pagecopy_mt_06_gc.py FAIL
+
+### MT-06 cl /root/pmt/scripts/pagecopy_mt_06_gc.py /root/w/roots/cl /root/out/CS-B/db/MT06_cl.fdb /root/out/CS-B/CS-B.jsonl break:s,break:t seconds=120
+pagecopy_mt_06_gc.py         break:s    ok=False  133.9s violations=50 counts={"writer_commit": 2777, "writer_rollback": 325, "mass_update": 461, "sentinel_checks": 11034, "reads_RCC": 700, "reads_SN": 679, "sentinel_touches": 40, "old_snapshot_released": 13, "violations": 748}
+   first violations: [{"what": "writer error", "detail": "page 1961, page type 4 lock conversion denied", "t": 16.4}, {"what": "sentinel stale copy", "detail": "('RCC', 4, 1)", "t": 16.5}, {"what": "sentinel stale copy", "detail": "('RCC', 4, 1)", "t": 16.6}]
+   info: {"record_stats": [0, 0, 0, 0], "versions_before_sweep": {"ACC": 194}, "versions_after_sweep": {"ACC": 0}, "stats": {"copies": 7446056, "taken": 227018742, "nottaken": 6726650, "lostown": 0, "lostcommit": 0, "offstarts": 18532, "offcalls": 37928861}, "firebird_log": [], "gfix": {"rc": 0, "out": "Summary of validation errors\n\tNumber of record level warnings\t: 1"}}
+pagecopy_mt_06_gc.py         break:t    ok=False   75.1s violations=0 counts={}
+   CRASH rc=-6 stderr=terminate called after throwing an instance of 'Firebird::status_exception'
+
+SUMMARY pagecopy_mt_06_gc.py PASS
+
+### MT-08 cl /root/pmt/scripts/pagecopy_mt_06_gc.py /root/w/roots/cl /root/out/CS-B/db/MT08_cl.fdb /root/out/CS-B/CS-B.jsonl off,on seconds=900 sweep=60
+pagecopy_mt_06_gc.py         off        ok=False  198.4s violations=0 counts={}
+   CRASH rc=-6 stderr=terminate called after throwing an instance of 'Firebird::status_exception'
+
+pagecopy_mt_06_gc.py         on         ok=False   50.2s violations=0 counts={}
+   CRASH rc=-6 stderr=terminate called after throwing an instance of 'Firebird::status_exception'
+
+SUMMARY pagecopy_mt_06_gc.py FAIL
+
+### MT-09 cl /root/pmt/scripts/pagecopy_mt_06_gc.py /root/w/roots/cl /root/out/CS-B/db/MT09_cl.fdb /root/out/CS-B/CS-B.jsonl off,on seconds=900 backout=1
+pagecopy_mt_06_gc.py         off        ok=False 3300.1s violations=0 counts={}
+   CRASH rc=-9 stderr=HANG
+pagecopy_mt_06_gc.py         on         ok=False 3300.1s violations=0 counts={}
+   CRASH rc=-9 stderr=HANG
+SUMMARY pagecopy_mt_06_gc.py FAIL
+
+### MT-10 cl /root/pmt/scripts/pagecopy_mt_10_limbo.py /root/w/roots/cl /root/out/CS-B/db/MT10_cl.fdb /root/out/CS-B/CS-B.jsonl off,on seconds=900 cycles=20
+pagecopy_mt_10_limbo.py      off        ok=True    16.4s violations=0 counts={"reads": 4320, "cycles": 20}
+pagecopy_mt_10_limbo.py      on         ok=True    17.0s violations=0 counts={"reads": 4320, "cycles": 20}
+SUMMARY pagecopy_mt_10_limbo.py PASS

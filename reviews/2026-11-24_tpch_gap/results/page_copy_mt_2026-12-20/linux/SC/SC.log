@@ -1,0 +1,70 @@
+
+### MT-01 sc /root/pmt/scripts/pagecopy_mt_01_transfer.py /root/w/roots/sc /root/out/SC/db/MT01_sc.fdb /root/out/SC/SC.jsonl off,on seconds=297
+pagecopy_mt_01_transfer.py   off        ok=True   305.8s violations=0 counts={"reads_block_RCC": 103755, "writer_move": 15573, "writer_rollback": 5170, "writer_commit": 46360, "reads_join_RCC": 8648, "reads_block_SN": 84384, "o2_checks": 84384, "reads_join_SN": 7034, "reads_full_RCC": 1385, "reads_full_SN": 1128}
+pagecopy_mt_01_transfer.py   on         ok=True   299.9s violations=0 counts={"writer_commit": 52406, "writer_move": 17609, "reads_block_SN": 100200, "o2_checks": 100200, "writer_rollback": 5873, "reads_join_SN": 8352, "reads_block_RCC": 150777, "reads_join_RCC": 12566, "reads_full_SN": 1339, "reads_full_RCC": 2012}
+SUMMARY pagecopy_mt_01_transfer.py PASS
+
+### MT-02 sc0 /root/pmt/scripts/pagecopy_mt_02_latest.py /root/w/roots/sc0 /root/out/SC/db/MT02_sc0.fdb /root/out/SC/SC.jsonl off,on seconds=297
+pagecopy_mt_02_latest.py     off        ok=True   302.7s violations=0 counts={"writer_commit": 46943, "poison_rollback": 11799, "ticks": 59837, "reads_RCV0": 273, "reads_RCV": 309, "reads_RCN": 375, "reads_RCN0": 222}
+pagecopy_mt_02_latest.py     on         ok=True   301.0s violations=0 counts={"ticks": 54044, "writer_commit": 42092, "poison_rollback": 10532, "reads_RCV0": 257, "reads_RCN0": 195, "reads_RCV": 253, "reads_RCN": 343}
+SUMMARY pagecopy_mt_02_latest.py PASS
+
+### MT-04 sc /root/pmt/scripts/pagecopy_mt_04_page_reuse.py /root/w/roots/sc /root/out/SC/db/MT04_sc.fdb /root/out/SC/SC.jsonl off,on seconds=297
+pagecopy_mt_04_page_reuse.py off        ok=True   304.9s violations=0 counts={"touches": 99, "small_checks": 105873, "o2_checks": 19230, "region_empty": 31539, "reads_RCC": 16061, "reads_SN": 19230, "generations": 64, "page_groups_reused": 1791}
+pagecopy_mt_04_page_reuse.py on         ok=True   303.7s violations=0 counts={"touches": 99, "o2_checks": 15903, "small_checks": 88635, "reads_SN": 15903, "region_empty": 26153, "reads_RCC": 13642, "generations": 61, "page_groups_reused": 1707}
+SUMMARY pagecopy_mt_04_page_reuse.py PASS
+
+### MT-05 sc /root/pmt/scripts/pagecopy_mt_05_fragments.py /root/w/roots/sc /root/out/SC/db/MT05_sc.fdb /root/out/SC/SC.jsonl off,on seconds=297
+pagecopy_mt_05_fragments.py  off        ok=True   300.4s violations=0 counts={"writer_commit": 83934, "sentinel_checks": 13060, "range_reads": 13060, "grow_cycles": 471, "reads_RCC": 367, "reads_SN": 286, "o2_checks": 74, "sentinel_touches": 99}
+pagecopy_mt_05_fragments.py  on         ok=False  300.4s violations=1 counts={"writer_commit": 80768, "sentinel_checks": 14800, "range_reads": 14800, "grow_cycles": 481, "reads_RCC": 414, "reads_SN": 326, "o2_checks": 86, "sentinel_touches": 99, "violations": 1}
+   first violations: [{"what": "writer error", "detail": "page 8641, page type 4 lock conversion denied\n-At block line: 7, col: 3", "t": 253.9}]
+   info: {"stats": {"copies": 67499, "taken": 194653, "nottaken": 613865, "lostown": 0, "lostcommit": 0, "offstarts": 18472, "offcalls": 37076227}, "firebird_log": [], "gfix": {"rc": 0, "out": "Summary of validation errors\n\tNumber of record level warnings\t: 1"}}
+SUMMARY pagecopy_mt_05_fragments.py FAIL
+
+### MT-06 sc /root/pmt/scripts/pagecopy_mt_06_gc.py /root/w/roots/sc /root/out/SC/db/MT06_sc.fdb /root/out/SC/SC.jsonl off,on seconds=297
+pagecopy_mt_06_gc.py         off        ok=False  242.1s violations=0 counts={}
+   CRASH rc=-6 stderr=terminate called after throwing an instance of 'Firebird::status_exception'
+
+pagecopy_mt_06_gc.py         on         ok=False  299.9s violations=9 counts={"writer_commit": 8535, "writer_rollback": 988, "mass_update": 1374, "sentinel_checks": 25868, "reads_RCC": 1646, "reads_SN": 1587, "sentinel_touches": 99, "old_snapshot_released": 33, "violations": 9}
+   first violations: [{"what": "writer error", "detail": "page 3975, page type 5 lock denied", "t": 19.8}, {"what": "writer error", "detail": "page 3582, page type 4 lock denied", "t": 87.5}, {"what": "writer error", "detail": "page 3878, page type 5 lock denied", "t": 87.5}]
+   info: {"record_stats": [0, 0, 0, 0], "versions_before_sweep": {"ACC": 6}, "versions_after_sweep": {"ACC": 0}, "stats": {"copies": 16997030, "taken": 528700215, "nottaken": 4472518, "lostown": 0, "lostcommit": 0, "offstarts": 50941, "offcalls": 104309217}, "firebird_log": [], "gfix": {"rc": 0, "out": "Summary of validation errors\n\tNumber of record level warnings\t: 1"}}
+SUMMARY pagecopy_mt_06_gc.py FAIL
+
+### MT-09 sc /root/pmt/scripts/pagecopy_mt_06_gc.py /root/w/roots/sc /root/out/SC/db/MT09_sc.fdb /root/out/SC/SC.jsonl off,on seconds=297 backout=1
+pagecopy_mt_06_gc.py         off        ok=False 1491.1s violations=0 counts={}
+   CRASH rc=-9 stderr=HANG
+pagecopy_mt_06_gc.py         on         ok=False 1491.1s violations=0 counts={}
+   CRASH rc=-9 stderr=HANG
+SUMMARY pagecopy_mt_06_gc.py FAIL
+
+### MT-10 sc /root/pmt/scripts/pagecopy_mt_10_limbo.py /root/w/roots/sc /root/out/SC/db/MT10_sc.fdb /root/out/SC/SC.jsonl off,on seconds=297 cycles=20
+pagecopy_mt_10_limbo.py      off        ok=True    10.2s violations=0 counts={"reads": 2880, "cycles": 20}
+pagecopy_mt_10_limbo.py      on         ok=True     9.6s violations=0 counts={"reads": 2880, "cycles": 20}
+SUMMARY pagecopy_mt_10_limbo.py PASS
+
+### MT-11 sc /root/pmt/scripts/pagecopy_mt_11_own_writes.py /root/w/roots/sc /root/out/SC/db/MT11_sc.fdb /root/out/SC/SC.jsonl off,on seconds=297 rounds=300
+pagecopy_mt_11_own_writes.py off        ok=True   209.6s violations=0 counts={"writer_commit": 67833, "psql_cases": 12000, "client_cases": 3600, "rounds": 1200}
+pagecopy_mt_11_own_writes.py on         ok=True   208.8s violations=0 counts={"psql_cases": 12000, "writer_commit": 67810, "client_cases": 3600, "rounds": 1200}
+SUMMARY pagecopy_mt_11_own_writes.py PASS
+
+### MT-12 sc /root/pmt/scripts/pagecopy_mt_12_restart.py /root/w/roots/sc /root/out/SC/db/MT12_sc.fdb /root/out/SC/SC.jsonl off,on seconds=297
+pagecopy_mt_12_restart.py    off        ok=True   366.2s violations=0 counts={"ok_del_ins": 18, "err_with_lock": 3, "err_merge": 8, "ok_with_lock": 23, "ok_src_in": 23, "ok_self_in": 20, "err_self_in": 3, "ok_merge": 9, "err_del_ins": 1, "err_src_in": 1}
+pagecopy_mt_12_restart.py    on         ok=True   360.3s violations=0 counts={"ok_del_ins": 18, "err_with_lock": 5, "err_merge": 6, "ok_with_lock": 20, "ok_src_in": 22, "ok_self_in": 20, "ok_merge": 9, "err_self_in": 1, "err_del_ins": 1, "err_src_in": 1}
+SUMMARY pagecopy_mt_12_restart.py PASS
+
+### MT-13 sc /root/pmt/scripts/pagecopy_mt_13_recursive.py /root/w/roots/sc /root/out/SC/db/MT13_sc.fdb /root/out/SC/SC.jsonl off,on seconds=297
+pagecopy_mt_13_recursive.py  off        ok=True   298.4s violations=0 counts={"writer_commit": 96832, "sentinel_checks": 13416, "q_self_join": 3354, "q_corr": 3354, "q_cte_join": 3354, "q_cte": 3354, "o2_checks": 1552, "reads_SN": 1552, "reads_RCC": 1802, "sentinel_touches": 98}
+pagecopy_mt_13_recursive.py  on         ok=True   298.0s violations=0 counts={"writer_commit": 94768, "sentinel_checks": 13804, "q_self_join": 3451, "q_corr": 3451, "q_cte": 3451, "q_cte_join": 3451, "o2_checks": 1593, "reads_RCC": 1858, "reads_SN": 1593, "sentinel_touches": 98}
+SUMMARY pagecopy_mt_13_recursive.py PASS
+
+### MT-14 sc /root/pmt/scripts/pagecopy_mt_14_gtt.py /root/w/roots/sc /root/out/SC/db/MT14_sc.fdb /root/out/SC/SC.jsonl off,on seconds=297
+pagecopy_mt_14_gtt.py        off        ok=True   299.1s violations=0 counts={"sentinel_checks": 41151, "rounds": 41151, "sentinel_touches": 99}
+pagecopy_mt_14_gtt.py        on         ok=True   298.7s violations=0 counts={"sentinel_checks": 34522, "rounds": 34522, "sentinel_touches": 99}
+SUMMARY pagecopy_mt_14_gtt.py PASS
+
+### MT-15 sc /root/pmt/scripts/pagecopy_mt_15_cancel.py /root/w/roots/sc /root/out/SC/db/MT15_sc.fdb /root/out/SC/SC.jsonl off,on seconds=297
+pagecopy_mt_15_cancel.py     off        ok=False  301.7s violations=20 counts={"writer_commit": 102990, "q_ok": 35543, "sentinel_checks": 35518, "reads_SN": 5930, "reads_RCC": 5903, "cancel_sent": 136, "cancelled": 57, "sentinel_touches": 99, "drop_sent": 28, "dropped": 28, "violations": 20}
+   first violations: [{"what": "reader error", "detail": "operation was cancelled", "t": 41.8}, {"what": "reader error", "detail": "operation was cancelled", "t": 54.6}, {"what": "reader error", "detail": "operation was cancelled", "t": 74.5}]
+pagecopy_mt_15_cancel.py     on         ok=False  298.9s violations=13 counts={"writer_commit": 111928, "q_ok": 32770, "sentinel_checks": 32749, "reads_SN": 5451, "reads_RCC": 5463, "cancel_sent": 135, "cancelled": 56, "sentinel_touches": 98, "drop_sent": 28, "dropped": 28, "violations": 13}
+   first violations: [{"what": "reader error", "detail": "operation was cancelled", "t": 38.8}, {"what": "reader error", "detail": "operation was cancelled", "t": 50.6}, {"what": "reader error", "detail": "operation was cancelled", "t": 64.9}]
+SUMMARY pagecopy_mt_15_cancel.py FAIL

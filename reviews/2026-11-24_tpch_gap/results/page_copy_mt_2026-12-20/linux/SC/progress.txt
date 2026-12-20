@@ -1,0 +1,25 @@
+2026-12-20 15:57:37 job 1/12 MT-01 sc off,on START
+2026-12-20 16:07:42 job 1/12 MT-01 sc off,on END rc=0 SUMMARY pagecopy_mt_01_transfer.py PASS
+2026-12-20 16:07:42 job 2/12 MT-02 sc0 off,on START
+2026-12-20 16:17:46 job 2/12 MT-02 sc0 off,on END rc=0 SUMMARY pagecopy_mt_02_latest.py PASS
+2026-12-20 16:17:46 job 3/12 MT-04 sc off,on START
+2026-12-20 16:27:55 job 3/12 MT-04 sc off,on END rc=0 SUMMARY pagecopy_mt_04_page_reuse.py PASS
+2026-12-20 16:27:55 job 4/12 MT-05 sc off,on START
+2026-12-20 16:37:55 job 4/12 MT-05 sc off,on END rc=1 SUMMARY pagecopy_mt_05_fragments.py FAIL
+2026-12-20 16:37:56 job 5/12 MT-06 sc off,on START
+2026-12-20 16:46:58 job 5/12 MT-06 sc off,on END rc=1 SUMMARY pagecopy_mt_06_gc.py FAIL
+2026-12-20 16:46:58 job 6/12 MT-09 sc off,on START
+2026-12-20 17:36:40 job 6/12 MT-09 sc off,on END rc=1 SUMMARY pagecopy_mt_06_gc.py FAIL
+2026-12-20 17:36:40 job 7/12 MT-10 sc off,on START
+2026-12-20 17:37:00 job 7/12 MT-10 sc off,on END rc=0 SUMMARY pagecopy_mt_10_limbo.py PASS
+2026-12-20 17:37:00 job 8/12 MT-11 sc off,on START
+2026-12-20 17:43:58 job 8/12 MT-11 sc off,on END rc=0 SUMMARY pagecopy_mt_11_own_writes.py PASS
+2026-12-20 17:43:58 job 9/12 MT-12 sc off,on START
+2026-12-20 17:56:05 job 9/12 MT-12 sc off,on END rc=0 SUMMARY pagecopy_mt_12_restart.py PASS
+2026-12-20 17:56:05 job 10/12 MT-13 sc off,on START
+2026-12-20 18:06:01 job 10/12 MT-13 sc off,on END rc=0 SUMMARY pagecopy_mt_13_recursive.py PASS
+2026-12-20 18:06:01 job 11/12 MT-14 sc off,on START
+2026-12-20 18:15:59 job 11/12 MT-14 sc off,on END rc=0 SUMMARY pagecopy_mt_14_gtt.py PASS
+2026-12-20 18:15:59 job 12/12 MT-15 sc off,on START
+2026-12-20 18:26:00 job 12/12 MT-15 sc off,on END rc=1 SUMMARY pagecopy_mt_15_cancel.py FAIL
+2026-12-20 18:26:00 SHARD SC END failed_jobs=4

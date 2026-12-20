@@ -1,0 +1,21 @@
+2026-12-20 13:40:26 job 1/5 MT-01 cl off,on START
+2026-12-20 14:12:18 job 1/5 MT-01 cl off,on END rc=0 SUMMARY pagecopy_mt_01_transfer.py PASS
+2026-12-20 14:12:18 job 1/5 MT-01 cl break:s,break:t START
+2026-12-20 14:18:01 job 1/5 MT-01 cl break:s,break:t END rc=0 SUMMARY pagecopy_mt_01_transfer.py PASS
+2026-12-20 14:18:01 job 2/5 MT-02 cl0 off,on START
+2026-12-20 14:48:20 job 2/5 MT-02 cl0 off,on END rc=0 SUMMARY pagecopy_mt_02_latest.py PASS
+2026-12-20 14:48:20 job 2/5 MT-02 cl0 break:c START
+2026-12-20 14:50:28 job 2/5 MT-02 cl0 break:c END rc=0 SUMMARY pagecopy_mt_02_latest.py PASS
+2026-12-20 14:50:28 job 3/5 MT-03 cl off,on START
+2026-12-20 15:20:44 job 3/5 MT-03 cl off,on END rc=1 SUMMARY pagecopy_mt_03_shared_snapshot.py FAIL
+2026-12-20 15:20:44 job 3/5 MT-03 cl break:t START
+2026-12-20 15:22:52 job 3/5 MT-03 cl break:t END rc=0 SUMMARY pagecopy_mt_03_shared_snapshot.py PASS
+2026-12-20 15:22:52 job 4/5 MT-04 cl off,on START
+2026-12-20 15:53:05 job 4/5 MT-04 cl off,on END rc=0 SUMMARY pagecopy_mt_04_page_reuse.py PASS
+2026-12-20 15:53:05 job 4/5 MT-04 cl break:s,break:t START
+2026-12-20 15:57:26 job 4/5 MT-04 cl break:s,break:t END rc=0 SUMMARY pagecopy_mt_04_page_reuse.py PASS
+2026-12-20 15:57:26 job 5/5 MT-05 cl off,on START
+2026-12-20 16:29:18 job 5/5 MT-05 cl off,on END rc=1 SUMMARY pagecopy_mt_05_fragments.py FAIL
+2026-12-20 16:29:18 job 5/5 MT-05 cl break:s,break:t START
+2026-12-20 16:33:25 job 5/5 MT-05 cl break:s,break:t END rc=0 SUMMARY pagecopy_mt_05_fragments.py PASS
+2026-12-20 16:33:25 SHARD CS-A END failed_jobs=2

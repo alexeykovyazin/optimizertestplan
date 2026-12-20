@@ -1,0 +1,42 @@
+
+### MT-06 ss /root/pmt/scripts/pagecopy_mt_06_gc.py /root/w/roots/ss /root/out/SS-B/db/MT06_ss.fdb /root/out/SS-B/SS-B.jsonl off,on seconds=900
+pagecopy_mt_06_gc.py         off        ok=True  1015.8s violations=0 counts={"writer_commit": 7642, "writer_rollback": 871, "mass_update": 1236, "sentinel_checks": 77456, "reads_RCC": 4882, "reads_SN": 4800, "sentinel_touches": 285, "old_snapshot_released": 100}
+pagecopy_mt_06_gc.py         on         ok=True   992.7s violations=0 counts={"writer_commit": 8107, "writer_rollback": 939, "mass_update": 1311, "sentinel_checks": 87696, "reads_SN": 5426, "reads_RCC": 5536, "sentinel_touches": 289, "old_snapshot_released": 100}
+SUMMARY pagecopy_mt_06_gc.py PASS
+
+### MT-06 ss /root/pmt/scripts/pagecopy_mt_06_gc.py /root/w/roots/ss /root/out/SS-B/db/MT06_ss.fdb /root/out/SS-B/SS-B.jsonl break:s,break:t seconds=120
+pagecopy_mt_06_gc.py         break:s    ok=False  132.3s violations=50 counts={"writer_commit": 1415, "writer_rollback": 174, "mass_update": 233, "sentinel_checks": 11464, "reads_SN": 709, "reads_RCC": 724, "sentinel_touches": 40, "old_snapshot_released": 13, "violations": 813}
+   first violations: [{"what": "sentinel stale copy", "detail": "('RCC', 3, 2)", "t": 12.5}, {"what": "sentinel stale copy", "detail": "('RCC', 3, 2)", "t": 12.6}, {"what": "sentinel stale copy", "detail": "('RCC', 3, 2)", "t": 12.6}]
+pagecopy_mt_06_gc.py         break:t    ok=False  137.1s violations=50 counts={"writer_commit": 1479, "writer_rollback": 177, "mass_update": 249, "sentinel_checks": 11128, "reads_RCC": 699, "reads_SN": 692, "sentinel_touches": 40, "violations": 5504, "old_snapshot_released": 13}
+   first violations: [{"what": "sentinel stale copy", "detail": "('SN', 1, 0)", "t": 8.5}, {"what": "sentinel stale copy", "detail": "('SN', 1, 0)", "t": 8.5}, {"what": "sentinel stale copy", "detail": "('SN', 1, 0)", "t": 8.5}]
+SUMMARY pagecopy_mt_06_gc.py PASS
+
+### MT-07 ss_bg /root/pmt/scripts/pagecopy_mt_06_gc.py /root/w/roots/ss_bg /root/out/SS-B/db/MT07_ss_bg.fdb /root/out/SS-B/SS-B.jsonl off,on seconds=900
+pagecopy_mt_06_gc.py         off        ok=False 3300.1s violations=0 counts={}
+   CRASH rc=-9 stderr=HANG
+pagecopy_mt_06_gc.py         on         ok=True  3269.6s violations=0 counts={"writer_commit": 12792, "writer_rollback": 1488, "mass_update": 2119, "sentinel_checks": 79960, "reads_RCC": 5046, "reads_SN": 4949, "sentinel_touches": 293, "old_snapshot_released": 100}
+SUMMARY pagecopy_mt_06_gc.py FAIL
+
+### MT-07 ss_coop /root/pmt/scripts/pagecopy_mt_06_gc.py /root/w/roots/ss_coop /root/out/SS-B/db/MT07_ss_coop.fdb /root/out/SS-B/SS-B.jsonl off,on seconds=900
+pagecopy_mt_06_gc.py         off        ok=True   904.7s violations=0 counts={"writer_commit": 45780, "writer_rollback": 5225, "mass_update": 7588, "sentinel_checks": 76984, "reads_RCC": 4927, "reads_SN": 4696, "sentinel_touches": 300, "old_snapshot_released": 100}
+pagecopy_mt_06_gc.py         on         ok=True   905.5s violations=0 counts={"writer_commit": 45772, "mass_update": 7604, "writer_rollback": 5249, "sentinel_checks": 52768, "reads_RCC": 3400, "reads_SN": 3196, "sentinel_touches": 300, "old_snapshot_released": 100}
+SUMMARY pagecopy_mt_06_gc.py PASS
+
+### MT-08 ss_par /root/pmt/scripts/pagecopy_mt_06_gc.py /root/w/roots/ss_par /root/out/SS-B/db/MT08_ss_par.fdb /root/out/SS-B/SS-B.jsonl off,on seconds=900 sweep=60
+pagecopy_mt_06_gc.py         off        ok=True   911.5s violations=0 counts={"writer_commit": 45449, "writer_rollback": 5210, "mass_update": 7542, "sentinel_checks": 87752, "reads_SN": 5422, "reads_RCC": 5547, "sentinel_touches": 300, "old_snapshot_released": 100, "sweeps": 14}
+pagecopy_mt_06_gc.py         on         ok=True   904.3s violations=0 counts={"writer_commit": 49686, "writer_rollback": 5677, "mass_update": 8276, "sentinel_checks": 137144, "reads_SN": 8443, "reads_RCC": 8700, "sentinel_touches": 300, "old_snapshot_released": 100, "sweeps": 14}
+SUMMARY pagecopy_mt_06_gc.py PASS
+
+### MT-09 ss /root/pmt/scripts/pagecopy_mt_06_gc.py /root/w/roots/ss /root/out/SS-B/db/MT09_ss.fdb /root/out/SS-B/SS-B.jsonl off,on seconds=900 backout=1
+pagecopy_mt_06_gc.py         off        ok=False  905.2s violations=20 counts={"writer_commit": 10650, "writer_rollback": 7177, "mass_update": 1833, "big_rollback": 883, "sentinel_checks": 111704, "reads_SN": 6921, "reads_RCC": 7042, "sentinel_touches": 300, "old_snapshot_released": 100, "writer_killed": 89, "kills": 90, "violations": 20}
+   first violations: [{"what": "O1 table", "detail": "('SN', 'select count(*), sum(amount) from acc wh', (100000, Decimal('100000001')))", "t": 25.0}, {"what": "O1 table", "detail": "('RCC', 'select count(*), sum(amount) from acc', (100000, Decimal('100000001')))", "t": 25.8}, {"what": "O1 table", "detail": "('RCC', 'select count(*), sum(amount) from acc', (100000, Decimal('100000002')))", "t": 32.3}]
+   info: {"record_stats": [1141386, 0, 21187842, 1650474546], "versions_before_sweep": {"ACC": 0}, "versions_after_sweep": {"ACC": 0}, "stats": {"copies": 0, "taken": 0, "nottaken": 0, "lostown": 0, "lostcommit": 0, "offstarts": 0, "offcalls": 0}, "firebird_log": [], "gfix": {"rc": 0, "out": "Summary of validation errors\n\tNumber of record level warnings\t: 1"}}
+pagecopy_mt_06_gc.py         on         ok=False  907.0s violations=17 counts={"writer_commit": 11596, "writer_rollback": 7804, "mass_update": 1999, "big_rollback": 960, "sentinel_checks": 109456, "reads_RCC": 6919, "reads_SN": 6763, "sentinel_touches": 300, "old_snapshot_released": 100, "writer_killed": 89, "kills": 90, "violations": 17}
+   first violations: [{"what": "O1 table", "detail": "('RCC', 'select count(*), sum(amount) from acc wh', (100000, Decimal('100000001')))", "t": 45.8}, {"what": "O1 table", "detail": "('SN', 'select count(*), sum(amount) from acc', (100000, Decimal('100000001')))", "t": 161.4}, {"what": "O1 table", "detail": "('RCC', 'select count(*), sum(amount) from acc', (100000, Decimal('100000001')))", "t": 268.9}]
+   info: {"record_stats": [1197114, 0, 23132786, 1677594376], "versions_before_sweep": {"ACC": 0}, "versions_after_sweep": {"ACC": 0}, "stats": {"copies": 34574512, "taken": 1030766154, "nottaken": 29005294, "lostown": 0, "lostcommit": 0, "offstarts": 796892, "offcalls": 1631733101}, "firebird_log": [], "gfix": {"rc": 0, "out": "Summary of validation errors\n\tNumber of record level warnings\t: 1"}}
+SUMMARY pagecopy_mt_06_gc.py FAIL
+
+### MT-10 ss /root/pmt/scripts/pagecopy_mt_10_limbo.py /root/w/roots/ss /root/out/SS-B/db/MT10_ss.fdb /root/out/SS-B/SS-B.jsonl off,on seconds=900 cycles=20
+pagecopy_mt_10_limbo.py      off        ok=True     8.7s violations=0 counts={"reads": 2880, "cycles": 20}
+pagecopy_mt_10_limbo.py      on         ok=True     8.7s violations=0 counts={"reads": 2880, "cycles": 20}
+SUMMARY pagecopy_mt_10_limbo.py PASS

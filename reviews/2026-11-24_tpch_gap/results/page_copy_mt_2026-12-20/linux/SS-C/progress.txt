@@ -1,0 +1,17 @@
+2026-12-20 17:38:50 job 1/5 MT-11 ss off,on START
+2026-12-20 17:44:21 job 1/5 MT-11 ss off,on END rc=0 SUMMARY pagecopy_mt_11_own_writes.py PASS
+2026-12-20 17:44:21 job 1/5 MT-11 ss break:o START
+2026-12-20 17:47:13 job 1/5 MT-11 ss break:o END rc=0 SUMMARY pagecopy_mt_11_own_writes.py PASS
+2026-12-20 17:47:13 job 2/5 MT-12 ss off,on START
+2026-12-20 18:17:35 job 2/5 MT-12 ss off,on END rc=0 SUMMARY pagecopy_mt_12_restart.py PASS
+2026-12-20 18:17:35 job 3/5 MT-13 ss off,on START
+2026-12-20 18:47:39 job 3/5 MT-13 ss off,on END rc=0 SUMMARY pagecopy_mt_13_recursive.py PASS
+2026-12-20 18:47:39 job 3/5 MT-13 ss break:s,break:t START
+2026-12-20 18:51:42 job 3/5 MT-13 ss break:s,break:t END rc=0 SUMMARY pagecopy_mt_13_recursive.py PASS
+2026-12-20 18:51:42 job 4/5 MT-14 ss off,on START
+2026-12-20 19:21:48 job 4/5 MT-14 ss off,on END rc=0 SUMMARY pagecopy_mt_14_gtt.py PASS
+2026-12-20 19:21:48 job 5/5 MT-15 ss off,on START
+2026-12-20 19:51:52 job 5/5 MT-15 ss off,on END rc=1 SUMMARY pagecopy_mt_15_cancel.py FAIL
+2026-12-20 19:51:52 job 5/5 MT-15 ss break:s,break:t START
+2026-12-20 19:55:57 job 5/5 MT-15 ss break:s,break:t END rc=0 SUMMARY pagecopy_mt_15_cancel.py PASS
+2026-12-20 19:55:57 SHARD SS-C END failed_jobs=1
