@@ -71,6 +71,11 @@ python -u pagecopy_mt_run.py <тест.py> <корень сервера> <фай
 `e0329c79cd`, сборка в контейнере; Windows: `WI-V5.0.5.1947`, upstream `97fe98a52d`).
 Копия страницы к ним не причастна.
 
+Issues в HQbird (проверено на HQbird `v5.0-release` 5.0.5.2032, Linux, скрипт `scripts/repro_hqbird_gc_bugs.py`):
+ошибка 1 — https://github.com/IBSurgeon/hqbird/issues/133 (Super: 6 неверных чтений за 900 с),
+ошибка 2 — https://github.com/IBSurgeon/hqbird/issues/134 (Classic: 1 аварийное завершение из 4 прогонов по 300 с),
+ошибка 3 — https://github.com/IBSurgeon/hqbird/issues/135 (Classic: 1 и 6 ошибок за 300 с).
+
 ### Ошибка 1. Super: читатель видит образ записи, которого никогда не было (MT-09)
 
 - **Нагрузка** (`pagecopy_mt_06_gc.py backout=1`): переводы внутри блоков по 16 записей, массовые
