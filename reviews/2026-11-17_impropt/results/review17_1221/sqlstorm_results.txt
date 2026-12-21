@@ -1,0 +1,45 @@
+475.sql    old   10.74   10.74 new    6.12    6.12 rows 131 131 same
+3684.sql   old    4.07    4.07 new    3.46    3.46 rows 13 13 same
+3765.sql   old    0.27    0.27 new    1.25    1.25 rows 2 2 same
+4934.sql   old   60.00   60.00 new   60.00   60.00 rows 0 0 same
+5515.sql   old   35.06   35.06 new   33.63   33.63 rows 103 103 same
+6545.sql   old    8.16    8.16 new    6.46    6.46 rows 1190 1190 same
+6607.sql   old   60.00   60.00 new    1.38    1.38 rows 0 2 DIFF TIMEOUT c8b37ab5fc
+6760.sql   old    0.88    0.88 new    0.76    0.76 rows 2 2 same
+7707.sql   old    9.12    9.12 new   60.00   60.00 rows 23 0 DIFF 201d5c8ab3 TIMEOUT
+8772.sql   old    0.45    0.45 new    0.40    0.40 rows 75 75 same
+9088.sql   old    2.38    2.38 new    2.42    2.42 rows 13 13 same
+9392.sql   old    0.97    0.97 new    0.90    0.90 rows 13 13 same
+9660.sql   old   60.00   60.00 new   60.00   60.00 rows 0 0 same
+9700.sql   old    1.09    1.09 new    0.88    0.88 rows 193 193 same
+11751.sql  old   60.00   60.00 new   60.00   60.00 rows 0 0 same
+12635.sql  old    1.44    1.44 new    4.50    4.50 rows 57 57 same
+12956.sql  old    7.41    7.41 new    8.27    8.27 rows 390735 390735 same
+13318.sql  old    1.34    1.34 new    1.26    1.26 rows 13 13 same
+13685.sql  old   14.07   14.07 new   15.01   15.01 rows 520979 520979 same
+14717.sql  old    0.42    0.42 new    0.35    0.35 rows 4 4 same
+21215.sql  old   60.00   60.00 new   60.00   60.00 rows 0 0 same
+21841.sql  old   60.00   60.00 new   60.00   60.00 rows 0 0 same
+22284.sql  old    0.81    0.81 new    0.71    0.71 rows 2 2 same
+22389.sql  old   60.00   60.00 new   60.00   60.00 rows 0 0 same
+22403.sql  old   60.00   60.00 new   60.00   60.00 rows 0 0 same
+22495.sql  old    0.67    0.67 new    0.97    0.97 rows 36 36 same
+22830.sql  old    0.89    0.89 new    0.70    0.70 rows 3223 3223 DIFF 5e30ba0dad a64101581c
+23749.sql  old   60.00   60.00 new   60.00   60.00 rows 0 0 same
+24170.sql  old   19.49   19.49 new   21.65   21.65 rows 39 39 same
+25177.sql  old   60.00   60.00 new   60.00   60.00 rows 0 0 same
+25325.sql  old   60.00   60.00 new   60.00   60.00 rows 0 0 same
+25458.sql  old   60.00   60.00 new   60.00   60.00 rows 0 0 same
+26576.sql  old   60.00   60.00 new   60.00   60.00 rows 0 0 same
+26657.sql  old   60.00   60.00 new   60.00   60.00 rows 0 0 same
+26905.sql  old    3.14    3.14 new    2.39    2.39 rows 13 13 same
+27786.sql  old   17.97   17.97 new   10.70   10.70 rows 594582 594582 same
+29170.sql  old   60.00   60.00 new   60.00   60.00 rows 0 0 same
+29188.sql  old   60.00   60.00 new   60.00   60.00 rows 0 0 same
+29688.sql  old   60.00   60.00 new   60.00   60.00 rows 0 0 same
+30216.sql  old   60.00   60.00 new   60.00   60.00 rows 0 0 same
+31107.sql  old    0.73    0.73 new    0.41    0.41 rows 2 2 same
+31432.sql  old    6.68    6.68 new    6.00    6.00 rows 2955 2955 same
+32777.sql  old    7.30    7.30 new    4.97    4.97 rows 13 13 same
+33920.sql  old    9.13    9.13 new    9.10    9.10 rows 73579 73579 same
+34199.sql  old    0.80    0.80 new    0.78    0.78 rows 72 72 same

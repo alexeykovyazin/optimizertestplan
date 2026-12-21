@@ -1,0 +1,21 @@
+off_tpch: queries 22/22 (22 common), plans 22 -> 22, status differs 0, changed 0 (replayed 0), structural 0
+off_jcch: queries 44/44 (44 common), plans 44 -> 44, status differs 0, changed 0 (replayed 0), structural 0
+off_dsb: queries 465/465 (465 common), plans 465 -> 465, status differs 0, changed 0 (replayed 0), structural 0
+off_imdb: queries 5834/5834 (5834 common), plans 5834 -> 5834, status differs 0, changed 0 (replayed 0), structural 0
+off_stats: queries 3381/3381 (3381 common), plans 3381 -> 3381, status differs 0, changed 0 (replayed 0), structural 0
+ss_off: queries 18251/18251 (18251 common), plans 17936 -> 17936, status differs 0, changed 9 (replayed 4), structural 9
+   structural: ['6545.sql', '7772.sql', '9088.sql', '9392.sql', '9700.sql', '22830.sql', '27786.sql', '31432.sql', '34199.sql']
+   changed: 6545.sql 7772.sql 9088.sql 9392.sql 9700.sql 22830.sql 27786.sql 31432.sql 34199.sql
+all_tpch: queries 22/22 (22 common), plans 22 -> 22, status differs 0, changed 1 (replayed 0), structural 1
+   structural: ['tpch/tpch_18.sql']
+   changed: tpch/tpch_18.sql
+all_jcch: queries 44/44 (44 common), plans 44 -> 44, status differs 0, changed 2 (replayed 0), structural 2
+   structural: ['jcch-norm/jcch_norm_18.sql', 'jcch-skew/jcch_skew_18.sql']
+   changed: jcch-norm/jcch_norm_18.sql jcch-skew/jcch_skew_18.sql
+all_dsb: queries 465/465 (465 common), plans 465 -> 465, status differs 0, changed 10 (replayed 0), structural 10
+   structural: ['dsb-s1/dsb_023_01.sql', 'dsb-s1/dsb_023_02.sql', 'dsb-s1/dsb_023_03.sql', 'dsb-s1/dsb_023_04.sql', 'dsb-s1/dsb_023_05.sql', 'dsb-s2/dsb_023_01.sql', 'dsb-s2/dsb_023_02.sql', 'dsb-s2/dsb_023_03.sql', 'dsb-s2/dsb_023_04.sql', 'dsb-s2/dsb_023_05.sql']
+   changed: dsb-s1/dsb_023_01.sql dsb-s1/dsb_023_02.sql dsb-s1/dsb_023_03.sql dsb-s1/dsb_023_04.sql dsb-s1/dsb_023_05.sql dsb-s2/dsb_023_01.sql dsb-s2/dsb_023_02.sql dsb-s2/dsb_023_03.sql dsb-s2/dsb_023_04.sql dsb-s2/dsb_023_05.sql
+all_imdb: queries 5834/5834 (5834 common), plans 5834 -> 5834, status differs 0, changed 0 (replayed 0), structural 0
+all_stats: queries 3381/3381 (3381 common), plans 3381 -> 3381, status differs 0, changed 0 (replayed 0), structural 0
+ss_all: queries 18251/18251 (18251 common), plans 17936 -> 17936, status differs 0, changed 45 (replayed 8), structural 45
+   structural: ['475.sql', '3684.sql', '3765.sql', '4934.sql', '5515.sql', '6545.sql', '6607.sql', '6760.sql', '7707.sql', '8772.sql', '9088.sql', '9392.sql', '9660.sql', '9700.sql', '11751.sql']

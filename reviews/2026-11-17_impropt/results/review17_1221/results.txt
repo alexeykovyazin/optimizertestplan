@@ -1,0 +1,40 @@
+Probes of review 17. 'on' = SubQueryConversion + TableExpressionJoinByCost, 'off' = SubQueryConversion = false (the sub-query as it is).
+before = d5cd8373d9 (merge of PR 136), after = 46a3ce5e9f (tip)
+before C01 on=2 off=2 same
+before C02 on=4 off=4 same
+before C03 on=4 off=4 same
+before C04 on=4 off=4 same
+before C05 on=4 off=4 same
+before C06 on=1 off=1 same
+before C07 on=3 off=3 same
+before C08 on=4 off=4 same
+before C09 on=4 off=4 same
+before X01 on=1 off=1 same
+before X02 on=1 off=1 same
+before X03 on=1 off=1 same
+before HAVING estimates:
+       -> Filter (rows=49.95)
+           -> Aggregate (rows=50.00)
+               -> Filter (rows=5094.90)
+           -> Filter (rows=1000.00)
+           -> Filter (rows=1.00)
+               -> Filter (rows=2.00)
+after C01 on=4 off=2 DIFF
+after C02 on=4 off=4 same
+after C03 on=5 off=4 DIFF
+after C04 on=5 off=4 DIFF
+after C05 on=5 off=4 DIFF
+after C06 on=4 off=1 DIFF
+after C07 on=3 off=3 same
+after C08 on=4 off=4 same
+after C09 on=4 off=4 same
+after X01 on=0 off=1 DIFF
+after X02 on=1 off=1 same
+after X03 on=2 off=1 DIFF
+after HAVING estimates:
+       -> Filter (rows=1.00)
+           -> Aggregate (rows=50.00)
+               -> Filter (rows=5094.90)
+           -> Filter (rows=1000.00)
+           -> Filter (rows=1.00)
+               -> Filter (rows=1.00)

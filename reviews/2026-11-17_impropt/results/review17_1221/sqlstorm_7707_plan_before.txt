@@ -1,0 +1,48 @@
+Select Expression
+    -> Sort (record length: 1584, key length: 20)
+        -> Filter
+            -> Hash Join (inner) (keys: 1, total key length: 4)
+                -> Hash Aggregate (keys: 1, key length: 5, group length: 144)
+                    -> Hash Join (outer) (keys: 1, total key length: 4, outer side hashed)
+                        -> Record Buffer (record length: 25)
+                            -> Table "POSTS" as "EMP P" Full Scan
+                        -> Table "VOTES" as "EMP V" Full Scan
+                -> Record Buffer (record length: 1709)
+                    -> Filter
+                        -> Nested Loop Join (semi)
+                            -> Nested Loop Join (inner)
+                                -> Filter
+                                    -> Window
+                                        -> Window Partition
+                                            -> Record Buffer (record length: 394)
+                                                -> Sort (record length: 404, key length: 12)
+                                                    -> Window Partition
+                                                        -> Window Buffer
+                                                            -> Record Buffer (record length: 201)
+                                                                -> Filter
+                                                                    -> Hash Aggregate (keys: 1, key length: 5, group length: 80)
+                                                                        -> Hash Join (outer) (keys: 1, total key length: 4)
+                                                                            -> Table "USERS" as "T UB U" Full Scan
+                                                                            -> Record Buffer (record length: 33)
+                                                                                -> Table "BADGES" as "T UB B" Full Scan
+                                -> Filter
+                                    -> Aggregate
+                                        -> Hash Join (outer) (keys: 1, total key length: 4)
+                                            -> Sort (record length: 1294, key length: 1232)
+                                                -> Hash Join (outer) (keys: 1, total key length: 4)
+                                                    -> Filter
+                                                        -> Table "POSTS" as "PP P" Full Scan
+                                                    -> Record Buffer (record length: 33)
+                                                        -> Table "COMMENTS" as "PP C" Full Scan
+                                            -> Record Buffer (record length: 33)
+                                                -> Table "VOTES" as "PP V" Full Scan
+                            -> Filter
+                                -> Filter
+                                    -> Aggregate
+                                        -> Nested Loop Join (outer)
+                                            -> Table "POSTS" as "EM P" Access By ID
+                                                -> Index "PK_POSTS" Unique Scan
+                                            -> Filter
+                                                -> Table "VOTES" as "EM V" Access By ID
+                                                    -> Bitmap
+                                                        -> Index "FK_VOTES_POSTID" Range Scan (full match)
