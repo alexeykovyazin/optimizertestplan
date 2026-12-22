@@ -1,0 +1,51 @@
+--- a/src/jrd/vio.cpp
++++ b/src/jrd/vio.cpp
+@@ -1370,7 +1370,9 @@
+ 					return false;
+ 				}
+ 
+-				if (rpb->rpb_flags & rpb_chained)
++				// A primary version that has no fragments is handled as a back version:
++				// its page stays locked until the back version is fetched.
++				if ((rpb->rpb_flags & rpb_chained) || !(rpb->rpb_flags & rpb_incomplete))
+ 				{
+ 					// Keep the back version's page locked, see the tra_active case below
+ 					if ((!(rpb->rpb_flags & rpb_deleted)) || (rpb->rpb_flags & rpb_delta))
+@@ -1505,13 +1507,21 @@
+ 				// the first record back may disappear because the primary record was backed
+ 				// out, and now the first backup back in the primary record's place.
+ 
+-				if (rpb->rpb_flags & rpb_chained)
++				if ((rpb->rpb_flags & rpb_chained) || !(rpb->rpb_flags & rpb_incomplete))
+ 				{
+-					// A back version cannot be re-checked after its page is released:
+-					// intermediate GC of another attachment may replace the version
+-					// chain meanwhile, and the slot at the saved back pointer may get
+-					// a version of another record. So keep the page latched and
+-					// follow the back pointer with a handoff.
++					// A version cannot be re-checked after its page is released.
++					// For a back version: intermediate GC of another attachment may
++					// replace the version chain meanwhile, and the slot at the saved
++					// back pointer may get a version of another record.
++					// For a primary version: its transaction may undo the update and
++					// update the record again, or the transaction that backs out a dead
++					// version (see checkGCActive) may update the record. The transaction
++					// number is then the same, but the back version is a delta against
++					// other data. So keep the page latched and follow the back pointer
++					// with a handoff. A primary version with fragments cannot keep its
++					// page latched, it is handled below.
++
++					const bool primary = !(rpb->rpb_flags & rpb_chained);
+ 
+ 					VIO_data(tdbb, rpb, pool, true);
+ 
+@@ -1520,6 +1530,9 @@
+ 						if (!DPM_get(tdbb, rpb, LCK_read))
+ 							return false;
+ 					}
++
++					if (primary)
++						++backversions;
+ 				}
+ 				else
+ 				{

@@ -2,6 +2,7 @@
 
 Usage: python repro_gc_active_read.py <firebird root> <new database file>
               [seconds=60] [rows=128] [writers=2] [readers=16] [loops=200] [gc=1] [maxwrong=20]
+              [mode=dead|savepoint] [hold=0.02]
 
 The script uses embedded access. The server mode comes from firebird.conf of <firebird root>
 (ServerMode = Super). It needs firebird-driver 2.0.x (pip install firebird-driver).
@@ -18,6 +19,12 @@ Table T: <rows> records, AMOUNT = 1000. No committed transaction changes AMOUNT.
   - gc=0: the readers attach with isc_dpb_no_garbage_collect (as gbak does). Then only the writers
     back out the dead versions. The default is gc=1 (usual attachments).
 
+  - mode=savepoint: no dead versions. Each writer repeats one SNAPSHOT transaction:
+      SAVEPOINT S1; update t set amount = amount + 1, ver = ver + 1 ...; ROLLBACK TO SAVEPOINT S1;
+      update t set ver = ver + 1 ...; COMMIT after <hold> seconds.
+    Use it with a small number of CPU, for example:
+      taskset -c 0,1 python repro_gc_active_read.py <root> <db> mode=savepoint rows=1 writers=1 readers=4 loops=2000
+
 Output: a line "WRONG {json}" for each wrong record and "RESULT {json}" at the end.
 Exit code 1 if a wrong record was found."""
 import json
@@ -28,7 +35,7 @@ import threading
 import time
 
 root, db = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
-opt = {"seconds": 60.0, "rows": 128, "writers": 2, "readers": 16, "loops": 200, "gc": 1, "maxwrong": 20}
+opt = {"seconds": 60.0, "rows": 128, "writers": 2, "readers": 16, "loops": 200, "gc": 1, "maxwrong": 20, "mode": "dead", "hold": 0.02}
 for a in sys.argv[3:]:
     k, v = a.split("=", 1)
     opt[k] = type(opt[k])(v)
@@ -104,6 +111,16 @@ def writer(n):
     try:
         with fd.connect(db, user=USER) as c:
             k = c.cursor()
+            while not done() and opt["mode"] == "savepoint":
+                c.begin(tpb=SN)
+                c.savepoint("S1")
+                k.execute("update t set amount = amount + 1, ver = ver + 1 where id between ? and ?", (lo, hi))
+                c.rollback(savepoint="S1")
+                k.execute("update t set ver = ver + 1 where id between ? and ?", (lo, hi))
+                time.sleep(opt["hold"])
+                c.commit()
+                with lock:
+                    counts["cycles"] += 1
             while not done():
                 c.begin(tpb=NO_UNDO)
                 k.execute("update t set amount = amount + 1, ver = ver + 1 where id between ? and ?", (lo, hi))
