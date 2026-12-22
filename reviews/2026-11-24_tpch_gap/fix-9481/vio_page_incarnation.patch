@@ -1,0 +1,27 @@
+--- a/src/jrd/vio.cpp
++++ b/src/jrd/vio.cpp
+@@ -1524,6 +1524,11 @@
+ 				else
+ 				{
+ 					record_param temp = *rpb;
++
++					// The incarnation of a buffer changes at each modification of the page
++					// and at each read of the page from disk
++					const SLONG incarnation = CCH_get_incarnation(&rpb->getWindow(tdbb));
++
+ 					VIO_data(tdbb, rpb, pool);
+ 					rpb->rpb_page = temp.rpb_page;
+ 					rpb->rpb_line = temp.rpb_line;
+@@ -1535,7 +1540,11 @@
+ 						break;	// start from the primary version again
+ 					}
+ 
+-					if (rpb->rpb_transaction_nr != temp.rpb_transaction_nr)
++					// The transaction number cannot show that the primary version is the
++					// same: its transaction can undo the update and update the record again,
++					// or the transaction that backs out a dead version (see checkGCActive)
++					// can update the record. If the page was not changed, the version is the same.
++					if (CCH_get_incarnation(&rpb->getWindow(tdbb)) != incarnation)
+ 					{
+ 						CCH_RELEASE(tdbb, &rpb->getWindow(tdbb));
+ 						if (!DPM_get(tdbb, rpb, LCK_read))

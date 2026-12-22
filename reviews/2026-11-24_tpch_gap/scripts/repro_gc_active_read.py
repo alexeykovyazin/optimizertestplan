@@ -2,7 +2,7 @@
 
 Usage: python repro_gc_active_read.py <firebird root> <new database file>
               [seconds=60] [rows=128] [writers=2] [readers=16] [loops=200] [gc=1] [maxwrong=20]
-              [mode=dead|savepoint] [hold=0.02]
+              [mode=dead|savepoint] [hold=0.02] [pad=150]
 
 The script uses embedded access. The server mode comes from firebird.conf of <firebird root>
 (ServerMode = Super). It needs firebird-driver 2.0.x (pip install firebird-driver).
@@ -24,6 +24,8 @@ Table T: <rows> records, AMOUNT = 1000. No committed transaction changes AMOUNT.
       update t set ver = ver + 1 ...; COMMIT after <hold> seconds.
     Use it with a small number of CPU, for example:
       taskset -c 0,1 python repro_gc_active_read.py <root> <db> mode=savepoint rows=1 writers=1 readers=4 loops=2000
+  - pad=N: the length of the PAD column. pad=20000 makes each record longer than a page (records with fragments),
+    for example: pad=20000 rows=16 loops=50
 
 Output: a line "WRONG {json}" for each wrong record and "RESULT {json}" at the end.
 Exit code 1 if a wrong record was found."""
@@ -35,7 +37,7 @@ import threading
 import time
 
 root, db = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
-opt = {"seconds": 60.0, "rows": 128, "writers": 2, "readers": 16, "loops": 200, "gc": 1, "maxwrong": 20, "mode": "dead", "hold": 0.02}
+opt = {"seconds": 60.0, "rows": 128, "writers": 2, "readers": 16, "loops": 200, "gc": 1, "maxwrong": 20, "mode": "dead", "hold": 0.02, "pad": 150}
 for a in sys.argv[3:]:
     k, v = a.split("=", 1)
     opt[k] = type(opt[k])(v)
@@ -92,16 +94,16 @@ def setup():
     with fd.connect(db, user=USER) as con:
         cur = con.cursor()
         cur.execute("create table t (id integer not null primary key, amount integer, ver integer, "
-                    "pad varchar(200))")
+                    "pad varchar(%d))" % max(200, opt["pad"]))
         con.commit()
         cur.execute("""execute block as declare i integer = 0;
         begin
           while (i < %d) do
           begin
-            insert into t values (:i, 1000, 0, lpad('', 150, uuid_to_char(gen_uuid())));
+            insert into t values (:i, 1000, 0, lpad('', %d, uuid_to_char(gen_uuid())));
             i = i + 1;
           end
-        end""" % opt["rows"])
+        end""" % (opt["rows"], opt["pad"]))
         con.commit()
 
 
