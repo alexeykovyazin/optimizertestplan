@@ -1,0 +1,19 @@
+ off_tpch: queries 22/22 (22 common), plans 22 -> 22, status differs 0, changed 0 (replayed 0), structural 0
+ off_jcch: queries 44/44 (44 common), plans 44 -> 44, status differs 0, changed 0 (replayed 0), structural 0
+ off_dsb: queries 465/465 (465 common), plans 465 -> 465, status differs 0, changed 0 (replayed 0), structural 0
+ off_imdb: queries 5834/5834 (5834 common), plans 5834 -> 5834, status differs 0, changed 0 (replayed 0), structural 0
+ off_stats: queries 3381/3381 (3381 common), plans 3381 -> 3381, status differs 0, changed 0 (replayed 0), structural 0
+ ss_tip_off: queries 18251/18251 (18251 common), plans 17936 -> 17936, status differs 0, changed 43 (replayed 6), structural 43
+    structural: ['177.sql', '214.sql', '228.sql', '374.sql', '542.sql', '1291.sql', '2119.sql', '2294.sql', '4271.sql', '4419.sql', '4965.sql', '5106.sql', '5350.sql', '5983.sql', '6545.sql']
+ ss_fix2_off: queries 18251/18251 (18251 common), plans 17936 -> 17936, status differs 0, changed 34 (replayed 2), structural 34
+    structural: ['177.sql', '214.sql', '228.sql', '374.sql', '542.sql', '1291.sql', '2119.sql', '2294.sql', '4271.sql', '4419.sql', '4965.sql', '5106.sql', '5350.sql', '5983.sql', '6871.sql']
+    changed: 177.sql 214.sql 228.sql 374.sql 542.sql 1291.sql 2119.sql 2294.sql 4271.sql 4419.sql 4965.sql 5106.sql 5350.sql 5983.sql 6871.sql 7109.sql 8163.sql 8660.sql 21300.sql 21521.sql 22105.sql 22865.sql 23042.sql 25687.sql 26034.sql 26154.sql 27651.sql 28323.sql 28566.sql 30124.sql 30663.sql 31401.sql 32634.sql 33147.sql
+ all_tpch: queries 22/22 (22 common), plans 22 -> 22, status differs 0, changed 0 (replayed 0), structural 0
+ all_jcch: queries 44/44 (44 common), plans 44 -> 44, status differs 0, changed 0 (replayed 0), structural 0
+ all_dsb: queries 465/465 (465 common), plans 465 -> 465, status differs 0, changed 0 (replayed 0), structural 0
+ all_imdb: queries 5834/5834 (5834 common), plans 5834 -> 5834, status differs 0, changed 0 (replayed 0), structural 0
+ all_stats: queries 3381/3381 (3381 common), plans 3381 -> 3381, status differs 0, changed 0 (replayed 0), structural 0
+ ss_tip_all: queries 18251/18251 (18251 common), plans 17936 -> 17936, status differs 0, changed 71 (replayed 12), structural 71
+    structural: ['177.sql', '214.sql', '228.sql', '374.sql', '475.sql', '542.sql', '1291.sql', '1303.sql', '1476.sql', '2119.sql', '2294.sql', '3684.sql', '3765.sql', '4419.sql', '4965.sql']
+ ss_fix2_all: queries 18251/18251 (18251 common), plans 17936 -> 17936, status differs 0, changed 53 (replayed 9), structural 53
+    structural: ['177.sql', '214.sql', '228.sql', '374.sql', '475.sql', '542.sql', '1291.sql', '1303.sql', '1476.sql', '2119.sql', '2294.sql', '4419.sql', '4934.sql', '4965.sql', '5106.sql']

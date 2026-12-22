@@ -1,0 +1,269 @@
+
+Q                               C01         
+N                               4
+
+
+
+Q                               C02         
+N                               4
+
+
+
+Q                               C03         
+N                               5
+
+
+
+Q                               C04         
+N                               5
+
+
+
+Q                               C05         
+N                               5
+
+
+
+Q                               C06         
+N                               4
+
+
+
+Q                               C07         
+N                               3
+
+
+
+Q                               C08         
+N                               4
+
+
+
+Q                               C09         
+N                               4
+
+
+
+Q                               C10         
+N                               1
+
+
+
+Q                               C11         
+N                               4
+
+
+
+Q                               C12         
+N                               4
+
+
+
+Q                               C13         
+N                               5
+
+
+
+Q                               C14         
+N                               5
+
+
+
+Q                               X01         
+N                               0
+
+
+
+Q                               X02         
+N                               1
+
+
+
+Q                               X03         
+N                               2
+
+
+
+Q                               E01         
+N                               200
+
+
+
+Q                               E02         
+N                               200
+
+
+
+Q                               E03         
+N                               200
+
+
+
+Select Expression
+    -> Filter (rows=4.00)
+        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=4.00)
+            -> Table "O" Full Scan (rows=6.00)
+            -> Record Buffer (record length: 25) (rows=4.00)
+                -> Hash Aggregate (keys: 1, key length: 5, group length: 16) (rows=4.00)
+                    -> Table "T" Full Scan (rows=6.00)
+
+Select Expression
+    -> Filter (rows=4.00)
+        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=4.00)
+            -> Table "O" Full Scan (rows=6.00)
+            -> Record Buffer (record length: 25) (rows=4.00)
+                -> Hash Unique (record length: 28) (rows=4.00)
+                    -> Table "T" Full Scan (rows=6.00)
+
+Select Expression
+    -> Filter (rows=2.63)
+        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=2.63)
+            -> Table "O" Full Scan (rows=6.00)
+            -> Record Buffer (record length: 33) (rows=2.63)
+                -> Filter (rows=2.63)
+                    -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=4.00)
+                        -> Table "T" Full Scan (rows=6.00)
+
+Select Expression
+    -> Filter (rows=1.00)
+        -> Hash Join (inner) (keys: 1, total key length: 8) (rows=1.00)
+            -> Table "O" Full Scan (rows=6.00)
+            -> Record Buffer (record length: 25) (rows=4.00)
+                -> Hash Aggregate (keys: 1, key length: 5, group length: 16) (rows=4.00)
+                    -> Table "T" Full Scan (rows=6.00)
+
+Select Expression
+    -> Filter (rows=1.00)
+        -> Hash Join (inner) (keys: 1, total key length: 8) (rows=1.00)
+            -> Table "O" Full Scan (rows=6.00)
+            -> Record Buffer (record length: 33) (rows=4.00)
+                -> Hash Aggregate (keys: 1, key length: 5, group length: 72) (rows=4.00)
+                    -> Table "T" Full Scan (rows=6.00)
+
+Select Expression
+    -> Filter (rows=1.00)
+        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1.00)
+            -> Table "O" Full Scan (rows=6.00)
+            -> Record Buffer (record length: 65) (rows=5.00)
+                -> Hash Aggregate (keys: 1, key length: 43, group length: 16) (rows=5.00)
+                    -> Table "T" Full Scan (rows=6.00)
+
+Select Expression
+    -> Nested Loop Join (inner) (rows=1.00)
+        -> Hash Unique (record length: 132) (rows=1.00)
+            -> Table "X_T" as "T" Full Scan (rows=2.00)
+        -> Filter (rows=1.00)
+            -> Table "X_A" as "A" Full Scan (rows=1.00)
+
+Select Expression
+    -> Filter (rows=15.80)
+        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=15.80)
+            -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=6.00)
+                -> Table "O" as "G O" Full Scan (rows=6.00)
+            -> Record Buffer (record length: 33) (rows=2.63)
+                -> Filter (rows=2.63)
+                    -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=4.00)
+                        -> Table "T" as "E T" Full Scan (rows=6.00)
+
+Select Expression
+    -> Filter (rows=1.00)
+        -> Hash Join (inner) (keys: 1, total key length: 8) (rows=1.00)
+            -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=6.00)
+                -> Table "O" as "G O" Full Scan (rows=6.00)
+            -> Record Buffer (record length: 25) (rows=4.00)
+                -> Hash Unique (record length: 28) (rows=4.00)
+                    -> Table "T" Full Scan (rows=6.00)
+
+Select Expression
+    -> Filter (rows=1.00)
+        -> Aggregate (rows=50.00)
+            -> Filter (rows=5094.90)
+                -> Table "HV" Access By ID (rows=5094.90)
+                    -> Index "HV_K" List Scan (full match)
+
+Select Expression
+    -> Filter (rows=99900.00)
+        -> Hash Join (inner) (keys: 1, total key length: 4) (rows=99900.00)
+            -> Table "ORDERS" as "O" Full Scan (rows=100000.00)
+            -> Record Buffer (record length: 33) (rows=99900.00)
+                -> Filter (rows=99900.00)
+                    -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=100000.00)
+                        -> Table "LINES" as "D LINES" Full Scan (rows=400000.00)
+
+Select Expression
+    -> Filter (preliminary) (rows=2095782139.98)
+        -> Nested Loop Join (inner) (rows=2095782139.98)
+            -> Filter (rows=1000.00)
+                -> Window (rows=2000.00)
+                    -> Window Partition (rows=2000.00)
+                        -> Record Buffer (record length: 50) (rows=2000.00)
+                            -> Sort (record length: 60, key length: 8) (rows=2000.00)
+                                -> Window Partition (rows=2000.00)
+                                    -> Window Buffer (rows=2000.00)
+                                        -> Record Buffer (record length: 33) (rows=2000.00)
+                                            -> Table "USR" as "W U" Full Scan (rows=2000.00)
+            -> Filter (rows=2095782.14)
+                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=2095782.14)
+                    -> Filter (rows=99900.00)
+                        -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=100000.00)
+                            -> Table "LINES" Full Scan (rows=400000.00)
+                    -> Record Buffer (record length: 33) (rows=20.98)
+                        -> Filter (rows=20.98)
+                            -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=21.00)
+                                -> Nested Loop Join (inner) (rows=80.00)
+                                    -> Filter (rows=20.00)
+                                        -> Table "ORDERS" as "G O" Full Scan (rows=100000.00)
+                                    -> Filter (rows=4.00)
+                                        -> Table "LINES" as "G L" Access By ID (rows=4.00)
+                                            -> Bitmap
+                                                -> Index "LINES_ORDER" Range Scan (full match)
+
+Select Expression
+    -> Filter (preliminary) (rows=2095782139.98)
+        -> Nested Loop Join (inner) (rows=2095782139.98)
+            -> Filter (rows=2095782.14)
+                -> Hash Join (inner) (keys: 1, total key length: 4) (rows=2095782.14)
+                    -> Filter (rows=99900.00)
+                        -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=100000.00)
+                            -> Table "LINES" Full Scan (rows=400000.00)
+                    -> Record Buffer (record length: 33) (rows=20.98)
+                        -> Filter (rows=20.98)
+                            -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=21.00)
+                                -> Nested Loop Join (inner) (rows=80.00)
+                                    -> Filter (rows=20.00)
+                                        -> Table "ORDERS" as "G O" Full Scan (rows=100000.00)
+                                    -> Filter (rows=4.00)
+                                        -> Table "LINES" as "G L" Access By ID (rows=4.00)
+                                            -> Bitmap
+                                                -> Index "LINES_ORDER" Range Scan (full match)
+            -> Filter (rows=1000.00)
+                -> Window (rows=2000.00)
+                    -> Window Partition (rows=2000.00)
+                        -> Record Buffer (record length: 50) (rows=2000.00)
+                            -> Sort (record length: 60, key length: 8) (rows=2000.00)
+                                -> Window Partition (rows=2000.00)
+                                    -> Window Buffer (rows=2000.00)
+                                        -> Record Buffer (record length: 33) (rows=2000.00)
+                                            -> Table "USR" as "W U" Full Scan (rows=2000.00)
+
+Select Expression
+    -> Filter (preliminary) (rows=20978.80)
+        -> Nested Loop Join (inner) (rows=20978.80)
+            -> Filter (rows=1000.00)
+                -> Window (rows=2000.00)
+                    -> Window Partition (rows=2000.00)
+                        -> Record Buffer (record length: 50) (rows=2000.00)
+                            -> Sort (record length: 60, key length: 8) (rows=2000.00)
+                                -> Window Partition (rows=2000.00)
+                                    -> Window Buffer (rows=2000.00)
+                                        -> Record Buffer (record length: 33) (rows=2000.00)
+                                            -> Table "USR" as "W U" Full Scan (rows=2000.00)
+            -> Filter (rows=20.98)
+                -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=21.00)
+                    -> Nested Loop Join (inner) (rows=80.00)
+                        -> Filter (rows=20.00)
+                            -> Table "ORDERS" as "G O" Full Scan (rows=100000.00)
+                        -> Filter (rows=4.00)
+                            -> Table "LINES" as "G L" Access By ID (rows=4.00)
+                                -> Bitmap
+                                    -> Index "LINES_ORDER" Range Scan (full match)

@@ -1,0 +1,28 @@
+Regression suite, 46a3ce5e9f -> v5.0-impr-opt-review17 (95ccb1a351), 125 tests, exit code 1:
+  102_subquery_result_cache.sql
+  127_review_extstat_joins.sql
+  18_m2def.sql
+  19_s8.sql
+  20_n1.sql
+  45_like_eq_twin_translit.sql
+  54_old_stat_storage.sql
+  88_review_compile_time_folding.sql
+
+tests with different output: 15
+##### 03_est.txt 8 lines
+##### 05_sample.txt 18 lines
+##### 107_review_share_and_anchors.txt 8 lines
+##### 10_nd.txt 12 lines
+##### 110_semi_join_early_end_subquery_place.txt 10 lines
+##### 12_geq.txt 8 lines
+##### 13_hist.txt 92 lines
+##### 14_text.txt 20 lines
+##### 16_between.txt 8 lines
+##### 25_new.txt 26 lines
+##### 26_eqjoin.txt 8 lines
+##### 27_reverse.txt 16 lines
+##### 33_sort_bhj.txt 6 lines
+##### 36_bhj_slot_crash.txt 4 lines
+##### 48_like_estimates.txt 4 lines
+
+110: E2, the inputs of one hash join change places (the HAVING estimate), the same result. 36: the time. The others: the sampled statistics.

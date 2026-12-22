@@ -1,0 +1,40 @@
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=2248552317.07)
+            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=2248552317.07)
+                -> Hash Aggregate (keys: 1, key length: 5, group length: 16) (rows=1500000.00)
+                    -> Table "LINEITEM" Full Scan (rows=6023919.32)
+                -> Record Buffer (record length: 25) (rows=1499034.88)
+                    -> Table "ORDERS" as "O" Full Scan (rows=1499034.88)
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=2248552317.07)
+            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=2248552317.07)
+                -> Hash Unique (record length: 28) (rows=1500000.00)
+                    -> Table "LINEITEM" Full Scan (rows=6023919.32)
+                -> Record Buffer (record length: 25) (rows=1499034.88)
+                    -> Table "ORDERS" as "O" Full Scan (rows=1499034.88)
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=1124276158.54)
+            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1124276158.54)
+                -> Table "ORDERS" as "O" Full Scan (rows=1499034.88)
+                -> Record Buffer (record length: 41) (rows=750000.00)
+                    -> Filter (rows=750000.00)
+                        -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=1500000.00)
+                            -> Table "LINEITEM" Full Scan (rows=6023919.32)
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=1712406481.40)
+            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1712406481.40)
+                -> Table "ORDERS" as "O" Full Scan (rows=1499034.88)
+                -> Record Buffer (record length: 33) (rows=1142339.32)
+                    -> Filter (rows=1142339.32)
+                        -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=1500000.00)
+                            -> Filter (rows=3011959.66)
+                                -> Table "LINEITEM" Full Scan (rows=6023919.32)
+Expected end of statement, encountered EOF

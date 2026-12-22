@@ -1,0 +1,61 @@
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=1500000.00)
+            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1500000.00)
+                -> Hash Aggregate (keys: 1, key length: 5, group length: 16) (rows=1509312.00)
+                    -> Table "LINEITEM" Full Scan (rows=6001215.00)
+                -> Record Buffer (record length: 25) (rows=1500000.00)
+                    -> Table "ORDERS" as "O" Full Scan (rows=1500000.00)
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=1500000.00)
+            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1500000.00)
+                -> Hash Unique (record length: 28) (rows=1509312.00)
+                    -> Table "LINEITEM" Full Scan (rows=6001215.00)
+                -> Record Buffer (record length: 25) (rows=1500000.00)
+                    -> Table "ORDERS" as "O" Full Scan (rows=1500000.00)
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Filter (rows=1500.00)
+            -> Hash Join (inner) (keys: 1, total key length: 4) (rows=1500.00)
+                -> Table "ORDERS" as "O" Full Scan (rows=1500000.00)
+                -> Record Buffer (record length: 41) (rows=1509.31)
+                    -> Filter (rows=1509.31)
+                        -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=1509312.00)
+                            -> Table "LINEITEM" Full Scan (rows=6001215.00)
+
+Select Expression
+    -> Aggregate (rows=1.00)
+        -> Nested Loop Join (inner) (rows=7220.55)
+            -> Filter (rows=7220.55)
+                -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=14441.10)
+                    -> Filter (rows=14441.10)
+                        -> Table "LINEITEM" Full Scan (rows=6001215.00)
+            -> Filter (rows=1.00)
+                -> Table "ORDERS" as "O" Access By ID (rows=1.00)
+                    -> Bitmap
+                        -> Index "ORDERS_PK" Unique Scan
+
+Select Expression
+    -> Sort (record length: 172, key length: 20) (rows=6001.21)
+        -> Hash Aggregate (keys: 2, key length: 10, group length: 112) (rows=6001.21)
+            -> Nested Loop Join (inner) (rows=6001.21)
+                -> Filter (rows=1509.31)
+                    -> Hash Aggregate (keys: 1, key length: 5, group length: 80) (rows=1509312.00)
+                        -> Table "LINEITEM" Full Scan (rows=6001215.00)
+                -> Nested Loop Join (inner) (rows=3.98)
+                    -> Filter (rows=1.00)
+                        -> Table "ORDERS" Access By ID (rows=1.00)
+                            -> Bitmap
+                                -> Index "ORDERS_PK" Unique Scan
+                    -> Filter (rows=3.98)
+                        -> Table "LINEITEM" Access By ID (rows=3.98)
+                            -> Bitmap
+                                -> Index "LINEITEM_PK" Range Scan (partial match: 1/2)
+                -> Filter (rows=1.00)
+                    -> Table "CUSTOMER" Access By ID (rows=1.00)
+                        -> Bitmap
+                            -> Index "CUSTOMER_PK" Unique Scan
