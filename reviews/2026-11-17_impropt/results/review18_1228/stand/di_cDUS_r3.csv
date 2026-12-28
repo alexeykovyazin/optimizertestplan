@@ -1,0 +1,4 @@
+suite,q,arm,round,status,ms,warm_ms,prep_ms,rows,sum,sum9,trace_ms,reads,fetches,writes,marks,rec_seq,rec_idx,warm_fetches,warm_reads,tstats,error
+tpch,tpch_06,cDUS,3,ok,910.9,1685.6,26.0,1,57e66de78cf9,166ab42da09e,909,0,129637,0,0,6001215,0,129637,64805,"LINEITEM:seq=6001215,idx=0",
+tpch,tpch_07,cDUS,3,ok,1358.0,1589.2,12.6,4,4c07fcd31bf7,6e99d4bf1ede,1352,0,987556,0,0,1660050,481925,987557,20019,"CUSTOMER:seq=150000,idx=0;LINEITEM:seq=0,idx=481925;NATION:seq=50,idx=0;ORDERS:seq=1500000,idx=0;SUPPLIER:seq=10000,idx=0",
+tpch,tpch_08,cDUS,3,ok,981.5,1011.6,8.3,2,c0461bb961cb,270cc8774746,976,0,798318,0,0,1850055,364730,798316,2372,"CUSTOMER:seq=150000,idx=0;LINEITEM:seq=0,idx=362344;NATION:seq=50,idx=0;ORDERS:seq=1500000,idx=0;PART:seq=200000,idx=0;REGION:seq=5,idx=0;SUPPLIER:seq=0,idx=2386",
