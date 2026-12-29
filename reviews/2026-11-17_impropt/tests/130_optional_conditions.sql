@@ -22,9 +22,9 @@
 -- S8 (J01 - J04): LEFT JOIN with the conditions in ON, and a join with the conditions in WHERE.
 -- S9 (F01 - F02): five optional conditions, all set and all NULL.
 -- S10 (N01 - N02): a navigation by the index of D with conditional indexes.
--- Results (2026-12-29, Windows x64 Release, embedded; base = v5.0-impr-opt 67d97e7cff, prototype = branch
--- feature/conditional-indexes 1b2b933fa1). N = N0 and S = S0 in every row on both builds, the rows of the two
--- builds are equal. The plans:
+-- Results (2026-12-29, Windows x64 Release, embedded; base = v5.0-impr-opt d941c6030d, prototype = branch
+-- feature/conditional-indexes e3717e0212; the same on Linux, Ubuntu 24.04, gcc 13). N = N0 and S = S0 in every
+-- row on both builds, the rows of the two builds are equal. The plans:
 --   case        base                                  prototype
 --   S1          (T NATURAL, T INDEX (T_F1))           (T NATURAL, T INDEX (T_F1, T_F3, T_F2))
 --   S2          T INDEX (T_D)                         T INDEX (T_D, T_F3, T_F1, T_F2)
@@ -49,7 +49,13 @@
 --   none                    311 218    311 219
 --   D, F3 (D is required)   1 647      7
 --   D, F2 (D is required)   1 647      86
--- Alias "tst130oc": default settings.
+-- S11, row estimates of the filter (base -> prototype; an optional condition has the selectivity (1 + s) / 2,
+-- s = the selectivity of its index or of its second operand; before: 0.5):
+--   three optional conditions                    12 532.53 -> 12 659.12 (of 50 130.13)
+--   D = ? and three optional conditions          34.30 -> 34.68 (of 274.41)
+--   D = ? and (? is null or B = ?)               137.21 -> 205.81 (of 274.41; the index of B has two values)
+--   (? is null or F2 + 0 = ?), no index          5 008.01 -> 5 508.81 (of 100 160.10)
+-- Alias "tst130oc": ShowExplainCardinality = true (for S11), the other settings are the defaults.
 set bail off;
 set names utf8;
 create database 'tst130oc' user SYSDBA page_size 8192;
@@ -312,3 +318,17 @@ begin
   suspend;
 end^
 set term ;^
+
+-- S11: the row estimates of the plans (stage A3). The estimate of an optional condition with the index
+-- selectivity s is (1 + s) / 2 of the rows: the average of "all rows" and "the rows of the index".
+set planonly on;
+set explain on;
+select count(*) from t where (cast(? as int) is null or f3 = ?);
+select count(*) from t where (cast(? as int) is null or f1 = ?) and (cast(? as int) is null or f2 = ?)
+  and (cast(? as int) is null or f3 = ?);
+select count(*) from t where d = ? and (cast(? as int) is null or f1 = ?) and (cast(? as int) is null or f2 = ?)
+  and (cast(? as int) is null or f3 = ?);
+select count(*) from t where d = ? and (cast(? as int) is null or b = ?);
+select count(*) from t where d + 0 = ? and (cast(? as int) is null or f2 + 0 = ?);
+select count(*) from m join t on t.f1 = m.id where (cast(? as int) is null or t.f3 = ?)
+  and (cast(? as int) is null or t.f2 = ?);
